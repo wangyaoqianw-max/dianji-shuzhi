@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-27T14:45:27+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "seconds_requested": 1.5,
+  "seconds_elapsed": 1.5319999999992433,
+  "raw_bytes": 15268,
+  "frames": 59,
+  "channel_counts": [
+    62
+  ],
+  "first_ts": 0.0,
+  "last_ts": 1.4529999999995198,
+  "raw_path": "scope_tools\\query_logs\\f06_v2_before_flash_20261227_144525.bin",
+  "frames_path": "scope_tools\\query_logs\\f06_v2_before_flash_20261227_144525.jsonl"
+}

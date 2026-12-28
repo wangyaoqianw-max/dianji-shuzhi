@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-27T12:13:49+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "seconds_requested": 0.5,
+  "seconds_elapsed": 0.5309999999999491,
+  "raw_bytes": 5081,
+  "frames": 19,
+  "channel_counts": [
+    62
+  ],
+  "first_ts": 0.0,
+  "last_ts": 0.4530000000004293,
+  "raw_path": "E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_第一阶段_空载FOC三环\\F_空载电流环\\F06_符号诊断_20261227\\before_signfix_flash.bin",
+  "frames_path": "E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_第一阶段_空载FOC三环\\F_空载电流环\\F06_符号诊断_20261227\\before_signfix_flash.jsonl"
+}

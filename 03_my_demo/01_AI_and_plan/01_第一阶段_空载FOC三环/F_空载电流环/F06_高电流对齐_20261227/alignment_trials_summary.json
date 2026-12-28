@@ -1,0 +1,113 @@
+{
+  "50mA": {
+    "path": "03_my_demo\\01_AI_and_plan\\01_第一阶段_空载FOC三环\\F_空载电流环\\F06_符号诊断_20261227\\f06_alignment_after_signfix.jsonl",
+    "active_telemetry_frames": 32,
+    "committed_final": 7999,
+    "stop_reason": 9,
+    "fault_code": 16,
+    "late_count": 0,
+    "feedback_reject_count": 0,
+    "electrical_reference_valid": false,
+    "early_ramp": {
+      "n": 8,
+      "Id_mean_A": 0.01947021484375,
+      "Iq_mean_A": -0.013954510900823475,
+      "Ia_mean_A": 0.009063720703125,
+      "Ib_mean_A": -0.0322265625,
+      "Ic_mean_A": -0.008056640625
+    },
+    "after_ramp": {
+      "n": 24,
+      "Id_mean_A": 0.056284586588541664,
+      "Iq_mean_A": 0.0025195644682042386,
+      "Ia_mean_A": 0.056396484375,
+      "Ib_mean_A": -0.025848388671875,
+      "Ic_mean_A": -0.03021240234375
+    },
+    "max_phase_abs_A": {
+      "A": 0.12890625,
+      "B": 0.088623046875,
+      "C": 0.12890625
+    },
+    "motion": {
+      "encoder_raw_min": 8904,
+      "encoder_raw_max": 8904,
+      "relative_mech_span_rad": 0.0,
+      "electrical_span_rad": 0.0
+    }
+  },
+  "80mA": {
+    "path": "03_my_demo\\01_AI_and_plan\\01_第一阶段_空载FOC三环\\F_空载电流环\\F06_高电流对齐_20261227\\align80.jsonl",
+    "active_telemetry_frames": 32,
+    "committed_final": 7992,
+    "stop_reason": 9,
+    "fault_code": 16,
+    "late_count": 0,
+    "feedback_reject_count": 0,
+    "electrical_reference_valid": false,
+    "early_ramp": {
+      "n": 8,
+      "Id_mean_A": 0.04632568359375,
+      "Iq_mean_A": -0.0034886277252058687,
+      "Ia_mean_A": 0.0362548828125,
+      "Ib_mean_A": -0.0362548828125,
+      "Ic_mean_A": -0.03021240234375
+    },
+    "after_ramp": {
+      "n": 23,
+      "Id_mean_A": 0.0914253566576087,
+      "Iq_mean_A": -0.00748285367145607,
+      "Ia_mean_A": 0.08617102581521739,
+      "Ib_mean_A": -0.057447350543478264,
+      "Ic_mean_A": -0.04448666779891304
+    },
+    "max_phase_abs_A": {
+      "A": 0.14501953125,
+      "B": 0.14501953125,
+      "C": 0.11279296875
+    },
+    "motion": {
+      "encoder_raw_min": 8904,
+      "encoder_raw_max": 8905,
+      "relative_mech_span_rad": 0.0003834952076431364,
+      "electrical_span_rad": 0.005368947982788086
+    }
+  },
+  "100mA": {
+    "path": "03_my_demo\\01_AI_and_plan\\01_第一阶段_空载FOC三环\\F_空载电流环\\F06_高电流对齐_20261227\\align100.jsonl",
+    "active_telemetry_frames": 32,
+    "committed_final": 7995,
+    "stop_reason": 9,
+    "fault_code": 16,
+    "late_count": 0,
+    "feedback_reject_count": 0,
+    "electrical_reference_valid": false,
+    "early_ramp": {
+      "n": 8,
+      "Id_mean_A": 0.041290283203125,
+      "Iq_mean_A": 0.009884445221416628,
+      "Ia_mean_A": 0.04833984375,
+      "Ib_mean_A": -0.005035400390625,
+      "Ic_mean_A": -0.02215576171875
+    },
+    "after_ramp": {
+      "n": 23,
+      "Id_mean_A": 0.10345193614130437,
+      "Iq_mean_A": -0.0016179143073418484,
+      "Ia_mean_A": 0.09878141983695653,
+      "Ib_mean_A": -0.057797639266304345,
+      "Ic_mean_A": -0.054995329483695655
+    },
+    "max_phase_abs_A": {
+      "A": 0.1611328125,
+      "B": 0.14501953125,
+      "C": 0.11279296875
+    },
+    "motion": {
+      "encoder_raw_min": 8904,
+      "encoder_raw_max": 8905,
+      "relative_mech_span_rad": 0.0003834952076431364,
+      "electrical_span_rad": 0.005368947982788086
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-27T16:53:52+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "seconds_requested": 3.0,
+  "seconds_elapsed": 3.0,
+  "raw_bytes": 29994,
+  "frames": 118,
+  "channel_counts": [
+    62
+  ],
+  "first_ts": 0.0,
+  "last_ts": 2.922000000002299,
+  "raw_path": "scope_tools\\query_logs\\f06_fixed_pulse_boot_20261227\\boot_com8.bin",
+  "frames_path": "scope_tools\\query_logs\\f06_fixed_pulse_boot_20261227\\boot_com8.jsonl"
+}

@@ -1,0 +1,755 @@
+/******************************************************************************
+ * Copyright (c) 2026 项目作者
+ * @file app.c
+ * @brief 编排遥测、CAN FD 指令及预驱故障关断。
+ * @author 项目开发组
+ * @date 2026-12-26
+ * @version 0.1.0
+ ******************************************************************************/
+
+/* ============================ 头文件依赖 ============================ */
+
+#include "app.h"
+
+#include <math.h>
+#include <string.h>
+
+#include "main.h"
+#include "control_config.h"
+#include "d02_pwm_capture.h"
+#include "f06_alignment.h"
+#include "f06_spin.h"
+#include "motor_config.h"
+#include "platform_fdcan.h"
+#include "platform_pwm.h"
+#include "platform_uart.h"
+#include "service_bus_voltage.h"
+#include "service_calibration.h"
+#include "service_calibration_store.h"
+#include "service_command.h"
+#include "service_encoder.h"
+#include "service_motor.h"
+#include "f06_fixed_pulse.h"
+#include "f06_cal.h"
+#include "service_telemetry.h"
+
+/* ============================ 内部状态 ============================== */
+
+#define APP_CAN_REPLY_ID 0x322U
+#define APP_CAN_TEST_LENGTH 12U
+#define APP_UART_TEST_STOP 0x30U
+#define APP_UART_F06_PULSE 0x17U
+#define APP_UART_F06_ALIGN 0x18U
+#define APP_UART_F06_SPIN 0x1AU
+#define APP_UART_F06_VOLTAGE_SPIN 0x1BU
+#define APP_UART_F06_FIXED_PULSE 0x1CU
+#define APP_UART_F06_CAL 0x1DU
+#define APP_UART_F06_DIAG 0x1EU
+#define APP_UART_SLEEP_PROBE 0x1FU
+#define APP_F06_VOLTAGE_SPIN_MAX_MV 500
+#define APP_UART_GAIN_READ_FIRST 0x40U
+#define APP_UART_GAIN_WRITE_FIRST 0x50U
+static const char APP_PWM_START_COMMAND[] = "C04START";
+static const char APP_PWM_STOP_COMMAND[] = "C04_STOP";
+static bool g_pwmStopLatched;
+static volatile bool g_driverFaultLatched;
+static volatile bool g_controlTest;
+static float g_commandSequence = -1.0f;
+static float g_commandResult;
+static int32_t g_commandReadback;
+static uint8_t g_busFault;
+static volatile bool g_calibrationRunning;
+static uint32_t g_calibrationStartMs;
+static bool g_importedCurrentOffsets;
+static volatile bool g_f06Running;
+static volatile uint32_t g_f06StartMs;
+static volatile uint32_t g_f06TimeoutMs;
+static volatile uint32_t g_f06SampleMs;
+static volatile uint32_t g_f06BusPollMs;
+static volatile uint8_t g_f06StopReason;
+static volatile bool g_f06Align;
+static volatile bool g_f06Spin;
+static volatile bool g_f06Fixed;
+static volatile bool g_calActive;
+static volatile bool g_calVerified;
+static uint32_t g_rejectTick;
+static int32_t g_rejectSpeed;
+static f06_cal_t g_cal;
+static uint32_t g_rejectMask, g_rejectAgeUs, g_rejectCooldown, g_rejectSequence;
+static volatile bool g_f06FixedHasStopped;
+static volatile uint32_t g_f06FixedStoppedMs;
+static uint16_t g_f06FixedOrigin;
+static f06_fixed_pulse_t g_fixedPulse;
+static float g_fixedAngle;
+static float g_fixedSine;
+static float g_fixedCosine;
+static float g_vectorCurrentA;
+static float g_spinVoltageV;
+static bool g_f06VoltageSpin;
+static f06_alignment_t g_alignment;
+static f06_spin_t g_spin;
+
+/* 0..3 最近一次正常单脉冲停机，4 首次驱动事件。发布后只读。 */
+static volatile pwm_stop_sample_t g_stopTrace[5];
+static volatile uint32_t g_stopGeneration;
+
+static void app_stop_pwm(bool latch)
+{
+    const uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    const bool trace = !latch && g_f06Fixed && g_f06StopReason == 14U && !g_driverFaultLatched;
+    if (trace) {
+        platform_pwm_stop_traced(g_stopTrace);
+    } else {
+        platform_pwm_stop();
+    }
+    if (g_f06Fixed || g_calActive) {
+        g_calActive = false;
+        g_f06FixedStoppedMs = HAL_GetTick();
+        g_f06FixedHasStopped = true;
+        g_f06Fixed = false;
+    }
+    g_f06Running = false;
+    g_f06Align = false;
+    g_f06Spin = false;
+    g_f06VoltageSpin = false;
+    service_motor_set_powered(false);
+    service_calibration_abort_current();
+    g_calibrationRunning = false;
+    service_motor_set_command(0U, 0);
+    g_controlTest = false;
+    if (latch) {
+        g_pwmStopLatched = true;
+    }
+    if (trace) {
+        g_stopTrace[3] = platform_pwm_sample();
+        ++g_stopGeneration;
+    }
+    __set_PRIMASK(primask);
+}
+
+static void app_stop_f06_fault(service_motor_fault_t reason)
+{
+    const uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    if (g_f06Running) {
+        service_motor_latch_fault(reason);
+    }
+    app_stop_pwm(true);
+    __set_PRIMASK(primask);
+}
+
+static void app_start_test_pwm(void)
+{
+    const uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    if (!g_pwmStopLatched && !g_driverFaultLatched && !g_calibrationRunning && !g_f06Running) {
+        platform_pwm_start_test();
+    }
+    __set_PRIMASK(primask);
+}
+
+static bool app_calibration_bus_is_low(service_bus_voltage_sample_t bus)
+{
+    return bus.state == SERVICE_BUS_VOLTAGE_UNDERVOLTAGE &&
+           bus.voltageV <= CONTROL_CALIBRATION_BUS_MAX_V &&
+           !platform_pwm_is_driver_enabled();
+}
+
+static int32_t app_execute_calibration(service_command_t command)
+{
+    if (platform_pwm_is_test_running() || platform_pwm_is_driver_enabled() || g_calibrationRunning) {
+        return -2;
+    }
+    if (command.opcode == 0x21U) {
+        const uint32_t now = HAL_GetTick();
+        const service_bus_voltage_sample_t bus = service_bus_voltage_get_sample(now);
+        const uint32_t primask = __get_PRIMASK();
+        __disable_irq();
+        bool started = false;
+        if (!g_pwmStopLatched && !g_driverFaultLatched && app_calibration_bus_is_low(bus)) {
+            started = platform_pwm_start_test();
+            if (started) {
+                g_calibrationStartMs = now;
+                service_calibration_start_current();
+                g_calibrationRunning = true;
+            }
+        }
+        __set_PRIMASK(primask);
+        return started ? 0 : -2;
+    }
+
+    if (command.opcode == 0x25U || command.opcode == 0x26U) {
+        if (!app_calibration_bus_is_low(service_bus_voltage_get_sample(HAL_GetTick()))) {
+            return -2;
+        }
+        if (command.opcode == 0x25U) {
+            const calibration_snapshot_t calibration = service_calibration_get_snapshot();
+            if (command.value != 0) {
+                return -3;
+            }
+            if (!g_importedCurrentOffsets && calibration.state != CALIBRATION_CURRENT_DONE &&
+                service_calibration_store_get_state() != CALIBRATION_STORE_LOADED) {
+                return -2;
+            }
+            return service_calibration_store_save(calibration.offset) ? 0 : -4;
+        }
+
+        /* 把三个相对于 ADC 中点的有符号字节解成原始计数，不在导入时写 Flash。 */
+        if (command.value < 0 || (uint32_t)command.value > UINT32_C(0xFFFFFF)) {
+            return -3;
+        }
+        uint16_t offsets[3];
+        for (uint32_t i = 0U; i < 3U; ++i) {
+            const uint32_t byte = ((uint32_t)command.value >> (8U * i)) & 0xFFU;
+            const int32_t centered = (int32_t)byte - (byte >= 128U ? 256 : 0);
+            offsets[i] = (uint16_t)(2048 + centered);
+        }
+        if (!service_calibration_set_current_offsets(offsets)) {
+            return -3;
+        }
+        service_motor_set_current_offsets(offsets);
+        g_importedCurrentOffsets = true;
+        return 0;
+    }
+
+    const service_encoder_sample_t encoder = service_encoder_get_sample();
+    if (!encoder.valid) {
+        return -2;
+    }
+    if (command.opcode == 0x22U) {
+        service_calibration_set_mechanical_zero(encoder.relativeRad);
+        return 0;
+    }
+    if (command.opcode == 0x23U) {
+        if (command.value != -1 && command.value != 1) {
+            return -3;
+        }
+        return service_calibration_set_direction((int8_t)command.value) ? 0 : -3;
+    }
+    if (command.value < -6284 || command.value > 6284) {
+        return -3;
+    }
+    if (!app_calibration_bus_is_low(service_bus_voltage_get_sample(HAL_GetTick()))) {
+        return -2;
+    }
+    service_calibration_set_electrical_reference(encoder.electricalRad,
+                                                 (float)command.value * 0.001f);
+    return 0;
+}
+
+static int32_t app_execute_command(service_command_t command)
+{
+    if (command.opcode == 0x01U) {
+        if (g_busFault != 0U) {
+            return g_busFault;
+        }
+        if (g_f06StopReason != 0U) {
+            return g_f06StopReason;
+        }
+        return g_driverFaultLatched ? 2 : (g_pwmStopLatched ? 1 : 0);
+    }
+    if (command.opcode == 0x02U) {
+        app_stop_pwm(true);
+        return 0;
+    }
+    if (command.opcode >= 0x21U && command.opcode <= 0x26U) {
+        return app_execute_calibration(command);
+    }
+    if (command.opcode < 0x11U || command.opcode > 0x13U) {
+        return -1;
+    }
+    const uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    int32_t result = -2;
+    if (!g_pwmStopLatched && !g_driverFaultLatched && !g_calibrationRunning && !g_f06Running &&
+        platform_pwm_start_test()) {
+        g_controlTest = true;
+        service_motor_set_command(command.opcode - 0x10U, command.value);
+        result = 0;
+    }
+    __set_PRIMASK(primask);
+    return result;
+}
+
+static int32_t app_execute_uart_command(service_command_t command)
+{
+    g_commandReadback = 0;
+    if (command.opcode == APP_UART_SLEEP_PROBE) {
+        if (command.value != 0x530001) return -3;
+        const uint32_t mask = __get_PRIMASK();
+        __disable_irq();
+        const service_bus_voltage_sample_t bus = service_bus_voltage_get_sample(HAL_GetTick());
+        int result = -2;
+        if (!g_pwmStopLatched && !g_driverFaultLatched && !g_busFault &&
+            !g_controlTest && !g_calibrationRunning && !g_f06Running &&
+            !g_f06FixedHasStopped && !g_f06StopReason && platform_pwm_is_stopped() &&
+            bus.state == SERVICE_BUS_VOLTAGE_NORMAL && bus.voltageV > 22.0f && bus.voltageV < 26.0f) {
+            /* 移交前锁住全部启动路径，即使钳位自检失败也不再使用 TIM2。 */
+            g_pwmStopLatched = true;
+            if (platform_sleep_probe_start()) result = 0;
+        }
+        __set_PRIMASK(mask);
+        return result;
+    }
+    if (command.opcode == APP_UART_F06_DIAG) {
+        if (command.value >= 40 && command.value <= 43) {
+            g_commandReadback = (int32_t)platform_sleep_probe_read((unsigned)command.value - 40U);
+            return 0;
+        }
+        if (command.value >= 14 && command.value < 39) {
+            const unsigned index = (unsigned)command.value - 14U;
+            const volatile pwm_stop_sample_t *s = &g_stopTrace[index / 5U];
+            const unsigned field = index % 5U;
+            const uint32_t word = field < 2U ? s->ms : s->cycles;
+            g_commandReadback = (int32_t)(field == 4U ? s->flags :
+                ((word >> (16U * (field & 1U))) & 0xffffU));
+            return 0;
+        }
+        switch (command.value) {
+        case 12: g_commandReadback = (int32_t)(g_stopGeneration & 0xffffU); break;
+        case 13: g_commandReadback = g_driverFaultLatched ? 1 : 0; break;
+        case 0: g_commandReadback = (int32_t)g_rejectMask; break;
+        case 1: g_commandReadback = (int32_t)g_rejectAgeUs; break;
+        case 2: g_commandReadback = (int32_t)g_rejectCooldown; break;
+        case 3: g_commandReadback = (int32_t)g_rejectSequence; break;
+        case 4: g_commandReadback = (int32_t)(service_motor_phase_peak() * 1000000.0f); break;
+        case 5: g_commandReadback = g_cal.step; break;
+        case 6: g_commandReadback = g_cal.result; break;
+        case 7: g_commandReadback = g_calVerified ?
+                    (int32_t)(g_cal.candidate * 1000000.0f) : -1; break;
+        case 8: g_commandReadback = (int32_t)(g_cal.maxError * 1000000.0f); break;
+        case 9: g_commandReadback = (int32_t)(g_rejectTick & 0xFFFFU); break;
+        case 10: g_commandReadback = (int32_t)(g_rejectTick >> 16U); break;
+        case 11: g_commandReadback = g_rejectSpeed; break;
+        default: return -3;
+        }
+        return 0;
+    }
+    if (command.opcode == APP_UART_F06_PULSE || command.opcode == APP_UART_F06_ALIGN ||
+        command.opcode == APP_UART_F06_SPIN || command.opcode == APP_UART_F06_VOLTAGE_SPIN ||
+        command.opcode == APP_UART_F06_FIXED_PULSE || command.opcode == APP_UART_F06_CAL) {
+        const bool scan = command.opcode == APP_UART_F06_CAL;
+        const bool fixed = command.opcode == APP_UART_F06_FIXED_PULSE;
+        f06_fixed_pulse_t pulse = {0};
+        const bool align = command.opcode == APP_UART_F06_ALIGN;
+        const bool voltageSpin = command.opcode == APP_UART_F06_VOLTAGE_SPIN;
+        const bool spin = command.opcode == APP_UART_F06_SPIN || voltageSpin;
+        const bool vector = align || spin || fixed || scan;
+        const int32_t limit = voltageSpin ? APP_F06_VOLTAGE_SPIN_MAX_MV : CONTROL_F06_IQ_LIMIT_MA;
+        if (scan) {
+            if (command.value != 100 && command.value != 200 && command.value != 300) return -3;
+        } else if (fixed ? !f06_fixed_decode((uint32_t)command.value, &pulse) :
+                    (command.value < (vector ? 1 : 0) || command.value > limit)) {
+            return -3;
+        }
+        const float fixedAngle = (float)pulse.angleDeg * 0.01745329252f;
+        const float fixedSine = fixed ? sinf(fixedAngle) : 0.0f;
+        const float fixedCosine = fixed ? cosf(fixedAngle) : 1.0f;
+        const uint32_t now = HAL_GetTick();
+        const service_bus_voltage_sample_t bus = service_bus_voltage_get_sample(now);
+        const service_encoder_sample_t encoder = service_encoder_get_sample();
+        const calibration_snapshot_t cal = service_calibration_get_snapshot();
+        const uint32_t primask = __get_PRIMASK();
+        __disable_irq();
+        uint32_t blocked = 0U;
+        if (g_controlTest || g_calibrationRunning) blocked |= 1U;
+        if (g_pwmStopLatched) blocked |= 2U;
+        if (g_driverFaultLatched) blocked |= 4U;
+        if (g_busFault || bus.state != SERVICE_BUS_VOLTAGE_NORMAL) blocked |= 8U;
+        if (!vector && !cal.electricalReferenceValid) blocked |= 16U;
+        if (!encoder.valid) blocked |= 32U;
+        if (!encoder.speedValid) blocked |= 64U;
+        const uint32_t age = service_motor_feedback_age_us();
+        if (!service_motor_f06_feedback_ready()) blocked |= 128U;
+        if (cal.state != CALIBRATION_CURRENT_DONE &&
+            service_calibration_store_get_state() != CALIBRATION_STORE_LOADED) blocked |= 256U;
+        for (uint8_t gain = 0U; gain < 4U; ++gain) {
+            if (!voltageSpin && service_motor_read_gain(gain) <= 0) blocked |= 512U << gain;
+        }
+        if ((fixed || scan) && fabsf(encoder.speedRadS) > 0.05f) blocked |= 8192U;
+        const uint32_t sinceStop = HAL_GetTick() - g_f06FixedStoppedMs;
+        const uint32_t remaining = g_f06FixedHasStopped && sinceStop < F06_FIXED_COOLDOWN_MS ?
+                                   F06_FIXED_COOLDOWN_MS - sinceStop : 0U;
+        if (remaining) blocked |= 16384U;
+        if (!blocked && platform_pwm_start_f06()) {
+            service_motor_set_bus(bus.voltageV, true);
+            service_motor_set_powered(true);
+            service_motor_set_command(1U, vector ? 0 : command.value);
+            if (align) {
+                f06_alignment_start(&g_alignment, now, cal.direction);
+            }
+            if (spin) {
+                f06_spin_start(&g_spin, cal.direction);
+            }
+            if (scan) {
+                g_calVerified = false;
+                f06_cal_begin(&g_cal, now, encoder.raw, command.value * 0.001f, cal.direction);
+                service_motor_set_vector_current(0.0f, 0.0f, 1.0f, 0.0f);
+                g_commandReadback = command.value;
+            } else if (fixed) {
+                g_fixedPulse = pulse;
+                g_f06FixedOrigin = encoder.raw;
+                g_fixedAngle = fixedAngle;
+                g_fixedSine = fixedSine;
+                g_fixedCosine = fixedCosine;
+                service_motor_set_vector_current(0.0f, fixedSine, fixedCosine, fixedAngle);
+                g_commandReadback = command.value;
+            } else if (voltageSpin) {
+                g_spinVoltageV = (float)command.value * 0.001f;
+                service_motor_set_vector_voltage(0.0f, 0.0f, 1.0f, 0.0f);
+            } else if (vector) {
+                g_vectorCurrentA = (float)command.value * 0.001f;
+                service_motor_set_vector_current(0.0f, 0.0f, 1.0f, 0.0f);
+            }
+            g_f06Align = align;
+            g_f06Spin = spin;
+            g_f06Fixed = fixed;
+            g_calActive = scan;
+            g_f06VoltageSpin = voltageSpin;
+            g_f06StartMs = now;
+            g_f06TimeoutMs = scan ? CAL_TOTAL_MS : fixed ? F06_FIXED_HARD_TIMEOUT_MS :
+                             spin ? CONTROL_F06_SPIN_TIMEOUT_MS :
+                             align ? CONTROL_F06_ALIGN_TIMEOUT_MS : CONTROL_F06_PULSE_MS;
+            g_f06SampleMs = now;
+            g_f06BusPollMs = now;
+            g_f06StopReason = 0U;
+            g_controlTest = true;
+            g_f06Running = true;
+            __set_PRIMASK(primask);
+            return 0;
+        }
+        g_rejectMask = blocked ? blocked : platform_pwm_start_failure() << 15U;
+        g_rejectTick = now;
+        g_rejectSpeed = (int32_t)(encoder.speedRadS * 1000000.0f);
+        g_rejectAgeUs = age;
+        g_rejectCooldown = remaining;
+        g_rejectSequence = command.sequence;
+        g_commandReadback = (int32_t)g_rejectMask;
+        __set_PRIMASK(primask);
+        return -2;
+    }
+    if (command.opcode == APP_UART_TEST_STOP) {
+        if (command.value != 0) {
+            return -3;
+        }
+        const uint32_t primask = __get_PRIMASK();
+        __disable_irq();
+        if (g_f06Fixed || g_calActive) {
+            g_f06StopReason = 17U;
+        }
+        app_stop_pwm(false);
+        __set_PRIMASK(primask);
+        return 0;
+    }
+    if (command.opcode >= APP_UART_GAIN_READ_FIRST &&
+        command.opcode < APP_UART_GAIN_READ_FIRST + SERVICE_MOTOR_GAIN_COUNT) {
+        if (command.value != 0) {
+            return -3;
+        }
+        g_commandReadback = service_motor_read_gain(command.opcode - APP_UART_GAIN_READ_FIRST);
+        return 0;
+    }
+    if (command.opcode >= APP_UART_GAIN_WRITE_FIRST &&
+        command.opcode < APP_UART_GAIN_WRITE_FIRST + SERVICE_MOTOR_GAIN_COUNT) {
+        const uint8_t index = command.opcode - APP_UART_GAIN_WRITE_FIRST;
+        const uint32_t primask = __get_PRIMASK();
+        __disable_irq();
+        int32_t result = -2;
+        if (!g_controlTest && !g_calibrationRunning && platform_pwm_is_stopped()) {
+            result = -3;
+            if (service_motor_write_gain(index, command.value)) {
+                g_commandReadback = service_motor_read_gain(index);
+                result = 0;
+            }
+        }
+        __set_PRIMASK(primask);
+        return result;
+    }
+    return app_execute_command(command);
+}
+
+static void app_poll_uart(void)
+{
+    static uint8_t frame[SERVICE_COMMAND_BYTES];
+    static uint8_t length;
+    static uint32_t lastByteMs;
+    const uint32_t now = HAL_GetTick();
+    if (now - lastByteMs > 20U) {
+        length = 0U;
+    }
+    uint8_t byte;
+    for (unsigned int i = 0U; i < SERVICE_COMMAND_BYTES && platform_uart_receive_byte(&byte); ++i) {
+        if (length == 0U && byte != SERVICE_COMMAND_SYNC) {
+            continue;
+        }
+        frame[length++] = byte;
+        lastByteMs = now;
+        if (length == SERVICE_COMMAND_BYTES) {
+            service_command_t command;
+            if (service_command_decode(frame, &command)) {
+                g_commandSequence = (float)command.sequence;
+                g_commandResult = (float)app_execute_uart_command(command);
+            }
+            length = 0U;
+        }
+    }
+}
+
+/* ============================ 对外接口 ============================== */
+
+void app_on_driver_fault(bool fromExti, uint32_t cycles, uint32_t pins, uint32_t bdtr)
+{
+    const bool running = g_f06Running;
+    const uint8_t reason = g_f06StopReason;
+    const uint32_t ms = HAL_GetTick();
+    app_stop_f06_fault(MOTOR_FAULT_DRIVER);
+    if (!g_driverFaultLatched) {
+        g_stopTrace[4] = (pwm_stop_sample_t){ms, cycles,
+            ((pins >> 10U) & 3U) | (fromExti ? 4U : 0U) |
+            ((bdtr & TIM_BDTR_MOE) ? 8U : 0U) | (running ? 16U : 0U) |
+            ((uint32_t)reason << 8U)};
+        g_driverFaultLatched = true;
+    }
+}
+
+bool app_driver_fault_is_latched(void)
+{
+    return g_driverFaultLatched;
+}
+
+void app_on_tick(void)
+{
+    const uint32_t now = HAL_GetTick();
+    const uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    if (g_pwmStopLatched) platform_sleep_probe_poll();
+    if (g_f06Running) {
+        if (now - g_f06BusPollMs >= CONTROL_VBUS_MAX_SAMPLE_AGE_MS) {
+            g_f06StopReason = 5U;
+            app_stop_f06_fault(MOTOR_FAULT_BUS_INVALID);
+        } else if (now - g_f06SampleMs >= CONTROL_F06_SAMPLE_TIMEOUT_MS) {
+            g_f06StopReason = 7U;
+            app_stop_f06_fault(MOTOR_FAULT_SAMPLE_TIMEOUT);
+        } else if (now - g_f06StartMs >= g_f06TimeoutMs) {
+            if (g_calActive) {
+                g_f06StopReason = 9U;
+                app_stop_f06_fault(MOTOR_FAULT_ALIGN_TIMEOUT);
+            } else if (g_f06Fixed) {
+                g_f06StopReason = 16U;
+                app_stop_f06_fault(MOTOR_FAULT_FIXED_PULSE_TIMEOUT);
+            } else if (g_f06Spin) {
+                g_f06StopReason = 12U;
+                app_stop_f06_fault(MOTOR_FAULT_SPIN_TIMEOUT);
+            } else if (g_f06Align) {
+                g_f06StopReason = 9U;
+                app_stop_f06_fault(MOTOR_FAULT_ALIGN_TIMEOUT);
+            } else {
+                g_f06StopReason = 6U;
+                app_stop_pwm(false);
+            }
+        }
+    }
+    __set_PRIMASK(primask);
+    service_telemetry_on_tick();
+}
+
+void app_on_current_sample(const uint16_t raw[3])
+{
+    if (g_calibrationRunning && raw != NULL) {
+        service_calibration_on_current_sample(raw);
+    } else if (g_controlTest) {
+        const bool committed = service_motor_on_sample(raw);
+        if (g_f06Running) {
+            if (committed) {
+                g_f06SampleMs = HAL_GetTick();
+            } else {
+                g_f06StopReason = 7U;
+                app_stop_f06_fault(MOTOR_FAULT_NONE);
+            }
+        }
+    } else if (!g_calibrationRunning && raw != NULL) {
+        d02_pwm_on_sample();
+    }
+}
+
+void app_poll(void)
+{
+    static uint32_t lastEncoderMs;
+    if (g_pwmStopLatched) {
+        const uint32_t mask = __get_PRIMASK();
+        __disable_irq();
+        platform_sleep_probe_poll();
+        __set_PRIMASK(mask);
+    }
+    const uint32_t now = HAL_GetTick();
+    service_bus_voltage_poll(now);
+    const service_bus_voltage_sample_t bus = service_bus_voltage_get_sample(now);
+    if (g_busFault == 0U &&
+        service_bus_voltage_requires_shutdown(bus.state, platform_pwm_is_driver_enabled())) {
+        service_motor_fault_t reason = MOTOR_FAULT_BUS_INVALID;
+        if (bus.state == SERVICE_BUS_VOLTAGE_OVERVOLTAGE) {
+            g_busFault = 4U;
+            reason = MOTOR_FAULT_BUS_OVERVOLTAGE;
+        } else if (bus.state == SERVICE_BUS_VOLTAGE_UNDERVOLTAGE) {
+            g_busFault = 3U;
+            reason = MOTOR_FAULT_BUS_UNDERVOLTAGE;
+        } else {
+            g_busFault = 5U;
+        }
+        app_stop_f06_fault(reason);
+    }
+    if (g_f06Running && bus.state == SERVICE_BUS_VOLTAGE_NORMAL) {
+        g_f06BusPollMs = now;
+    }
+    if (g_calibrationRunning) {
+        const bool abort = !app_calibration_bus_is_low(bus) ||
+                           now - g_calibrationStartMs >= CONTROL_CALIBRATION_TIMEOUT_MS;
+        const uint32_t primask = __get_PRIMASK();
+        __disable_irq();
+        const calibration_snapshot_t calibration = service_calibration_get_snapshot();
+        if (abort || calibration.state != CALIBRATION_CURRENT_COLLECTING) {
+            service_calibration_abort_current();
+            platform_pwm_stop();
+            g_calibrationRunning = false;
+            if (!abort && calibration.state == CALIBRATION_CURRENT_DONE) {
+                service_motor_set_current_offsets(calibration.offset);
+            }
+        }
+        __set_PRIMASK(primask);
+    }
+    app_poll_uart();
+    const uint32_t encoderNow = HAL_GetTick();
+    if (encoderNow != lastEncoderMs) {
+        lastEncoderMs = encoderNow;
+        service_encoder_poll();
+        const service_encoder_sample_t sample = service_encoder_get_sample();
+        const calibration_snapshot_t calibration = service_calibration_get_snapshot();
+        const float angle = g_f06Align ? sample.electricalRad :
+                            service_calibration_apply_electrical(sample.electricalRad);
+        const float angleSine = sinf(angle);
+        const float angleCosine = cosf(angle);
+        const float outputAngle = service_calibration_apply_mechanical(sample.relativeRad) /
+                                  MOTOR_GEAR_RATIO;
+        const float outputSpeed = (float)calibration.direction * sample.speedRadS / MOTOR_GEAR_RATIO;
+        float targetSine = 0.0f;
+        float targetCosine = 1.0f;
+        f06_spin_result_t spinResult = F06_SPIN_RUNNING;
+        if (g_calActive && sample.valid && sample.speedValid) {
+            float d, q;
+            const uint32_t mask = __get_PRIMASK();
+            __disable_irq();
+            service_motor_vector_feedback(&d, &q);
+            __set_PRIMASK(mask);
+            f06_cal_update(&g_cal, encoderNow, sample.raw, sample.speedRadS, d, q);
+            targetSine = sinf(g_cal.target);
+            targetCosine = cosf(g_cal.target);
+        } else if (g_f06Align && sample.valid && sample.speedValid) {
+            f06_alignment_update(&g_alignment, encoderNow, sample.relativeRad, angleSine, angleCosine);
+            targetSine = sinf(g_alignment.targetElectrical);
+            targetCosine = cosf(g_alignment.targetElectrical);
+        } else if (g_f06Spin && sample.valid && sample.speedValid) {
+            spinResult = f06_spin_update(&g_spin, encoderNow - g_f06StartMs, sample.relativeRad);
+            const float electrical = g_spin.commandTravelRad * MOTOR_POLE_PAIRS;
+            targetSine = sinf(electrical);
+            targetCosine = cosf(electrical);
+        }
+        const uint32_t primask = __get_PRIMASK();
+        __disable_irq();
+        service_motor_set_angle(angleSine, angleCosine, outputAngle, outputSpeed, sample.valid,
+                                sample.speedValid, sample.sampleCycles);
+        service_motor_set_bus(bus.voltageV, bus.state == SERVICE_BUS_VOLTAGE_NORMAL);
+        if ((g_f06Align || g_f06Spin || g_f06Fixed || g_calActive) && (!sample.valid || !sample.speedValid)) {
+            g_f06StopReason = 7U;
+            app_stop_f06_fault(sample.valid ? MOTOR_FAULT_SPEED_INVALID : MOTOR_FAULT_ENCODER_INVALID);
+        } else if (g_calActive) {
+            if (g_cal.result == CAL_COMPLETE) {
+                g_calVerified = true;
+                g_f06StopReason = 18U;
+                app_stop_pwm(false);
+            } else if (g_cal.result != CAL_RUNNING) {
+                g_f06StopReason = 19U;
+                app_stop_f06_fault(MOTOR_FAULT_ALIGN_REJECTED);
+            } else {
+                const float fraction = fminf(1.0f, (float)(encoderNow - g_cal.startMs) /
+                                                     F06_FIXED_RAMP_MS);
+                service_motor_set_vector_current(g_cal.amps * fraction, targetSine,
+                                                 targetCosine, g_cal.target);
+            }
+        } else if (g_f06Fixed) {
+            const uint32_t elapsed = encoderNow - g_f06StartMs;
+            if (f06_fixed_displaced(g_f06FixedOrigin, sample.raw, ENCODER_COUNTS_PER_TURN)) {
+                g_f06StopReason = 15U;
+                app_stop_pwm(false);
+            } else if (f06_fixed_hold_done(g_fixedPulse.holdMs, elapsed)) {
+                g_f06StopReason = 14U;
+                app_stop_pwm(false);
+            } else {
+                service_motor_set_vector_current(f06_fixed_current(g_fixedPulse.currentMa, elapsed),
+                                                 g_fixedSine, g_fixedCosine, g_fixedAngle);
+            }
+        } else if (g_f06Align) {
+            if (g_alignment.stage == F06_ALIGN_DONE) {
+                app_stop_pwm(false);
+                service_calibration_set_electrical_reference(g_alignment.referenceRawElectrical, 0.0f);
+                g_f06StopReason = 8U;
+            } else if (g_alignment.stage == F06_ALIGN_TIMED_OUT) {
+                g_f06StopReason = 9U;
+                app_stop_f06_fault(MOTOR_FAULT_ALIGN_TIMEOUT);
+            } else if (g_alignment.stage == F06_ALIGN_REJECTED) {
+                g_f06StopReason = 10U;
+                app_stop_f06_fault(MOTOR_FAULT_ALIGN_REJECTED);
+            } else {
+                service_motor_set_vector_current(g_vectorCurrentA * g_alignment.currentFraction,
+                                                 targetSine, targetCosine, 0.0f);
+            }
+        } else if (g_f06Spin) {
+            if (spinResult == F06_SPIN_DONE) {
+                g_f06StopReason = 11U;
+                app_stop_pwm(false);
+            } else if (spinResult == F06_SPIN_TIMEOUT) {
+                g_f06StopReason = 12U;
+                app_stop_f06_fault(MOTOR_FAULT_SPIN_TIMEOUT);
+            } else if (spinResult == F06_SPIN_REVERSED) {
+                g_f06StopReason = 13U;
+                app_stop_f06_fault(MOTOR_FAULT_SPIN_REVERSED);
+            } else if (g_f06VoltageSpin) {
+                service_motor_set_vector_voltage(g_spinVoltageV * g_spin.currentFraction,
+                                                 targetSine, targetCosine, g_spin.commandTravelRad);
+            } else {
+                service_motor_set_vector_current(g_vectorCurrentA * g_spin.currentFraction,
+                                                 targetSine, targetCosine, g_spin.commandTravelRad);
+            }
+        }
+        __set_PRIMASK(primask);
+    }
+    service_telemetry_poll(g_commandSequence, g_commandResult,
+                           g_busFault != 0U ? g_busFault : g_f06StopReason,
+                           g_commandReadback);
+
+    platform_fdcan_frame_t frame;
+    if (!platform_fdcan_receive(&frame)) {
+        return;
+    }
+
+    service_command_t command;
+    if (frame.length == SERVICE_COMMAND_BYTES && service_command_decode(frame.data, &command) &&
+        command.opcode < 0x80U) {
+        command.value = app_execute_command(command);
+        command.opcode |= 0x80U;
+        frame.id = APP_CAN_REPLY_ID;
+        service_command_encode(frame.data, command);
+        if (platform_fdcan_can_send()) {
+            platform_fdcan_send(&frame);
+        }
+    } else if (frame.length == sizeof(APP_PWM_STOP_COMMAND) - 1U &&
+        memcmp(frame.data, APP_PWM_STOP_COMMAND, sizeof(APP_PWM_STOP_COMMAND) - 1U) == 0) {
+        app_stop_pwm(true);
+    } else if (frame.length == sizeof(APP_PWM_START_COMMAND) - 1U &&
+               memcmp(frame.data, APP_PWM_START_COMMAND, sizeof(APP_PWM_START_COMMAND) - 1U) == 0) {
+        app_start_test_pwm();
+    } else if (frame.length == APP_CAN_TEST_LENGTH && platform_fdcan_can_send()) {
+        frame.id = APP_CAN_REPLY_ID;
+        platform_fdcan_send(&frame);
+    }
+}

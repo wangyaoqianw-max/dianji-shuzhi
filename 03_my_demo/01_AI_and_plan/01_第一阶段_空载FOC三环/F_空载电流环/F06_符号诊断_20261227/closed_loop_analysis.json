@@ -1,0 +1,48 @@
+{
+  "alignment": {
+    "t_send_frame_s": 13.42199999999957,
+    "active_frames": 32,
+    "committed_final": 7950.0,
+    "stop_reason": 9,
+    "fault_code": 16,
+    "max_phase_abs_A": 0.12890625,
+    "max_phase_abs_B": 0.088623046875,
+    "max_phase_abs_C": 0.12890625,
+    "late_count": 0,
+    "feedback_reject_count": 0,
+    "electrical_reference_valid": 0,
+    "early_ramp": {
+      "n": 8,
+      "Id_mean_A": 0.01947021484375,
+      "Iq_mean_A": -0.013954510900823475,
+      "Ia_mean_A": 0.009063720703125,
+      "Ib_mean_A": -0.0322265625,
+      "Ic_mean_A": -0.008056640625
+    },
+    "after_ramp": {
+      "n": 24,
+      "Id_mean_A": 0.056284586588541664,
+      "Iq_mean_A": 0.0025195644682042386,
+      "Ia_mean_A": 0.056396484375,
+      "Ib_mean_A": -0.025848388671875,
+      "Ic_mean_A": -0.03021240234375
+    },
+    "overall": {
+      "n": 32,
+      "Id_mean_A": 0.04708099365234375,
+      "Iq_mean_A": -0.00159895437405269,
+      "Ia_mean_A": 0.04456329345703125,
+      "Ib_mean_A": -0.02744293212890625,
+      "Ic_mean_A": -0.0246734619140625
+    },
+    "motion": {
+      "encoder_raw_values": [
+        8904
+      ],
+      "relativeRad_min": -0.0003834952076431364,
+      "relativeRad_max": -0.0003834952076431364,
+      "electricalRad_min": 3.8226802349090576,
+      "electricalRad_max": 3.8226802349090576
+    }
+  }
+}

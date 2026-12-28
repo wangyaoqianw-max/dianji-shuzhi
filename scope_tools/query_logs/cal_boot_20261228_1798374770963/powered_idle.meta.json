@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-27T20:35:03+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "seconds_requested": 2.0,
+  "seconds_elapsed": 2.0,
+  "raw_bytes": 19804,
+  "frames": 78,
+  "channel_counts": [
+    62
+  ],
+  "first_ts": 0.0,
+  "last_ts": 1.9219999999986612,
+  "raw_path": "scope_tools\\query_logs\\cal_boot_20261228_1798374770963\\powered_idle.bin",
+  "frames_path": "scope_tools\\query_logs\\cal_boot_20261228_1798374770963\\powered_idle.jsonl"
+}

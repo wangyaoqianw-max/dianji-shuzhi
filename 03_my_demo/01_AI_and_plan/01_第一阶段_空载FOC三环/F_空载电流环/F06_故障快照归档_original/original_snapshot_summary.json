@@ -1,0 +1,14 @@
+{
+  "frames": 239,
+  "channel_count": 62,
+  "all_same_snapshot": true,
+  "fault_code": 1.0,
+  "snapIa_A": 0.169189453125,
+  "snapIb_A": -0.40283203125,
+  "snapIc_A": 0.17724609375,
+  "stop_reason": 7.0,
+  "late_count": 0.0,
+  "feedback_reject_count": 0.0,
+  "committed_count": 221.0,
+  "source": 1.0
+}

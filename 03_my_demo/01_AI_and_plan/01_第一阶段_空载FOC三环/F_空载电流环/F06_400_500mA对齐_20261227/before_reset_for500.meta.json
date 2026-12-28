@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-27T12:38:34+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "seconds_requested": 0.5,
+  "seconds_elapsed": 0.5320000000001528,
+  "raw_bytes": 5107,
+  "frames": 19,
+  "channel_counts": [
+    62
+  ],
+  "first_ts": 0.0,
+  "last_ts": 0.4530000000004293,
+  "raw_path": "E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_第一阶段_空载FOC三环\\F_空载电流环\\F06_400_500mA对齐_20261227\\before_reset_for500.bin",
+  "frames_path": "E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_第一阶段_空载FOC三环\\F_空载电流环\\F06_400_500mA对齐_20261227\\before_reset_for500.jsonl"
+}

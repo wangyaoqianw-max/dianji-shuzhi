@@ -1,0 +1,16 @@
+﻿diff --git "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_400_500mA\345\257\271\351\275\220_20261227\\control_config_before_highcurrent.h" "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\03_platform\\platform_common\\control_config.h"
+index 287892c..eab3adb 100644
+--- "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_400_500mA\345\257\271\351\275\220_20261227\\control_config_before_highcurrent.h"
++++ "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\03_platform\\platform_common\\control_config.h"
+@@ -19,8 +19,9 @@
+ #define CONTROL_DRY_RUN_GAIN_MAX_FIXED      10000
+ #define CONTROL_F06_KP_MAX_FIXED            725
+ #define CONTROL_F06_KI_MAX_FIXED            1382300
+-#define CONTROL_F06_IQ_LIMIT_MA             100
+-#define CONTROL_F06_PHASE_CURRENT_MAX_A    0.4f
++/* 2026-12-27 临时高电流对齐试验：电源限流 1 A，软件越限线 0.9 A，试验后恢复。 */
++#define CONTROL_F06_IQ_LIMIT_MA             500
++#define CONTROL_F06_PHASE_CURRENT_MAX_A    0.9f
+ #define CONTROL_F06_MAX_OUTPUT_SPEED_RAD_S 0.5f
+ #define CONTROL_F06_PULSE_MS               250U
+ #define CONTROL_F06_SAMPLE_TIMEOUT_MS      3U

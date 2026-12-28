@@ -1,0 +1,6 @@
+﻿Existing untouched-platform host tests:
+E01 Clarke/Park: PASS
+E02 inverse Park: PASS
+E03 SVPWM and voltage limiting: PASS
+FOC loop combinations, references, dividers and transitions: PASS
+Sign diagnostic sequence and over-current guard: PASS

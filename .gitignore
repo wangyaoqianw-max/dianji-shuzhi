@@ -1,0 +1,53 @@
+# 本地运行环境与工具安装
+/01_shuzhi/
+/.venv/
+/.codex-canfd-test-deps/
+/.dsh-extension-install/
+/.embeddedskills/
+
+# 独立维护的嵌套仓库
+/01_shuzhi/03_开发工具/canable2-m1-fix/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 编译器输出与主机测试程序
+*.d
+*.o
+*.obj
+*.crf
+*.su
+*.ninja
+*.ninja_deps
+*.ninja_log
+*.check_cache
+*.axf
+*.elf
+*.hex
+*.map
+*.exe
+*.dll
+*.out
+
+# Keil/编译生成目录与本机 IDE 状态
+**/Objects/
+**/Listings/
+**/MDK-ARM/DebugConfig/
+**/MDK-ARM/*.uvoptx
+**/MDK-ARM/*.lst
+**/MDK-ARM/*.exe
+
+# 主机回放生成的可执行文件
+/03_my_demo/02_sumilink/P04_control_replay/results/control_replay.exe
+
+# 大型课程压缩包与可重新下载的工具发行包
+/01_shuzhi/08_PPT/PPT(2).zip
+/01_shuzhi/03_开发工具/CANgaroo-0.7.2-windows-x64.zip
+/01_shuzhi/03_开发工具/CANgaroo-0.7.2-windows-x64/
+/01_shuzhi/03_开发工具/diCAN-1.0.0-win-x64/
+/01_shuzhi/03_开发工具/FluxScope_2.0.0_x64_Portable/
+/01_shuzhi/03_开发工具/vofa+_1.3.10_x64_installer (1).exe
+
+# 文件由采集任务轮换的临时目录，保留在本地
+/03_my_demo/01_AI_and_plan/01_第一阶段_空载FOC三环/F_空载电流环/F06_电角度标定/CAL00_nFAULT_20261227/diag_board_01/COM8/

@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-27T16:09:27+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "seconds_requested": 1.0,
+  "seconds_elapsed": 1.0469999999986612,
+  "raw_bytes": 10155,
+  "frames": 40,
+  "channel_counts": [
+    62
+  ],
+  "first_ts": 0.0,
+  "last_ts": 0.9530000000013388,
+  "raw_path": "scope_tools\\query_logs\\voltage_spin_after_flash_off.bin",
+  "frames_path": "scope_tools\\query_logs\\voltage_spin_after_flash_off.jsonl"
+}

@@ -1,0 +1,9 @@
+{
+  "request_hex": "a5 19 01 00 00 00 00 1b",
+  "stop_request_hex": "a5 30 02 00 00 00 00 e0",
+  "opened_monotonic": 5011.25,
+  "ready_monotonic": 5024.718,
+  "request_sent_monotonic": 5024.968,
+  "capture_end_monotonic": 5028.0,
+  "request_sent_t_s": 13.655999999999949
+}

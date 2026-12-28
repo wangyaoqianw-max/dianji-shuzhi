@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-12-24T15:41:08",
+  "resource": "USB0::0xF4ED::0xEE3A::SDS1EEFDA07924::INSTR",
+  "group": "measure",
+  "records": [
+    {
+      "query": "SAST?",
+      "response": "SAST Trig'd",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C1:PAVA? PKPK",
+      "response": "C1:PAVA PKPK,3.120000E+00V",
+      "elapsed_s": 0.097
+    },
+    {
+      "query": "C1:PAVA? MAX",
+      "response": "C1:PAVA MAX,3.040000E+00V",
+      "elapsed_s": 0.09
+    },
+    {
+      "query": "C1:PAVA? MIN",
+      "response": "C1:PAVA MIN,-1.200000E-01V",
+      "elapsed_s": 0.085
+    },
+    {
+      "query": "C1:PAVA? AMPL",
+      "response": "C1:PAVA AMPL,2.920000E+00V",
+      "elapsed_s": 0.097
+    },
+    {
+      "query": "C1:PAVA? FREQ",
+      "response": "C1:PAVA FREQ,9.999100E+02Hz",
+      "elapsed_s": 0.126
+    },
+    {
+      "query": "C1:PAVA? PER",
+      "response": "C1:PAVA PER,1.000000E-03S",
+      "elapsed_s": 0.109
+    },
+    {
+      "query": "C1:PAVA? DUTY",
+      "response": "C1:PAVA DUTY,5.000000E+01%",
+      "elapsed_s": 0.134
+    },
+    {
+      "query": "C1:PAVA? RISE",
+      "response": "C1:PAVA RISE,9.640000E-07S",
+      "elapsed_s": 0.092
+    },
+    {
+      "query": "C2:PAVA? PKPK",
+      "response": "C2:PAVA PKPK,****",
+      "elapsed_s": 0.396
+    },
+    {
+      "query": "C2:PAVA? FREQ",
+      "response": "C2:PAVA FREQ,****",
+      "elapsed_s": 0.209
+    }
+  ]
+}

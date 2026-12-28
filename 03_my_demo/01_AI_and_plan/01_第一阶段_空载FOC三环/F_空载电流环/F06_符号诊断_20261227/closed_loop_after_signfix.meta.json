@@ -1,0 +1,82 @@
+{
+  "captured_at": "2026-12-27T12:15:23+08:00",
+  "raw_bytes": 330858,
+  "frames": 1312,
+  "channel_counts": [
+    62
+  ],
+  "events": [
+    {
+      "kind": "response",
+      "seq": 10,
+      "result": 0.0,
+      "readback": 725.0,
+      "t_s": 0.10900000000037835,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 11,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "t_s": 0.20300000000042928,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 12,
+      "result": 0.0,
+      "readback": 725.0,
+      "t_s": 0.31300000000010186,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 13,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "t_s": 0.35900000000037835,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 14,
+      "result": 0.0,
+      "readback": 725.0,
+      "t_s": 0.4530000000004293,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 15,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "t_s": 0.5630000000001019,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 16,
+      "result": 0.0,
+      "readback": 725.0,
+      "t_s": 0.6090000000003783,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 17,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "t_s": 0.7030000000004293,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 21,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 32.67200000000048,
+      "ok": false
+    }
+  ]
+}

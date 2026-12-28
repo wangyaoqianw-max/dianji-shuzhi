@@ -1,0 +1,84 @@
+{
+  "active_faults": [],
+  "app": "FluxScope",
+  "buffered_frames": 317,
+  "channel_values": {
+    "ccer_enable (CH2)": 0.0,
+    "cen (CH3)": 0.0,
+    "mod_idx (M0)": 0.0,
+    "moe (CH1)": 0.0,
+    "p_elec (M1)": 0.0,
+    "pb10 (CH0)": 0.0
+  },
+  "cursors": {
+    "delta_s": 1.6690001,
+    "enabled": true,
+    "t1": 0.0,
+    "t2": 1.6690001
+  },
+  "decoded_foc_state": "IDLE 待机",
+  "fault_code": 0,
+  "gui_online": true,
+  "interface_type": "serial",
+  "is_streaming": true,
+  "isr_cycles": 0,
+  "isr_full_scale": 3000.0,
+  "layout_locked": true,
+  "math_errors": {
+    "M0": "未找到变量 'Vd'",
+    "M1": "未找到变量 'Vd'"
+  },
+  "nominal_sample_hz": 200.0,
+  "operating_mode": "normal",
+  "paused": false,
+  "profile_name": "FOC_27CH_标准预设",
+  "protocol": "justfloat",
+  "readout_sample_time_s": 1.5810163,
+  "recent_bookmarks": [],
+  "recent_console_lines": [
+    "�? �",
+    "�? �",
+    "�? �",
+    "? ��@",
+    "��@�? �",
+    "�A�?@�FȀ?",
+    "�A B�B",
+    "�A B�B��",
+    "�"
+  ],
+  "right_drawer": {
+    "data_source": "latest",
+    "open": true,
+    "widget_count": 6,
+    "width_px": 356
+  },
+  "rx_kbps": 3.9,
+  "sample_rate_hz": 202.0,
+  "saved_slices": [
+    {
+      "enabled": true,
+      "hz": 20000.0,
+      "name": "G474_Simulink_速度阶跃",
+      "note": "本地导入实验 CSV",
+      "samples": 40000,
+      "slice_id": "S1797819491_1"
+    }
+  ],
+  "source": "串口实时: COM8 @ 115200 (JustFloat)",
+  "spike_filter": {
+    "enabled": false,
+    "rejected_frames": 0,
+    "threshold": 1000000.0
+  },
+  "theme": "dark",
+  "time_span_s": [
+    0.0,
+    1.5810163
+  ],
+  "timebase_follow": {
+    "follow_anchor_ratio": 1.0,
+    "follow_custom_sec": 10.0,
+    "follow_enabled": true,
+    "follow_span_sec": 13.924000000000005
+  }
+}

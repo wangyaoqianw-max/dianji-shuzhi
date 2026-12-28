@@ -1,0 +1,12 @@
+{
+  "sent": false,
+  "command_mV": 75,
+  "precheck_failures": {
+    "bus": 0,
+    "encoder": 0,
+    "offsets": 55,
+    "idle": 0,
+    "idle_current": 1
+  },
+  "frames_62": 55
+}

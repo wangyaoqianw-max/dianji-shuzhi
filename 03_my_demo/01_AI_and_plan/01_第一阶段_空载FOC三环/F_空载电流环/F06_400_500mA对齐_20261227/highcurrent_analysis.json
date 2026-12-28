@@ -1,0 +1,94 @@
+{
+  "align400": {
+    "target_mA": 400,
+    "active_telemetry_frames": 32,
+    "committed_final": 7997,
+    "stop_reason": 9,
+    "fault_code": 16,
+    "late_count": 0,
+    "feedback_reject_count": 0,
+    "electrical_reference_valid": false,
+    "early_ramp": {
+      "n": 8,
+      "Id_mean_A": 0.173553466796875,
+      "Iq_mean_A": 0.005232941587808803,
+      "Ia_mean_A": 0.178253173828125,
+      "Ib_mean_A": -0.077545166015625,
+      "Ic_mean_A": -0.08660888671875
+    },
+    "after_ramp_ge2200": {
+      "n": 23,
+      "Id_mean_A": 0.3982782778532609,
+      "Iq_mean_A": 0.017190339515507188,
+      "Ia_mean_A": 0.3951256793478261,
+      "Ib_mean_A": -0.1874044667119565,
+      "Ic_mean_A": -0.21717900815217392
+    },
+    "overall": {
+      "n": 32,
+      "Id_mean_A": 0.34148406982421875,
+      "Iq_mean_A": 0.014681308343574697,
+      "Ia_mean_A": 0.341400146484375,
+      "Ib_mean_A": -0.158111572265625,
+      "Ic_mean_A": -0.18354034423828125
+    },
+    "max_phase_abs_A": {
+      "A": 0.475341796875,
+      "B": 0.2578125,
+      "C": 0.265869140625
+    },
+    "max_abs_Id_A": 0.451171875,
+    "motion": {
+      "encoder_raw_min": 8909,
+      "encoder_raw_max": 8910,
+      "relative_mech_span_rad": 0.0003834952076431364,
+      "electrical_span_rad": 0.005368947982788086
+    }
+  },
+  "align500": {
+    "target_mA": 500,
+    "active_telemetry_frames": 32,
+    "committed_final": 7999,
+    "stop_reason": 9,
+    "fault_code": 16,
+    "late_count": 0,
+    "feedback_reject_count": 0,
+    "electrical_reference_valid": false,
+    "early_ramp": {
+      "n": 8,
+      "Id_mean_A": 0.217864990234375,
+      "Iq_mean_A": -0.0005814379542009781,
+      "Ia_mean_A": 0.218536376953125,
+      "Ib_mean_A": -0.1087646484375,
+      "Ic_mean_A": -0.107757568359375
+    },
+    "after_ramp_ge2200": {
+      "n": 23,
+      "Id_mean_A": 0.5017302139945653,
+      "Iq_mean_A": 0.009505246555633378,
+      "Ia_mean_A": 0.5002122961956522,
+      "Ib_mean_A": -0.24415123980978262,
+      "Ic_mean_A": -0.2606148097826087
+    },
+    "overall": {
+      "n": 32,
+      "Id_mean_A": 0.43228912353515625,
+      "Iq_mean_A": 0.005959739030560026,
+      "Ia_mean_A": 0.4315338134765625,
+      "Ib_mean_A": -0.21173858642578125,
+      "Ic_mean_A": -0.2220611572265625
+    },
+    "max_phase_abs_A": {
+      "A": 0.588134765625,
+      "B": 0.298095703125,
+      "C": 0.33837890625
+    },
+    "max_abs_Id_A": 0.5693359375,
+    "motion": {
+      "encoder_raw_min": 8908,
+      "encoder_raw_max": 8909,
+      "relative_mech_span_rad": 0.0003834952076431364,
+      "electrical_span_rad": 0.005368947982788086
+    }
+  }
+}

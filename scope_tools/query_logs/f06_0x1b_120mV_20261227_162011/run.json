@@ -1,0 +1,10 @@
+{
+  "sent": true,
+  "command_mV": 120,
+  "supply_limit_A": 1,
+  "baseline_peak_A": 0.11279296875,
+  "sequence": 0,
+  "sent_monotonic": 20106.828,
+  "sent_t_s": 1.360000000000582,
+  "frames_62": 537
+}

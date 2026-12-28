@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-27T16:54:57+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "seconds_requested": 3.0,
+  "seconds_elapsed": 3.0,
+  "raw_bytes": 30017,
+  "frames": 119,
+  "channel_counts": [
+    62
+  ],
+  "first_ts": 0.0,
+  "last_ts": 2.937999999998283,
+  "raw_path": "scope_tools\\query_logs\\f06_100mA_initial\\baseline.bin",
+  "frames_path": "scope_tools\\query_logs\\f06_100mA_initial\\baseline.jsonl"
+}

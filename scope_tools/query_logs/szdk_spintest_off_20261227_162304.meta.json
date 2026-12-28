@@ -1,0 +1,14 @@
+{
+  "captured_at": "2026-12-27T16:23:06+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "seconds_requested": 1.0,
+  "seconds_elapsed": 1.0470000000022992,
+  "raw_bytes": 10901,
+  "frames": 0,
+  "channel_counts": [],
+  "first_ts": null,
+  "last_ts": null,
+  "raw_path": "scope_tools\\query_logs\\szdk_spintest_off_20261227_162304.bin",
+  "frames_path": "scope_tools\\query_logs\\szdk_spintest_off_20261227_162304.jsonl"
+}

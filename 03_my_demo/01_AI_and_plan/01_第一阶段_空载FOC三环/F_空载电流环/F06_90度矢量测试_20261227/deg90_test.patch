@@ -1,0 +1,53 @@
+﻿diff --git "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_90\345\272\246\347\237\242\351\207\217\346\265\213\350\257\225_20261227\\app_before_90deg.c" "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\01_application\\app.c"
+index 23d6b8a..042df80 100644
+--- "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_90\345\272\246\347\237\242\351\207\217\346\265\213\350\257\225_20261227\\app_before_90deg.c"
++++ "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\01_application\\app.c"
+@@ -435,7 +435,8 @@ static void app_update_alignment(service_encoder_sample_t sample, uint32_t now,
+     ++g_alignSamples;
+     if (g_alignSamples >= 40U && now - g_alignStableStartMs >= CONTROL_F06_ALIGN_STABLE_MS) {
+         app_stop_pwm(false);
+-        service_calibration_set_electrical_reference(atan2f(g_alignSinSum, g_alignCosSum), 0.0f);
++        service_calibration_set_electrical_reference(atan2f(g_alignSinSum, g_alignCosSum),
++                                                     CONTROL_F06_ALIGN_TARGET_RAD);
+         g_f06StopReason = 8U;
+     }
+ }
+diff --git "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_90\345\272\246\347\237\242\351\207\217\346\265\213\350\257\225_20261227\\service_motor_before_90deg.c" "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\02_service\\service_motor\\service_motor.c"
+index fd7c001..6e863a6 100644
+--- "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_90\345\272\246\347\237\242\351\207\217\346\265\213\350\257\225_20261227\\service_motor_before_90deg.c"
++++ "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\02_service\\service_motor\\service_motor.c"
+@@ -194,8 +194,8 @@ void service_motor_read_fault(float values[SERVICE_MOTOR_FAULT_CHANNELS])
+ void service_motor_set_alignment_current(float amps)
+ {
+     g_command.idA = amps;
+-    g_feedback.angleSine = 0.0f;
+-    g_feedback.angleCosine = 1.0f;
++    g_feedback.angleSine = sinf(CONTROL_F06_ALIGN_TARGET_RAD);
++    g_feedback.angleCosine = cosf(CONTROL_F06_ALIGN_TARGET_RAD);
+ }
+ 
+ bool service_motor_f06_feedback_ready(void)
+diff --git "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_90\345\272\246\347\237\242\351\207\217\346\265\213\350\257\225_20261227\\control_config_before_90deg.h" "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\03_platform\\platform_common\\control_config.h"
+index 287892c..21dea30 100644
+--- "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_90\345\272\246\347\237\242\351\207\217\346\265\213\350\257\225_20261227\\control_config_before_90deg.h"
++++ "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\03_platform\\platform_common\\control_config.h"
+@@ -19,16 +19,17 @@
+ #define CONTROL_DRY_RUN_GAIN_MAX_FIXED      10000
+ #define CONTROL_F06_KP_MAX_FIXED            725
+ #define CONTROL_F06_KI_MAX_FIXED            1382300
+-#define CONTROL_F06_IQ_LIMIT_MA             100
++#define CONTROL_F06_IQ_LIMIT_MA             200
+ #define CONTROL_F06_PHASE_CURRENT_MAX_A    0.4f
+ #define CONTROL_F06_MAX_OUTPUT_SPEED_RAD_S 0.5f
+ #define CONTROL_F06_PULSE_MS               250U
+ #define CONTROL_F06_SAMPLE_TIMEOUT_MS      3U
+-#define CONTROL_F06_ALIGN_TIMEOUT_MS       800U
++#define CONTROL_F06_ALIGN_TIMEOUT_MS       3000U
+ #define CONTROL_F06_ALIGN_RAMP_MS          200U
+ #define CONTROL_F06_ALIGN_STABLE_MS        80U
+ #define CONTROL_F06_ALIGN_SPAN_RAD        0.003f
+ #define CONTROL_F06_ALIGN_MIN_MOTION_RAD  0.01f
++#define CONTROL_F06_ALIGN_TARGET_RAD       1.5707963267948966f /* 临时 +90° 矢量试验 */
+ 
+ /* 24 V 台架保护初值，实测母线与动作边界确认后再用于带电调试。 */
+ #define CONTROL_VBUS_UNDERVOLTAGE_V        20.0f

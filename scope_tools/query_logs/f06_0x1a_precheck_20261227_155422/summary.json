@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "frames": 162,
+  "udp_sent": 162,
+  "bus_v": [
+    4.359851360321045,
+    4.407587051391602
+  ],
+  "events": [
+    {
+      "opcode": "0x40",
+      "seq": 120,
+      "value": 0,
+      "result": 0.0,
+      "readback": 0.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x41",
+      "seq": 121,
+      "value": 0,
+      "result": 0.0,
+      "readback": 0.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x42",
+      "seq": 122,
+      "value": 0,
+      "result": 0.0,
+      "readback": 0.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x43",
+      "seq": 123,
+      "value": 0,
+      "result": 0.0,
+      "readback": 0.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x50",
+      "seq": 124,
+      "value": 725,
+      "result": 0.0,
+      "readback": 725.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x51",
+      "seq": 125,
+      "value": 1382300,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x52",
+      "seq": 126,
+      "value": 725,
+      "result": 0.0,
+      "readback": 725.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x53",
+      "seq": 127,
+      "value": 1382300,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x40",
+      "seq": 128,
+      "value": 0,
+      "result": 0.0,
+      "readback": 725.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x41",
+      "seq": 129,
+      "value": 0,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x42",
+      "seq": 130,
+      "value": 0,
+      "result": 0.0,
+      "readback": 725.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x43",
+      "seq": 131,
+      "value": 0,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x30",
+      "seq": 132,
+      "value": 0,
+      "result": 0.0,
+      "readback": 0.0,
+      "mode": 0.0,
+      "commit": 0.0
+    },
+    {
+      "opcode": "0x1a",
+      "seq": 133,
+      "value": 100,
+      "result": -2.0,
+      "readback": 0.0,
+      "mode": 0.0,
+      "commit": 0.0
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "timestamp": "2026-12-24T15:42:45",
+  "resource": "USB0::0xF4ED::0xEE3A::SDS1EEFDA07924::INSTR",
+  "group": "settings",
+  "records": [
+    {
+      "query": "*IDN?",
+      "response": "Siglent Technologies,SDS1202X-C,SDS1EEFDA07924,1.3.28",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C1:VDIV?",
+      "response": "C1:VDIV 1.00E+00V",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C1:OFST?",
+      "response": "C1:OFST -1.42E+00V",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C1:ATTN?",
+      "response": "C1:ATTN 10",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C1:CPL?",
+      "response": "C1:CPL D1M",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C1:TRA?",
+      "response": "C1:TRA ON",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C2:VDIV?",
+      "response": "C2:VDIV 1.00E+00V",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C2:OFST?",
+      "response": "C2:OFST 0.00E+00V",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C2:ATTN?",
+      "response": "C2:ATTN 1",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C2:CPL?",
+      "response": "C2:CPL D1M",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C2:TRA?",
+      "response": "C2:TRA OFF",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "TDIV?",
+      "response": "TDIV 2.00E-04S",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "TRDL?",
+      "response": "TRDL 1.60E-06S",
+      "elapsed_s": 0.001
+    },
+    {
+      "query": "SAST?",
+      "response": "SAST Trig'd",
+      "elapsed_s": 0.001
+    },
+    {
+      "query": "TRMD?",
+      "response": "TRMD AUTO",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "TRSE?",
+      "response": "TRSE EDGE,SR,C1,HT,OFF",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C1:TRLV?",
+      "response": "C1:TRLV 1.70E+00V",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C1:TRSL?",
+      "response": "C1:TRSL POS",
+      "elapsed_s": 0.001
+    },
+    {
+      "query": "C1:TRCP?",
+      "response": "C1:TRCP DC",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C2:TRLV?",
+      "response": "C2:TRLV 1.70E+00V",
+      "elapsed_s": 0.001
+    },
+    {
+      "query": "C2:TRSL?",
+      "response": "C2:TRSL POS",
+      "elapsed_s": 0.002
+    },
+    {
+      "query": "C2:TRCP?",
+      "response": "C2:TRCP DC",
+      "elapsed_s": 0.001
+    },
+    {
+      "query": "SARA?",
+      "response": "SARA 1.00E+09Sa/s",
+      "elapsed_s": 0.002
+    }
+  ]
+}

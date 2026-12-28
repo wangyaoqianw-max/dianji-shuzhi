@@ -1,0 +1,522 @@
+{
+  "captured_at": "2026-12-27T12:20:21+08:00",
+  "raw_bytes": 91175,
+  "frames": 360,
+  "channel_counts": [
+    62
+  ],
+  "events": [
+    {
+      "kind": "response",
+      "seq": 10,
+      "result": 0.0,
+      "readback": 725.0,
+      "t_s": 0.09400000000005093,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 11,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "t_s": 0.20300000000042928,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 12,
+      "result": 0.0,
+      "readback": 725.0,
+      "t_s": 0.25,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 13,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "t_s": 0.34400000000005093,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 14,
+      "result": 0.0,
+      "readback": 725.0,
+      "t_s": 0.4530000000004293,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 15,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "t_s": 0.5,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 16,
+      "result": 0.0,
+      "readback": 725.0,
+      "t_s": 0.5940000000000509,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 17,
+      "result": 0.0,
+      "readback": 1382300.0,
+      "t_s": 0.7030000000004293,
+      "ok": true
+    },
+    {
+      "kind": "response",
+      "seq": 100,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 1.155999999999949,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 101,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 1.3119999999998981,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 102,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 1.405999999999949,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 103,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 1.5619999999998981,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 104,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 1.7030000000004293,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 105,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 1.8590000000003783,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 106,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 2.0150000000003274,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 107,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 2.155999999999949,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 108,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 2.311999999999898,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 109,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 2.469000000000051,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 110,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 2.625,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 111,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 2.719000000000051,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 112,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 2.875,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 113,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 3.0150000000003274,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 114,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 3.17200000000048,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 115,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 3.3280000000004293,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 116,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 3.469000000000051,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 117,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 3.625,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 118,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 3.780999999999949,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 119,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 3.936999999999898,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 120,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 4.030999999999949,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 121,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 4.186999999999898,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 122,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 4.280999999999949,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 123,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 4.436999999999898,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 124,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 4.578000000000429,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 125,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 4.734000000000378,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 126,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 4.890000000000327,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 127,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 5.04700000000048,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 128,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 5.140000000000327,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 129,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 5.29700000000048,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 130,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 5.390000000000327,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 131,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 5.54700000000048,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 132,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 5.640000000000327,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 133,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 5.79700000000048,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 134,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 5.936999999999898,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 135,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 6.094000000000051,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 136,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 6.25,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 137,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 6.390000000000327,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 138,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 6.54700000000048,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 139,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 6.703000000000429,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 140,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 6.844000000000051,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 141,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 7.0,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 142,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 7.155999999999949,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 143,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 7.311999999999898,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 144,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 7.405999999999949,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 145,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 7.561999999999898,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 146,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 7.655999999999949,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 147,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 7.811999999999898,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 148,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 7.969000000000051,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 149,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 8.061999999999898,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 150,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 8.219000000000051,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 151,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 8.375,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 152,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 8.469000000000051,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 153,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 8.625,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 154,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 8.719000000000051,
+      "ok": false
+    },
+    {
+      "kind": "response",
+      "seq": 155,
+      "result": -2.0,
+      "readback": 0.0,
+      "t_s": 8.875,
+      "ok": false
+    }
+  ]
+}

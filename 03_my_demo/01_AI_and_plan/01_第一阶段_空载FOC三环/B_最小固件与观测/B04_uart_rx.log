@@ -1,0 +1,5 @@
+COM8 115200 8N1, JustFloat, 20 bytes/frame
+Expected: 00 00 80 3F 00 00 20 C0 00 00 00 00 00 00 88 40 00 00 80 7F
+Received: 00 00 80 3F 00 00 20 C0 00 00 00 00 00 00 88 40 00 00 80 7F
+Decoded: (1.0, -2.5, 0.0, 4.25)
+PASS: 8 consecutive complete frames match

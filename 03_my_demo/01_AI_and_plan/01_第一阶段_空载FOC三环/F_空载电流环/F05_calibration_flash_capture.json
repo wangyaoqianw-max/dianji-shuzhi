@@ -1,0 +1,53 @@
+{
+  "flash_verified": true,
+  "legacy_before_sha256": "3b2207f6050946388799deb8563e5bb1894d8e0b363a1e9592cd4432ace55942",
+  "boot_before": [
+    0,
+    33,
+    192,
+    0
+  ],
+  "blank_boot": [
+    2042.0,
+    2043.0,
+    2043.0,
+    0.0
+  ],
+  "staged": [
+    2043.0,
+    2044.0,
+    2043.0,
+    3.0,
+    0.0
+  ],
+  "save_ack": [
+    34.0,
+    0.0,
+    2.0
+  ],
+  "record_hex": "435a4f31fb07fc07fb070100f12b270a",
+  "loaded": {
+    "zero": [
+      2043.0,
+      2044.0,
+      2043.0
+    ],
+    "angles_valid": 0.0,
+    "state": 1.0,
+    "conversion_error_A": 3.469446951953614e-18
+  },
+  "running": [
+    0,
+    32801,
+    209,
+    1
+  ],
+  "save_while_pwm_running": -2.0,
+  "stopped": [
+    0,
+    33,
+    208,
+    0
+  ],
+  "legacy_after_sha256": "3b2207f6050946388799deb8563e5bb1894d8e0b363a1e9592cd4432ace55942"
+}

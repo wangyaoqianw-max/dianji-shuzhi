@@ -1,0 +1,24 @@
+{
+  "startup_frames": 10,
+  "steady_frames": 200,
+  "frames_per_second": 200.4548230174861,
+  "initial": {
+    "ticks": 308,
+    "published": 62,
+    "completed": 61,
+    "skipped": 1,
+    "start_errors": 0,
+    "transfer_errors": 0,
+    "encode_errors": 0
+  },
+  "final": {
+    "ticks": 1567,
+    "published": 314,
+    "completed": 313,
+    "skipped": 1,
+    "start_errors": 0,
+    "transfer_errors": 0,
+    "encode_errors": 0
+  },
+  "can_reply": "d32290055AA00FF10203040506070"
+}

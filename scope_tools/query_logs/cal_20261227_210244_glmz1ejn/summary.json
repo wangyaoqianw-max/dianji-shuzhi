@@ -1,0 +1,43 @@
+{
+  "request": {
+    "angle": null,
+    "diag_only": true,
+    "scan": false,
+    "ma": 100,
+    "hold": 500,
+    "port": "COM8",
+    "replay": null,
+    "seq": null
+  },
+  "state": "diagnostic_only",
+  "events": [
+    [
+      37059.375,
+      30,
+      1,
+      12
+    ],
+    [
+      37059.421,
+      30,
+      2,
+      13
+    ],
+    [
+      37059.453,
+      30,
+      3,
+      12
+    ],
+    [
+      37059.484,
+      30,
+      4,
+      13
+    ]
+  ],
+  "trace": {
+    "generation": 0,
+    "driver_latched": false
+  }
+}

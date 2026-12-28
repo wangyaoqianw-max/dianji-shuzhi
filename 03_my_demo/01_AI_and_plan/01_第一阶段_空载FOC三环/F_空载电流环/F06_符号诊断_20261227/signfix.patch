@@ -1,0 +1,27 @@
+﻿diff --git "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_\346\225\205\351\232\234\345\277\253\347\205\247\345\275\222\346\241\243_original\\original_firmware\\source\\02_service\\service_motor\\service_motor.c" "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\02_service\\service_motor\\service_motor.c"
+index a85276a..fd7c001 100644
+--- "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_\346\225\205\351\232\234\345\277\253\347\205\247\345\275\222\346\241\243_original\\original_firmware\\source\\02_service\\service_motor\\service_motor.c"
++++ "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\02_service\\service_motor\\service_motor.c"
+@@ -79,7 +79,8 @@ static void motor_finish_step(service_motor_step_state_t state, uint32_t startCy
+ void service_motor_convert_current(const uint16_t raw[3], float amps[3])
+ {
+     for (unsigned int i = 0U; i < 3U; ++i) {
+-        amps[i] = ((int32_t)raw[i] - (int32_t)g_zeroRaw[i]) * BOARD_CURRENT_NOMINAL_A_PER_COUNT;
++        /* 实测低边采样三路相对“流入电机为正”均反号，统一取反。 */
++        amps[i] = ((int32_t)g_zeroRaw[i] - (int32_t)raw[i]) * BOARD_CURRENT_NOMINAL_A_PER_COUNT;
+     }
+ }
+ 
+diff --git "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_\346\225\205\351\232\234\345\277\253\347\205\247\345\275\222\346\241\243_original\\original_firmware\\source\\tests\\control_feedback_host_test.c" "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\tests\\control_feedback_host_test.c"
+index ffdb781..30bf585 100644
+--- "a/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\01_AI_and_plan\\01_\347\254\254\344\270\200\351\230\266\346\256\265_\347\251\272\350\275\275FOC\344\270\211\347\216\257\\F_\347\251\272\350\275\275\347\224\265\346\265\201\347\216\257\\F06_\346\225\205\351\232\234\345\277\253\347\205\247\345\275\222\346\241\243_original\\original_firmware\\source\\tests\\control_feedback_host_test.c"
++++ "b/E:\\AAAAA_Space\\01_workspace\\02_embedded\\2026\\12_20_dianji_shuzhi\\03_my_demo\\03_firmware\\G431_FOC\\tests\\control_feedback_host_test.c"
+@@ -171,7 +171,7 @@ int main(void)
+     service_motor_latch_fault(MOTOR_FAULT_NONE);
+     float snapshot[SERVICE_MOTOR_FAULT_CHANNELS];
+     service_motor_read_fault(snapshot);
+-    assert(snapshot[0] == MOTOR_FAULT_PHASE_CURRENT && snapshot[1] > 0.4f &&
++    assert(snapshot[0] == MOTOR_FAULT_PHASE_CURRENT && snapshot[1] < -0.4f &&
+            snapshot[2] == 0.0f && snapshot[3] == 0.0f &&
+            snapshot[5] == MOTOR_STEP_OUTPUT_DISABLED && snapshot[6] == 1.0f);
+     assert(service_motor_set_command(0U, 0));

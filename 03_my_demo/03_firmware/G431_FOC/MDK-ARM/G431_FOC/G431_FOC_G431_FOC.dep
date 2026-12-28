@@ -1,0 +1,1300 @@
+Dependencies for Project 'G431_FOC', Target 'G431_FOC': (DO NOT MODIFY !)
+CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
+F (../01_application/app.c)(0x6B310FD5)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\app.o --omf_browse g431_foc\app.crf --depend g431_foc\app.d)
+I (../01_application/app.h)(0x6B310A90)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\math.h)(0x60252378)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\string.h)(0x6025237E)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+I (../03_platform/platform_common/control_config.h)(0x6B30B890)
+I (../03_platform/platform_mcu/platform_pwm/d02_pwm_capture.h)(0x6B2FBFAA)
+I (../01_application/f06_alignment.h)(0x6B30B152)
+I (../01_application/f06_spin.h)(0x6B30B88F)
+I (../03_platform/platform_common/motor_config.h)(0x6B2FBFAA)
+I (../03_platform/platform_mcu/platform_canfd/platform_fdcan.h)(0x6B2F678A)
+I (../03_platform/platform_mcu/platform_pwm/platform_pwm.h)(0x6B310FB1)
+I (../03_platform/platform_mcu/platform_uart/platform_uart.h)(0x6B2FBF3B)
+I (../02_service/service_bus_voltage/service_bus_voltage.h)(0x6B2FC2B1)
+I (../02_service/service_calibration/service_calibration.h)(0x6B30B218)
+I (../02_service/service_calibration/service_calibration_store.h)(0x6B2FC54F)
+I (../02_service/service_command/service_command.h)(0x6B2FBFDB)
+I (../02_service/service_encoder/service_encoder.h)(0x6B30D000)
+I (../02_service/service_motor/service_motor.h)(0x6B30FD28)
+I (../01_application/f06_fixed_pulse.h)(0x6B30FD28)
+I (../01_application/f06_cal.h)(0x6B30FD47)
+I (../02_service/service_telemetry/service_telemetry.h)(0x6B3069EC)
+F (../01_application/f06_alignment.c)(0x6B30B444)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\f06_alignment.o --omf_browse g431_foc\f06_alignment.crf --depend g431_foc\f06_alignment.d)
+I (../01_application/f06_alignment.h)(0x6B30B152)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\math.h)(0x60252378)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (../03_platform/platform_common/control_config.h)(0x6B30B890)
+I (../03_platform/platform_common/motor_config.h)(0x6B2FBFAA)
+F (../01_application/f06_cal.c)(0x6B30FD66)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\f06_cal.o --omf_browse g431_foc\f06_cal.crf --depend g431_foc\f06_cal.d)
+I (../01_application/f06_cal.h)(0x6B30FD47)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (../01_application/f06_fixed_pulse.h)(0x6B30FD28)
+I (../03_platform/platform_common/control_config.h)(0x6B30B890)
+I (../03_platform/platform_common/motor_config.h)(0x6B2FBFAA)
+I (../02_service/service_encoder/service_encoder.h)(0x6B30D000)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\math.h)(0x60252378)
+F (../01_application/f06_spin.c)(0x6B30B890)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\f06_spin.o --omf_browse g431_foc\f06_spin.crf --depend g431_foc\f06_spin.d)
+I (../01_application/f06_spin.h)(0x6B30B88F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../03_platform/platform_common/control_config.h)(0x6B30B890)
+I (../03_platform/platform_common/motor_config.h)(0x6B2FBFAA)
+F (../01_application/Initialization/app_init.c)(0x6B2FC6A3)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\app_init.o --omf_browse g431_foc\app_init.crf --depend g431_foc\app_init.d)
+I (../01_application/Initialization/app_init.h)(0x6B2F6DEA)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (../01_application/app.h)(0x6B310A90)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../03_platform/platform_mcu/platform_pwm/d02_pwm_capture.h)(0x6B2FBFAA)
+I (../03_platform/platform_mcu/platform_adc/platform_adc.h)(0x6B2FC6E7)
+I (../03_platform/platform_mcu/platform_canfd/platform_fdcan.h)(0x6B2F678A)
+I (../03_platform/platform_mcu/platform_encoder/platform_encoder.h)(0x6B2FC730)
+I (../03_platform/platform_mcu/platform_spi/platform_spi.h)(0x6B2FC730)
+I (../03_platform/platform_mcu/platform_counter/platform_time.h)(0x6B2FC6A3)
+I (../02_service/service_calibration/service_calibration.h)(0x6B30B218)
+I (../02_service/service_calibration/service_calibration_store.h)(0x6B2FC54F)
+I (../02_service/service_motor/service_motor.h)(0x6B30FD28)
+I (../02_service/service_telemetry/service_telemetry.h)(0x6B3069EC)
+F (../01_application/Initialization/app_init.h)(0x6B2F6DEA)()
+F (../02_service/service_calibration/service_calibration.c)(0x6B30B218)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\service_calibration.o --omf_browse g431_foc\service_calibration.crf --depend g431_foc\service_calibration.d)
+I (../02_service/service_calibration/service_calibration.h)(0x6B30B218)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\math.h)(0x60252378)
+I (../03_platform/platform_common/control_config.h)(0x6B30B890)
+F (../02_service/service_calibration/service_calibration_store.c)(0x6B2FC550)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\service_calibration_store.o --omf_browse g431_foc\service_calibration_store.crf --depend g431_foc\service_calibration_store.d)
+I (../02_service/service_calibration/service_calibration_store.h)(0x6B2FC54F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\string.h)(0x6025237E)
+I (../03_platform/platform_common/control_config.h)(0x6B30B890)
+I (../03_platform/platform_mcu/platform_flash/platform_flash.h)(0x6B2FBBB6)
+F (../02_service/service_bus_voltage/service_bus_voltage.c)(0x6B2FC2B1)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\service_bus_voltage.o --omf_browse g431_foc\service_bus_voltage.crf --depend g431_foc\service_bus_voltage.d)
+I (../02_service/service_bus_voltage/service_bus_voltage.h)(0x6B2FC2B1)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../03_platform/platform_common/board_config.h)(0x6B2FC286)
+I (../03_platform/platform_common/control_config.h)(0x6B30B890)
+I (../03_platform/platform_mcu/platform_adc/platform_adc.h)(0x6B2FC6E7)
+F (../02_service/service_motor/service_motor.c)(0x6B30FD28)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\service_motor.o --omf_browse g431_foc\service_motor.crf --depend g431_foc\service_motor.d)
+I (../02_service/service_motor/service_motor.h)(0x6B30FD28)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../03_platform/platform_common/board_config.h)(0x6B2FC286)
+I (../03_platform/platform_common/control_config.h)(0x6B30B890)
+I (../04_implementation/impl_middleware/impl_foc/foc_control/foc_control.h)(0x6B306F19)
+I (../04_implementation/impl_middleware/impl_foc/foc_algorithm/foc_algorithm.h)(0x6B2FC6A4)
+I (../03_platform/platform_mcu/platform_pwm/platform_pwm.h)(0x6B310FB1)
+I (../03_platform/platform_mcu/platform_counter/platform_time.h)(0x6B2FC6A3)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\math.h)(0x60252378)
+F (../02_service/service_command/service_command.c)(0x6B2FC062)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\service_command.o --omf_browse g431_foc\service_command.crf --depend g431_foc\service_command.d)
+I (../02_service/service_command/service_command.h)(0x6B2FBFDB)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+F (../04_implementation/impl_mcu/impl_pwm/platform_pwm_g431.c)(0x6B310FD5)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\platform_pwm_g431.o --omf_browse g431_foc\platform_pwm_g431.crf --depend g431_foc\platform_pwm_g431.d)
+I (../03_platform/platform_mcu/platform_pwm/platform_pwm.h)(0x6B310FB1)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (../03_platform/platform_common/board_config.h)(0x6B2FC286)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../04_implementation/impl_mcu/impl_pwm/d02_pwm_capture.c)(0x6B2FBFAA)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\d02_pwm_capture.o --omf_browse g431_foc\d02_pwm_capture.crf --depend g431_foc\d02_pwm_capture.d)
+I (../03_platform/platform_mcu/platform_pwm/d02_pwm_capture.h)(0x6B2FBFAA)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../03_platform/platform_common/board_config.h)(0x6B2FC286)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../04_implementation/impl_middleware/impl_foc/foc_control/foc_control.c)(0x6B306F19)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\foc_control.o --omf_browse g431_foc\foc_control.crf --depend g431_foc\foc_control.d)
+I (../04_implementation/impl_middleware/impl_foc/foc_control/foc_control.h)(0x6B306F19)
+I (../04_implementation/impl_middleware/impl_foc/foc_algorithm/foc_algorithm.h)(0x6B2FC6A4)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\math.h)(0x60252378)
+I (../03_platform/platform_common/board_config.h)(0x6B2FC286)
+F (../02_service/service_encoder/service_encoder.c)(0x6B30D000)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\service_encoder.o --omf_browse g431_foc\service_encoder.crf --depend g431_foc\service_encoder.d)
+I (../02_service/service_encoder/service_encoder.h)(0x6B30D000)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../03_platform/platform_common/board_config.h)(0x6B2FC286)
+I (../03_platform/platform_common/motor_config.h)(0x6B2FBFAA)
+I (../03_platform/platform_mcu/platform_encoder/platform_encoder.h)(0x6B2FC730)
+I (../03_platform/platform_mcu/platform_spi/platform_spi.h)(0x6B2FC730)
+F (../02_service/service_telemetry/service_telemetry.c)(0x6B3084D3)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\service_telemetry.o --omf_browse g431_foc\service_telemetry.crf --depend g431_foc\service_telemetry.d)
+I (../02_service/service_telemetry/service_telemetry.h)(0x6B3069EC)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../03_platform/platform_mcu/platform_pwm/d02_pwm_capture.h)(0x6B2FBFAA)
+I (../../../../02_middleware_all/justfloat/include/justfloat.h)(0x6B289B95)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../02_service/service_encoder/service_encoder.h)(0x6B30D000)
+I (../03_platform/platform_mcu/platform_adc/platform_adc.h)(0x6B2FC6E7)
+I (../02_service/service_bus_voltage/service_bus_voltage.h)(0x6B2FC2B1)
+I (../02_service/service_calibration/service_calibration.h)(0x6B30B218)
+I (../02_service/service_calibration/service_calibration_store.h)(0x6B2FC54F)
+I (../02_service/service_motor/service_motor.h)(0x6B30FD28)
+I (../../../../02_middleware_all/telemetry_tx/include/telemetry_tx.h)(0x6B2899B1)
+I (../04_implementation/impl_mcu/impl_uart/telemetry_tx_g431.h)(0x6B2FC004)
+F (../02_service/service_telemetry/service_telemetry.h)(0x6B3069EC)()
+F (../03_platform/platform_common/platform_error.h)(0x6B2F6A45)()
+F (../03_platform/platform_common/platform_type.h)(0x6B2F6A45)()
+F (../03_platform/platform_mcu/platform_adc/platform_adc.h)(0x6B2FC6E7)()
+F (../03_platform/platform_mcu/platform_canfd/platform_fdcan.h)(0x6B2F678A)()
+F (../03_platform/platform_mcu/platform_counter/platform_counter.h)(0x6B2F6A45)()
+F (../03_platform/platform_mcu/platform_counter/platform_time.h)(0x6B2FC6A3)()
+F (../03_platform/platform_mcu/platform_flash/platform_flash.h)(0x6B2FBBB6)()
+F (../03_platform/platform_mcu/platform_led/platform_led.h)(0x6B2F6A45)()
+F (../03_platform/platform_mcu/platform_pwm/platform_pwm.h)(0x6B310FB1)()
+F (../03_platform/platform_mcu/platform_uart/platform_uart.h)(0x6B2FBF3B)()
+F (../04_implementation/impl_mcu/impl_spi/platform_spi_g431.c)(0x6B2FC730)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\platform_spi_g431.o --omf_browse g431_foc\platform_spi_g431.crf --depend g431_foc\platform_spi_g431.d)
+I (../03_platform/platform_mcu/platform_spi/platform_spi.h)(0x6B2FC730)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+I (../03_platform/platform_mcu/platform_counter/platform_time.h)(0x6B2FC6A3)
+F (../04_implementation/impl_mcu/impl_encoder/mt6816.c)(0x6B2FC731)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\mt6816.o --omf_browse g431_foc\mt6816.crf --depend g431_foc\mt6816.d)
+I (../03_platform/platform_mcu/platform_encoder/platform_encoder.h)(0x6B2FC730)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../03_platform/platform_mcu/platform_spi/platform_spi.h)(0x6B2FC730)
+F (../04_implementation/impl_mcu/impl_flash/platform_flash_g431.c)(0x6B2FC54F)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\platform_flash_g431.o --omf_browse g431_foc\platform_flash_g431.crf --depend g431_foc\platform_flash_g431.d)
+I (../03_platform/platform_mcu/platform_flash/platform_flash.h)(0x6B2FBBB6)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\string.h)(0x6025237E)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../04_implementation/impl_mcu/impl_adc/platform_adc_g431.c)(0x6B2FC6E7)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\platform_adc_g431.o --omf_browse g431_foc\platform_adc_g431.crf --depend g431_foc\platform_adc_g431.d)
+I (../03_platform/platform_mcu/platform_adc/platform_adc.h)(0x6B2FC6E7)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../03_platform/platform_common/board_config.h)(0x6B2FC286)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../04_implementation/impl_mcu/impl_uart/platform_uart_g431.c)(0x6B2FBF3B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\platform_uart_g431.o --omf_browse g431_foc\platform_uart_g431.crf --depend g431_foc\platform_uart_g431.d)
+I (../03_platform/platform_mcu/platform_uart/platform_uart.h)(0x6B2FBF3B)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Core/Inc/usart.h)(0x6B2F63C1)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../04_implementation/impl_mcu/impl_uart/telemetry_tx_g431.c)(0x6B2FC004)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\telemetry_tx_g431.o --omf_browse g431_foc\telemetry_tx_g431.crf --depend g431_foc\telemetry_tx_g431.d)
+I (../04_implementation/impl_mcu/impl_uart/telemetry_tx_g431.h)(0x6B2FC004)
+I (../../../../02_middleware_all/telemetry_tx/include/telemetry_tx.h)(0x6B2899B1)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Core/Inc/usart.h)(0x6B2F63C1)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../04_implementation/impl_mcu/impl_canfd/platform_fdcan_g431.c)(0x6B2F678A)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\platform_fdcan_g431.o --omf_browse g431_foc\platform_fdcan_g431.crf --depend g431_foc\platform_fdcan_g431.d)
+I (../03_platform/platform_mcu/platform_canfd/platform_fdcan.h)(0x6B2F678A)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Core/Inc/fdcan.h)(0x6B2F63C0)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../04_implementation/impl_mcu/impl_counter/platform_time_g431.c)(0x6B2FC6A3)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\platform_time_g431.o --omf_browse g431_foc\platform_time_g431.crf --depend g431_foc\platform_time_g431.d)
+I (../03_platform/platform_mcu/platform_counter/platform_time.h)(0x6B2FC6A3)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../../../../02_middleware_all/justfloat/src/justfloat.c)(0x6B289B95)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\justfloat.o --omf_browse g431_foc\justfloat.crf --depend g431_foc\justfloat.d)
+I (../../../../02_middleware_all/justfloat/include/justfloat.h)(0x6B289B95)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\float.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\string.h)(0x6025237E)
+F (../../../../02_middleware_all/telemetry_tx/src/telemetry_tx.c)(0x6B2899C6)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\telemetry_tx.o --omf_browse g431_foc\telemetry_tx.crf --depend g431_foc\telemetry_tx.d)
+I (../../../../02_middleware_all/telemetry_tx/include/telemetry_tx.h)(0x6B2899B1)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\string.h)(0x6025237E)
+F (../04_implementation/impl_middleware/impl_foc/foc_algorithm/foc_algorithm.c)(0x6B2FC6A4)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\foc_algorithm.o --omf_browse g431_foc\foc_algorithm.crf --depend g431_foc\foc_algorithm.d)
+I (../04_implementation/impl_middleware/impl_foc/foc_algorithm/foc_algorithm.h)(0x6B2FC6A4)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\float.h)(0x6025237E)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\math.h)(0x60252378)
+F (startup_stm32g431xx.s)(0x6B2F63C4)(--cpu Cortex-M4.fp.sp -g --apcs=interwork -I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include--pd "__UVISION_VERSION SETA 538" --pd "_RTE_ SETA 1" --pd "STM32G431xx SETA 1" --pd "_RTE_ SETA 1"--list startup_stm32g431xx.lst --xref -o g431_foc\startup_stm32g431xx.o --depend g431_foc\startup_stm32g431xx.d)
+F (../Core/Src/main.c)(0x6B310A90)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\main.o --omf_browse g431_foc\main.crf --depend g431_foc\main.d)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+I (../Core/Inc/fdcan.h)(0x6B2F63C0)
+I (../Core/Inc/usart.h)(0x6B2F63C1)
+I (../Core/Inc/gpio.h)(0x6B2F63C0)
+I (../01_application/app.h)(0x6B310A90)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (../03_platform/platform_mcu/platform_pwm/platform_pwm.h)(0x6B310FB1)
+I (../01_application/Initialization/app_init.h)(0x6B2F6DEA)
+F (../Core/Src/gpio.c)(0x6B2F668C)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\gpio.o --omf_browse g431_foc\gpio.crf --depend g431_foc\gpio.d)
+I (../Core/Inc/gpio.h)(0x6B2F63C0)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Core/Src/fdcan.c)(0x6B2F66D8)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\fdcan.o --omf_browse g431_foc\fdcan.crf --depend g431_foc\fdcan.d)
+I (../Core/Inc/fdcan.h)(0x6B2F63C0)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Core/Src/usart.c)(0x6B2F6CD4)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\usart.o --omf_browse g431_foc\usart.crf --depend g431_foc\usart.d)
+I (../Core/Inc/usart.h)(0x6B2F63C1)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Core/Src/stm32g4xx_it.c)(0x6B310A90)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_it.o --omf_browse g431_foc\stm32g4xx_it.crf --depend g431_foc\stm32g4xx_it.d)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_it.h)(0x6B2F63C1)
+I (../01_application/app.h)(0x6B310A90)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdbool.h)(0x6025237C)
+I (../Core/Inc/usart.h)(0x6B2F63C1)
+F (../Core/Src/stm32g4xx_hal_msp.c)(0x6B2F63C1)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_msp.o --omf_browse g431_foc\stm32g4xx_hal_msp.crf --depend g431_foc\stm32g4xx_hal_msp.d)
+I (../Core/Inc/main.h)(0x6B2F668C)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_fdcan.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_fdcan.o --omf_browse g431_foc\stm32g4xx_hal_fdcan.crf --depend g431_foc\stm32g4xx_hal_fdcan.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal.o --omf_browse g431_foc\stm32g4xx_hal.crf --depend g431_foc\stm32g4xx_hal.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_rcc.o --omf_browse g431_foc\stm32g4xx_hal_rcc.crf --depend g431_foc\stm32g4xx_hal_rcc.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_rcc_ex.o --omf_browse g431_foc\stm32g4xx_hal_rcc_ex.crf --depend g431_foc\stm32g4xx_hal_rcc_ex.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_flash.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_flash.o --omf_browse g431_foc\stm32g4xx_hal_flash.crf --depend g431_foc\stm32g4xx_hal_flash.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_flash_ex.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_flash_ex.o --omf_browse g431_foc\stm32g4xx_hal_flash_ex.crf --depend g431_foc\stm32g4xx_hal_flash_ex.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_flash_ramfunc.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_flash_ramfunc.o --omf_browse g431_foc\stm32g4xx_hal_flash_ramfunc.crf --depend g431_foc\stm32g4xx_hal_flash_ramfunc.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_gpio.o --omf_browse g431_foc\stm32g4xx_hal_gpio.crf --depend g431_foc\stm32g4xx_hal_gpio.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_exti.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_exti.o --omf_browse g431_foc\stm32g4xx_hal_exti.crf --depend g431_foc\stm32g4xx_hal_exti.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_dma.o --omf_browse g431_foc\stm32g4xx_hal_dma.crf --depend g431_foc\stm32g4xx_hal_dma.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma_ex.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_dma_ex.o --omf_browse g431_foc\stm32g4xx_hal_dma_ex.crf --depend g431_foc\stm32g4xx_hal_dma_ex.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_pwr.o --omf_browse g431_foc\stm32g4xx_hal_pwr.crf --depend g431_foc\stm32g4xx_hal_pwr.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_pwr_ex.o --omf_browse g431_foc\stm32g4xx_hal_pwr_ex.crf --depend g431_foc\stm32g4xx_hal_pwr_ex.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_cortex.o --omf_browse g431_foc\stm32g4xx_hal_cortex.crf --depend g431_foc\stm32g4xx_hal_cortex.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_tim.o --omf_browse g431_foc\stm32g4xx_hal_tim.crf --depend g431_foc\stm32g4xx_hal_tim.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_tim_ex.o --omf_browse g431_foc\stm32g4xx_hal_tim_ex.crf --depend g431_foc\stm32g4xx_hal_tim_ex.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_uart.o --omf_browse g431_foc\stm32g4xx_hal_uart.crf --depend g431_foc\stm32g4xx_hal_uart.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\stm32g4xx_hal_uart_ex.o --omf_browse g431_foc\stm32g4xx_hal_uart_ex.crf --depend g431_foc\stm32g4xx_hal_uart_ex.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)
+F (../Core/Src/system_stm32g4xx.c)(0x6B2B7465)(--c99 -c --cpu Cortex-M4.fp.sp -g -O3 --apcs=interwork --split_sections -I ../01_application -I ../02_service/service_telemetry -I ../02_service/service_encoder -I ../02_service/service_motor -I ../02_service/service_bus_voltage -I ../02_service/service_calibration -I ../02_service/service_command -I ../03_platform/platform_mcu/platform_spi -I ../03_platform/platform_mcu/platform_encoder -I ../04_implementation/impl_middleware/impl_foc/foc_algorithm -I ../04_implementation/impl_middleware/impl_foc/foc_control -I ../03_platform/platform_common -I ../03_platform/platform_mcu -I ../03_platform/platform_mcu/platform_adc -I ../03_platform/platform_mcu/platform_canfd -I ../03_platform/platform_mcu/platform_counter -I ../03_platform/platform_mcu/platform_flash -I ../03_platform/platform_mcu/platform_led -I ../03_platform/platform_mcu/platform_pwm -I ../03_platform/platform_mcu/platform_uart -I ../../../../02_middleware_all/justfloat/include -I ../../../../02_middleware_all/telemetry_tx/include -I ../04_implementation/impl_mcu/impl_uart -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include-I.\RTE\_G431_FOC-IE:\APP\ProgramFile\MDK\Packs\ARM\CMSIS\5.9.0\CMSIS\Core\Include-D__UVISION_VERSION="538" -D_RTE_ -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o g431_foc\system_stm32g4xx.o --omf_browse g431_foc\system_stm32g4xx.crf --depend g431_foc\system_stm32g4xx.d)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h)(0x6B2B7465)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6B2B741F)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6B2B741F)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6B2B7465)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6B2F63C1)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6B2B7465)
+I (E:\APP\ProgramFile\MDK\Core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_fdcan.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x6B2B7465)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x6B2B7465)

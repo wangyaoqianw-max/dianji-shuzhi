@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIM6010-8 · 从转子到关节输出</title>
+<style>
+:root{color-scheme:dark;--bg:#10161d;--panel:#17222d;--line:#334554;--text:#ecf3f7;--muted:#b3c4cf;--motor:#69dfeb;--output:#ffc078}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#243949,var(--bg) 65%);color:var(--text);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1100px,calc(100% - 36px));margin:0 auto;padding:46px 0}
+header{margin-bottom:24px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.16;margin:0 0 10px}
+h2,h3,p,figure{margin:0}
+p{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+button{font:inherit;color:var(--text);background:#263747;border:1px solid #576c7e;border-radius:8px;padding:7px 13px;cursor:pointer}
+button.primary{background:var(--motor);border-color:var(--motor);color:#10202b;font-weight:700}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--output);outline-offset:3px}
+.toggle{margin-left:auto;display:flex;gap:8px;align-items:center}
+input{accent-color:var(--output)}
+.mechanism{display:grid;grid-template-columns:1fr minmax(130px,.55fr) 1fr;align-items:center;gap:15px;padding:32px 18px 24px;text-align:center;background:linear-gradient(#26374845 1px,transparent 1px),linear-gradient(90deg,#26374845 1px,transparent 1px);background-size:24px 24px}
+.motor{--accent:var(--motor)}.output{--accent:var(--output)}
+.machine{height:224px;display:grid;place-items:center;position:relative}
+.housing{position:absolute;width:166px;height:166px;border:9px solid #566876;border-radius:50%;box-shadow:0 0 0 2px #8295a2,inset 0 0 18px #091119;background:#101820}
+.housing::after{content:"";position:absolute;inset:4px;border:2px dashed #536673;border-radius:inherit}
+.disk{width:111px;height:111px;position:relative;display:grid;place-items:center;border-radius:50%;background:repeating-conic-gradient(from 5deg,#243a49 0 35deg,#435a69 35deg 45deg);border:3px solid var(--accent);box-shadow:0 0 15px #05080c}
+.disk::before{content:"";position:absolute;top:5px;left:calc(50% - 4px);width:8px;height:17px;border-radius:2px;background:var(--accent)}
+.hub{width:31px;height:31px;border-radius:50%;background:#13212b;border:3px solid var(--accent);z-index:1}
+.arm{position:absolute;left:calc(50% - 7px);bottom:50%;height:94px;width:14px;background:var(--output);border-radius:7px;box-shadow:0 0 0 2px #3b2a21;transform-origin:50% 100%}
+.arm::before{content:"";position:absolute;top:-6px;left:-6px;width:26px;height:22px;border-radius:6px;background:#ffdda9;border:2px solid #5d4734}
+.arm[hidden]{display:none}
+.machine-label{color:var(--accent);font-weight:700}
+.angle{font:700 clamp(20px,4vw,37px)/1.25 Consolas,monospace;color:var(--accent);display:block;margin:4px 0}
+.gearbox{padding:13px 8px;border:1px solid #546b7d;border-radius:10px;background:#223341}
+.gearbox strong{display:block;font:700 29px Consolas,monospace}
+.gearbox span{display:block;color:var(--muted);font-size:14px}
+.slider{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;padding:15px 18px;border-top:1px solid var(--line)}
+.slider input{width:100%;margin:0}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.notes article{padding:18px}.notes h2{font-size:19px;margin-bottom:5px}
+details{padding:16px 18px}
+summary{cursor:pointer;font-weight:700}
+img{display:block;width:100%;height:auto;border-radius:8px;margin-top:14px}
+figcaption{color:var(--muted);font-size:14px;margin-top:9px}
+a{color:var(--motor)}
+@media(max-width:660px){main{padding-top:26px}.mechanism{gap:6px;padding:10px 6px}.machine{height:146px}.housing{width:105px;height:105px;border-width:6px}.disk{width:70px;height:70px}.hub{width:21px;height:21px}.arm{height:60px}.gearbox strong{font-size:20px}.gearbox span,.mechanism p{font-size:12px}.machine-label{font-size:14px}.mechanism{grid-template-columns:1fr 78px 1fr}.notes{grid-template-columns:1fr}.toggle{margin-left:0}.slider{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>GIM6010-8 关节怎么转</h1>
+  <p>电机转子 → 行星减速器 → 输出轴 → 机器人下一节连杆</p>
+</header>
+<section class="panel" aria-label="关节运动演示">
+  <div class="controls">
+    <button type="button" class="primary" id="play">播放</button>
+    <button type="button" id="turn">转子转一圈</button>
+    <button type="button" id="reset">归零</button>
+    <label class="toggle"><input type="checkbox" id="showLoad" checked> 显示连杆与负载</label>
+  </div>
+  <div class="mechanism">
+    <div class="motor">
+      <div class="machine" aria-hidden="true">
+        <div class="housing"></div>
+        <div class="disk" id="rotor"><span class="hub"></span></div>
+      </div>
+      <h2 class="machine-label">电机转子</h2>
+      <output id="rotorAngle" class="angle" for="angle">0.0°</output>
+      <p>相对于定子转动</p>
+    </div>
+    <div class="gearbox">
+      <strong>8:1</strong>
+      <span>行星减速</span>
+      <span aria-hidden="true">→</span>
+    </div>
+    <div class="output">
+      <div class="machine" aria-hidden="true">
+        <div class="housing"></div>
+        <div class="disk" id="flange"><span class="arm" id="arm"></span><span class="hub"></span></div>
+      </div>
+      <h2 class="machine-label">减速器输出轴</h2>
+      <output id="outputAngle" class="angle" for="angle">0.0°</output>
+      <p id="outputCaption">橙色连杆随输出轴转</p>
+    </div>
+  </div>
+  <div class="slider">
+    <label for="angle">拖动转子角度</label>
+    <input type="range" id="angle" min="0" max="2880" value="0" step="0.1">
+  </div>
+</section>
+<div class="notes">
+  <article class="panel">
+    <h2>固定端接上一节连杆</h2>
+    <p>电机外壳及固定安装面随上一节连杆运动。图中的灰色环以外壳为参考保持静止，代表固定侧。</p>
+  </article>
+  <article class="panel">
+    <h2>负载接减速器输出端</h2>
+    <p>下一节连杆通过与实物匹配的输出接口连接，跟随输出轴转动。负载可以是连杆自身、它带着的其他关节，或连杆末端的物体。</p>
+  </article>
+</div>
+<details class="panel" open>
+  <summary>对照资料中的爆炸结构图</summary>
+  <figure>
+    <img src="01_shuzhi/07_电机参数/24V/结构示意图.png" alt="从左到右标出可选扭矩传感器、减速器输出轴、外壳、轴承、两级减速器、定子、转子和驱动盖的资料图">
+    <figcaption>原图左侧的“减速器输出轴”是动端，右侧为驱动板和驱动盖一侧。扭矩传感器、第二编码器及抱闸为选配。安装接口和孔位以实际装配版本及对应<a href="01_shuzhi/07_电机参数/电机厂原资料/GIM6010-8安装尺寸图_25072401%20(2).pdf">安装尺寸图</a>为准。</figcaption>
+  </figure>
+</details>
+<p style="margin-top:14px">动画按同一正方向展示理想角度关系。转子累计转 360°，输出端累计转 45°。“显示连杆与负载”用于辨认装配位置，动画未计算负载动力学。</p>
+</main>
+<script>
+const ratio = 8;
+const angle = document.querySelector('#angle');
+const rotor = document.querySelector('#rotor');
+const flange = document.querySelector('#flange');
+const rotorAngle = document.querySelector('#rotorAngle');
+const outputAngle = document.querySelector('#outputAngle');
+const play = document.querySelector('#play');
+let frame = 0;
+let previousTime = null;
+let target = 0;
+
+function render(degrees) {
+  angle.value = degrees;
+  const output = degrees / ratio;
+  rotor.style.transform = 'rotate(' + degrees + 'deg)';
+  flange.style.transform = 'rotate(' + output + 'deg)';
+  rotorAngle.value = degrees.toFixed(1) + '°';
+  outputAngle.value = output.toFixed(1) + '°';
+}
+
+function stop() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  previousTime = null;
+  play.textContent = '播放';
+}
+
+function animate(time) {
+  const elapsed = previousTime === null ? 0 : Math.min(time - previousTime, 50);
+  previousTime = time;
+  const next = Math.min(Number(angle.value) + elapsed * 0.36, target);
+  render(next);
+  if (next >= target) {
+    stop();
+    return;
+  }
+  frame = requestAnimationFrame(animate);
+}
+
+function start(end) {
+  stop();
+  target = end;
+  play.textContent = '暂停';
+  frame = requestAnimationFrame(animate);
+}
+
+play.addEventListener('click', () => {
+  if (frame) {
+    stop();
+    return;
+  }
+  if (Number(angle.value) >= Number(angle.max)) render(0);
+  start(Number(angle.max));
+});
+
+document.querySelector('#turn').addEventListener('click', () => {
+  if (Number(angle.value) + 360 > Number(angle.max)) render(0);
+  start(Number(angle.value) + 360);
+});
+
+document.querySelector('#reset').addEventListener('click', () => {
+  stop();
+  render(0);
+});
+
+angle.addEventListener('input', () => {
+  stop();
+  render(Number(angle.value));
+});
+
+document.querySelector('#showLoad').addEventListener('change', (event) => {
+  const show = event.target.checked;
+  document.querySelector('#arm').hidden = !show;
+  document.querySelector('#outputCaption').textContent = show ? '橙色连杆随输出轴转' : '空载时输出轴仍会转动';
+});
+
+render(0);
+</script>
+</body>
+</html>

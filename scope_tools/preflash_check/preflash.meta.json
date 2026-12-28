@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-27T12:06:38+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "seconds_requested": 1.0,
+  "seconds_elapsed": 1.0320000000001528,
+  "raw_bytes": 10165,
+  "frames": 40,
+  "channel_counts": [
+    62
+  ],
+  "first_ts": 0.0,
+  "last_ts": 0.9530000000004293,
+  "raw_path": "scope_tools\\preflash_check\\preflash.bin",
+  "frames_path": "scope_tools\\preflash_check\\preflash.jsonl"
+}

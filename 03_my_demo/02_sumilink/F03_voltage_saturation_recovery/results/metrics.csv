@@ -1,0 +1,4 @@
+case_name,omega_e_rad_s,policy,steady_error_A,peak_tracking_error_A,peak_id_during_iq_A,axis_limit_samples,circle_limit_samples,exit_ms,recovery_ms
+rollback,0,0,0.354638423543658,1.24536180794239,0.800001097019565,202,394,0,2.8
+conditional,0,1,0.354638225924305,1.24536180794239,0.800001097019565,397,400,0,2.5
+back_calculation,0,2,0.354638225924294,1.24536180794239,0.864314961479069,400,400,0,2.3

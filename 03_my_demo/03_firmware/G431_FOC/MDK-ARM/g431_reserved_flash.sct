@@ -1,0 +1,12 @@
+; 0x0801F000 is for current offsets; 0x0801F800 retains the legacy ENC1 page.
+LR_IROM1 0x08000000 0x0001F000 {
+  ER_IROM1 0x08000000 0x0001F000 {
+    *.o (RESET, +First)
+    *(InRoot$$Sections)
+    .ANY (+RO)
+    .ANY (+XO)
+  }
+  RW_IRAM1 0x20000000 0x00008000 {
+    .ANY (+RW +ZI)
+  }
+}

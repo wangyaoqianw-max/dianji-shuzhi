@@ -1,0 +1,20 @@
+{
+  "captured_at": "2026-12-27T12:08:53+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "raw_bytes": 168926,
+  "frames": 670,
+  "channel_counts": [
+    62
+  ],
+  "sent": true,
+  "stop_sent": false,
+  "events": {
+    "request_hex": "a5 19 01 00 00 00 00 1b",
+    "stop_request_hex": "a5 30 02 00 00 00 00 e0",
+    "opened_monotonic": 5011.25,
+    "ready_monotonic": 5024.718,
+    "request_sent_monotonic": 5024.968,
+    "capture_end_monotonic": 5028.0
+  }
+}

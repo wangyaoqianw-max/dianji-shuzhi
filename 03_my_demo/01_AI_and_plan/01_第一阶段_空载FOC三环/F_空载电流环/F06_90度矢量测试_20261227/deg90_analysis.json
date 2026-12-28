@@ -1,0 +1,49 @@
+{
+  "firmware_result": {
+    "stop_reason": 8,
+    "fault_code": 0,
+    "electrical_reference_valid": true,
+    "offset_rad": 2.4220986366271973,
+    "calibrated_electrical_angle_after_stop_rad": 1.5616495609283447,
+    "committed_final": 15431,
+    "late_count": 0,
+    "feedback_reject_count": 0
+  },
+  "command": {
+    "fixed_electrical_angle_rad": 1.5707963267948966,
+    "current_mA": 200,
+    "timeout_ms": 3000
+  },
+  "currents_after_ramp": {
+    "n": 52,
+    "Ialpha_A": 0.0009296123798077002,
+    "Ibeta_A": 0.19858342435787252,
+    "magnetic_angle_rad": 1.566115142590049,
+    "Ia_A": 0.0015493539663461538,
+    "Ib_A": 0.17213322566105768,
+    "Ic_A": -0.17182335486778846,
+    "Id_in_zero_degree_frame_A": 0.0009296123798077002,
+    "Iq_in_zero_degree_frame_A": 0.19858342435787252
+  },
+  "max_phase_abs_A": {
+    "A": 0.0966796875,
+    "B": 0.24169921875,
+    "C": 0.249755859375
+  },
+  "motion": {
+    "raw_start": 8909,
+    "raw_last_active": 8936,
+    "raw_max": 8936,
+    "raw_min": 8909,
+    "counts_max_delta": 27,
+    "relative_mech_rad_max": 0.010354370810091496,
+    "electrical_rad_delta_max": 0.14496111869812012,
+    "motor_shaft_deg": 0.593261746931698,
+    "output_shaft_deg_gear8": 0.07415771836646225,
+    "raw_after_stop_settled": 8934
+  },
+  "assessment": {
+    "true_target_reached": false,
+    "reason": "Firmware stopped when cumulative mechanical displacement first exceeded 0.01 rad; actual max was 0.010354 rad (27 encoder counts, about 0.593 deg at motor shaft / 0.074 deg at output after 8:1). The motion was stick-slip creep (one count per roughly 200 ms) and encoder settled back 8936 to 8934 after shutdown, so a true stable +90 deg equilibrium was not established. Candidate offset 2.422099 rad must not be trusted as calibration."
+  }
+}

@@ -1,0 +1,19 @@
+[警告: The model name 'E04_FOC_Comparison' is shadowing another name in the MATLAB workspace or path. Type "which -all E04_FOC_Comparison" at the command line to find the other
+uses of this name. You should change the name of the model to avoid problems.] 
+[> 位置：run_e04_simulink (第 12 行)] 
+      output       max_absolute_error
+    ___________    __________________
+
+    "i_alpha_A"        2.9736e-09    
+    "i_beta_A"         1.8379e-08    
+    "id_A"             7.2758e-08    
+    "iq_A"              2.316e-08    
+    "u_alpha_V"         9.234e-07    
+    "u_beta_V"         2.1674e-07    
+    "duty_a"           4.3921e-08    
+    "duty_b"            2.768e-08    
+    "duty_c"           3.3556e-08    
+    "scale"               1.2e-08    
+    "valid"                     0    
+
+E04 PASS: 13 cases, maximum absolute error 9.23401382e-07

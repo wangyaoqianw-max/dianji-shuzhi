@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-27T16:01:04+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "seconds_requested": 1.0,
+  "seconds_elapsed": 1.0,
+  "raw_bytes": 9748,
+  "frames": 38,
+  "channel_counts": [
+    62
+  ],
+  "first_ts": 0.0,
+  "last_ts": 0.9220000000022992,
+  "raw_path": "scope_tools\\query_logs\\enc1_off_20261227_160103.bin",
+  "frames_path": "scope_tools\\query_logs\\enc1_off_20261227_160103.jsonl"
+}

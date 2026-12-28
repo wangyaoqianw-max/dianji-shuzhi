@@ -1,0 +1,58 @@
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.23.0                  
+      -------------------------------------------------------------------
+
+ST-LINK SN  : 0667FF495169695067233021
+ST-LINK FW  : V2J40M27
+Board       : --
+Voltage     : 3.21V
+SWD freq    : 950 KHz
+Connect mode: Hot Plug
+Reset mode  : Software reset
+Device ID   : 0x468
+Revision ID : Rev X
+Device name : STM32G43x/G44x
+NVM size    : 128 KBytes
+Device type : MCU
+Device CPU  : Cortex-M4
+BL Version  : 0xD4
+
+
+Reading 32-bit memory content
+  Size          : 4 Bytes
+  Address:      : 0x40012C00
+0x40012C00 : 000000C0
+
+
+
+Reading 32-bit memory content
+  Size          : 4 Bytes
+  Address:      : 0x40012C20
+0x40012C20 : 00000000
+
+
+
+Reading 32-bit memory content
+  Size          : 4 Bytes
+  Address:      : 0x40012C44
+0x40012C44 : 00000021
+
+
+
+Reading 32-bit memory content
+  Size          : 8 Bytes
+  Address:      : 0x48000410
+0x48000410 : 00000888 00000000
+
+
+
+UPLOADING ...
+  File          : scope_tools/query_logs/f06_fixed_pulse_boot_20261227/cal_after.bin
+  Size          : 4096 Bytes
+  Address:      : 0x801F000
+Read progress:
+�������������������������������������������������� 0%
+�������������������������������������������������� 100%
+
+Data read successfully
+Time elapsed during read operation is: 00:00:00.064

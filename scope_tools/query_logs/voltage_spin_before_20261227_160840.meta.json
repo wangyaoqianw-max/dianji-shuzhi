@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-12-27T16:08:41+08:00",
+  "port": "COM8",
+  "baud": 115200,
+  "seconds_requested": 0.8,
+  "seconds_elapsed": 0.8279999999977008,
+  "raw_bytes": 8111,
+  "frames": 32,
+  "channel_counts": [
+    62
+  ],
+  "first_ts": 0.0,
+  "last_ts": 0.7659999999996217,
+  "raw_path": "scope_tools\\query_logs\\voltage_spin_before_20261227_160840.bin",
+  "frames_path": "scope_tools\\query_logs\\voltage_spin_before_20261227_160840.jsonl"
+}

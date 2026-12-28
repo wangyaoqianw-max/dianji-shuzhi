@@ -1,0 +1,37 @@
+{
+  "result": "alignment_failed",
+  "align_ma": 80,
+  "result_wait_s": 8.0,
+  "frames_62": 208,
+  "frames_other": 0,
+  "udp_errors": 0,
+  "raw_bytes": 52693,
+  "sequence": 108,
+  "ack": {
+    "t_s": 2.0460000000002765,
+    "result": 0
+  },
+  "stop": {
+    "t_s": 4.234000000000378,
+    "code": 10,
+    "fault": 17,
+    "electrical_reference_valid": false,
+    "offset_rad": 0.0,
+    "duty": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fault_snapshot": [
+      17.0,
+      0.040283203125,
+      -0.040283203125,
+      -0.12890625,
+      0.009587504900991917,
+      8.0,
+      2.0
+    ]
+  },
+  "sent_t_s": 2.0,
+  "request_hex": "a5186c5000000096"
+}

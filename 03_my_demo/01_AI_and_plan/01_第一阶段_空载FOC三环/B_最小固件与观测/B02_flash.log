@@ -1,0 +1,55 @@
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.23.0                  
+      -------------------------------------------------------------------
+
+ST-LINK SN  : 0667FF495169695067233021
+ST-LINK FW  : V2J40M27
+Board       : --
+Voltage     : 3.26V
+SWD freq    : 950 KHz
+Connect mode: Normal
+Reset mode  : Software reset
+Device ID   : 0x468
+Revision ID : Rev X
+Device name : STM32G43x/G44x
+NVM size    : 128 KBytes
+Device type : MCU
+Device CPU  : Cortex-M4
+BL Version  : 0xD4
+
+
+
+Opening and parsing file: G431_FOC.hex
+
+
+Memory Programming ...
+  File          : G431_FOC.hex
+  Size          : 7.35 KB 
+  Address       : 0x08000000
+
+
+Erasing memory corresponding to segment 0:
+Erasing internal memory sectors [0 3]
+Download in Progress:
+�������������������������������������������������� 0%
+�������������������������������������������������� 100%
+
+File download complete
+Time elapsed during download operation: 00:00:00.488
+
+
+
+Verifying...
+
+
+File size < 32KB legacy verify will be used
+Read progress:
+�������������������������������������������������� 50%
+�������������������������������������������������� 100%
+
+Time elapsed during verifying operation: 00:00:00.117
+
+
+Download verified successfully
+
+

@@ -1,0 +1,29 @@
+{
+  "startup_frames": 10,
+  "verified_steady_frames": 200,
+  "measured_frames_per_second": 200.7248263353064,
+  "frame_hex": "00 00 80 3F 00 00 20 C0 00 00 00 00 00 00 88 40 00 00 80 7F",
+  "initial": {
+    "ticks": 399,
+    "published": 80,
+    "completed": 79,
+    "skipped": 1,
+    "start_errors": 0,
+    "transfer_errors": 0,
+    "encode_errors": 0
+  },
+  "final": {
+    "ticks": 1752,
+    "published": 351,
+    "completed": 350,
+    "skipped": 1,
+    "start_errors": 0,
+    "transfer_errors": 0,
+    "encode_errors": 0
+  },
+  "symbols": {
+    "g_tickCount": "0x20000008",
+    "g_publishCount": "0x2000000c",
+    "g_telemetry": "0x20000058"
+  }
+}

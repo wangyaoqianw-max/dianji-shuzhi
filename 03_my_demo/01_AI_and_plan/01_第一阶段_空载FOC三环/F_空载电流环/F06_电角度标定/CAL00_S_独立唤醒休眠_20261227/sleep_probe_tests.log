@@ -1,0 +1,15 @@
+S platform: clamp, OPM registers, wrap, abort, timeout and exclusion PASS
+F06 fixed pulse protocol, ramp, hold and displacement: PASS
+F06 step scan: signed wrap, stall, creep, reversal, travel, return, ratio, current PASS
+SPI timestamp, feedback recovery, PWM deadline and pulse overcurrent: PASS
+direction +1: rotation completed at 8855 ms
+direction -1: rotation completed at 8855 ms
+actual turn count, stall timeout and reverse travel: PASS
+S UART only, interlock, one-shot and readback PASS
+F06 first fault, pending, idle, boot and split readback PASS
+F06 app: repeated starts, wrap, cooldown, faults, feedback age, scan deadline PASS
+f06_alignment_after_signfix.jsonl: 原 stop=9，带电段最大位移 0 counts
+  去程拒绝，t=2204 ms，未生成候选零偏
+deg90_200mA.jsonl: 原 stop=8，带电段最大位移 27 counts
+  去程拒绝，t=2957 ms，未生成候选零偏
+合成回归通过：正反编码器方向、跨零、方向错误、回程不到位、持续爬行
