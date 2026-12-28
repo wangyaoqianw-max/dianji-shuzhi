@@ -25,6 +25,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "app.h"
+#include "cal00p_diag.h"
 #include "platform_pwm.h"
 #include "Initialization/app_init.h"
 
@@ -83,6 +84,8 @@ int main(void)
 
   /* Configure the system clock */
   SystemClock_Config();
+
+  cal00p_diag_init(RCC->CSR);
 
   /* USER CODE BEGIN SysInit */
 

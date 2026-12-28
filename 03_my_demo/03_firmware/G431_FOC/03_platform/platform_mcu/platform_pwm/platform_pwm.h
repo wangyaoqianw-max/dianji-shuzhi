@@ -24,6 +24,11 @@ bool platform_sleep_probe_start(void);
 void platform_sleep_probe_poll(void);
 uint32_t platform_sleep_probe_read(unsigned field);
 
+/** @brief CAL00-P 专用永久 PWM 锁定并把六路桥臂输入钳为 GPIO 低。 */
+bool platform_pwm_cal00p_lock_inputs(void);
+/** @brief 仅在 CAL00-P 已锁定且六路输入持续为低时改变 nSLEEP。 */
+bool platform_pwm_cal00p_set_driver_awake(bool awake);
+
 /** @brief 预驱禁能且无故障时开启 MCU 侧 PWM。调用方须在临界区内执行。 */
 bool platform_pwm_start_test(void);
 bool platform_pwm_start_f06(void);

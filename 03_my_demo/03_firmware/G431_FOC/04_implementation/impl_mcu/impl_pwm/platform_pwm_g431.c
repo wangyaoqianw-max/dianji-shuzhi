@@ -16,6 +16,8 @@
                                     TIM_CCER_CC2E | TIM_CCER_CC2NE | \
                                     TIM_CCER_CC3E | TIM_CCER_CC3NE)
 
+static bool g_cal00pLock;
+
 void platform_pwm_init(void)
 {
     __HAL_RCC_TIM1_CLK_ENABLE();
@@ -167,9 +169,38 @@ uint32_t platform_sleep_probe_read(unsigned field)
     return (probeCycles >> (field == 2U ? 0U : 16U)) & 0xffffU;
 }
 
+bool platform_pwm_cal00p_lock_inputs(void)
+{
+    if (probeState ||
+        (TIM1->BDTR & TIM_BDTR_MOE) || (TIM1->CR1 & TIM_CR1_CEN) ||
+        (TIM2->CR1 & TIM_CR1_CEN) || (TIM1->CCER & PWM_OUTPUT_ENABLE_MASK)) {
+        return false;
+    }
+
+    if (!g_cal00pLock) {
+        g_cal00pLock = true;
+        GPIOA->BSRR = (uint32_t)PROBE_A << 16U;
+        GPIOB->BSRR = (uint32_t)PROBE_B << 16U;
+        MODIFY_REG(GPIOA->MODER, 0xffU << 14U, 0x55U << 14U);
+        MODIFY_REG(GPIOB->MODER, 15U, 5U);
+    }
+    return probe_clamped();
+}
+
+bool platform_pwm_cal00p_set_driver_awake(bool awake)
+{
+    if (!g_cal00pLock || !probe_clamped() || (TIM2->CR1 & TIM_CR1_CEN)) {
+        return false;
+    }
+
+    HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin,
+                      awake ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    return platform_pwm_is_driver_enabled() == awake;
+}
+
 bool platform_pwm_start_test(void)
 {
-    if (probeState) return false;
+    if (probeState || g_cal00pLock) return false;
     g_startFailure = pwm_driver_blockers();
     if (g_startFailure != 0U) {
         return false;

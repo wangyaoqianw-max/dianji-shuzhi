@@ -1,0 +1,23 @@
+{
+  "port": "COM8",
+  "baud": 115200,
+  "passive_seconds": 1.0,
+  "query": "opcode 0x1E, value 13 (driver-fault latch readback)",
+  "frames_passive": 39,
+  "bytes_passive": 10087,
+  "passive": {
+    "mode_ch21": 0.0,
+    "mode_ch26": 0.0,
+    "bus_voltage_ch30": 2.927783250808716,
+    "bus_state_ch31": 1.0,
+    "stop_reason_ch32": 0.0,
+    "fault_code_ch55": 0.0
+  },
+  "query_response": {
+    "sequence": 0,
+    "result_ch28": 0.0,
+    "driver_fault_latched": 0.0
+  },
+  "result": "read-only latch query acknowledged",
+  "raw_uart_capture": "probe-rs-preflash-uart.bin"
+}

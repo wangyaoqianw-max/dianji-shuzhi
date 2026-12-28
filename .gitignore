@@ -37,6 +37,7 @@ __pycache__/
 **/MDK-ARM/*.uvoptx
 **/MDK-ARM/*.lst
 **/MDK-ARM/*.exe
+**/MDK-ARM/CAL00P_build/
 
 # 主机回放生成的可执行文件
 /03_my_demo/02_sumilink/P04_control_replay/results/control_replay.exe

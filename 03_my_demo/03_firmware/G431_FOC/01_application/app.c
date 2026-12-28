@@ -32,6 +32,7 @@
 #include "f06_fixed_pulse.h"
 #include "f06_cal.h"
 #include "service_telemetry.h"
+#include "cal00p_diag.h"
 
 /* ============================ 内部状态 ============================== */
 
@@ -46,6 +47,7 @@
 #define APP_UART_F06_CAL 0x1DU
 #define APP_UART_F06_DIAG 0x1EU
 #define APP_UART_SLEEP_PROBE 0x1FU
+#define APP_UART_CAL00P_DIAG 0x20U
 #define APP_F06_VOLTAGE_SPIN_MAX_MV 500
 #define APP_UART_GAIN_READ_FIRST 0x40U
 #define APP_UART_GAIN_WRITE_FIRST 0x50U
@@ -97,11 +99,17 @@ static void app_stop_pwm(bool latch)
 {
     const uint32_t primask = __get_PRIMASK();
     __disable_irq();
+    const bool driverWasEnabled = platform_pwm_is_driver_enabled();
     const bool trace = !latch && g_f06Fixed && g_f06StopReason == 14U && !g_driverFaultLatched;
     if (trace) {
         platform_pwm_stop_traced(g_stopTrace);
     } else {
         platform_pwm_stop();
+    }
+    if (driverWasEnabled && !platform_pwm_is_driver_enabled()) {
+        cal00p_diag_record_event(CAL00P_EVENT_NSLEEP_AUTO_LOW, 0U, HAL_GetTick(),
+                                 DWT->CYCCNT, GPIOB->IDR, TIM1->BDTR,
+                                 g_driverFaultLatched, g_pwmStopLatched, g_busFault);
     }
     if (g_f06Fixed || g_calActive) {
         g_calActive = false;
@@ -291,6 +299,57 @@ static int32_t app_execute_uart_command(service_command_t command)
         }
         __set_PRIMASK(mask);
         return result;
+    }
+    if (command.opcode == APP_UART_CAL00P_DIAG) {
+        if (command.value >= 9011 && command.value <= 9063) {
+            const uint8_t trialCode = (uint8_t)(command.value - 9000);
+            const uint8_t phase = trialCode / 10U;
+            const uint8_t repeat = trialCode % 10U;
+            if (phase < 1U || phase > 6U || repeat < 1U || repeat > 3U ||
+                cal00p_diag_is_active() || g_controlTest || g_calibrationRunning || g_f06Running ||
+                !platform_pwm_cal00p_lock_inputs()) {
+                return -2;
+            }
+            g_pwmStopLatched = true;
+            if (!cal00p_diag_arm(trialCode, HAL_GetTick())) return -2;
+            cal00p_diag_record_event(CAL00P_EVENT_ARM, trialCode, HAL_GetTick(),
+                                     DWT->CYCCNT, GPIOB->IDR, TIM1->BDTR,
+                                     g_driverFaultLatched, g_pwmStopLatched, g_busFault);
+            return 0;
+        }
+        if (command.value == 9100 || command.value == 9101) {
+            const bool awake = command.value == 9101;
+            if (!cal00p_diag_is_active() || cal00p_diag_is_sealed() ||
+                !platform_pwm_cal00p_set_driver_awake(awake)) {
+                return -2;
+            }
+            cal00p_diag_record_event(awake ? CAL00P_EVENT_NSLEEP_HIGH : CAL00P_EVENT_NSLEEP_LOW,
+                                     awake ? 1U : 0U, HAL_GetTick(), DWT->CYCCNT,
+                                     GPIOB->IDR, TIM1->BDTR, g_driverFaultLatched,
+                                     g_pwmStopLatched, g_busFault);
+            return 0;
+        }
+        if (command.value == 9102) {
+            if (!cal00p_diag_is_active() || cal00p_diag_is_sealed()) return -2;
+            cal00p_diag_mark(HAL_GetTick(), g_driverFaultLatched, g_pwmStopLatched, g_busFault);
+            return 0;
+        }
+        if (command.value == 9103) {
+            if (!cal00p_diag_is_active() || cal00p_diag_is_sealed()) return -2;
+            cal00p_diag_record_event(CAL00P_EVENT_SEAL, 0U, HAL_GetTick(), DWT->CYCCNT,
+                                     GPIOB->IDR, TIM1->BDTR, g_driverFaultLatched,
+                                     g_pwmStopLatched, g_busFault);
+            return cal00p_diag_seal() ? 0 : -2;
+        }
+        if (command.value == 9104) {
+            return cal00p_diag_release() ? 0 : -2;
+        }
+        if (command.value >= 0 && command.value <
+            (int32_t)(CAL00P_DIAG_QUERY_EVENT_BASE +
+                      CAL00P_DIAG_EVENT_CAPACITY * CAL00P_DIAG_QUERY_EVENT_STRIDE)) {
+            return cal00p_diag_read((uint32_t)command.value, &g_commandReadback) ? 0 : -3;
+        }
+        return -3;
     }
     if (command.opcode == APP_UART_F06_DIAG) {
         if (command.value >= 40 && command.value <= 43) {
@@ -503,6 +562,10 @@ void app_on_driver_fault(bool fromExti, uint32_t cycles, uint32_t pins, uint32_t
     const bool running = g_f06Running;
     const uint8_t reason = g_f06StopReason;
     const uint32_t ms = HAL_GetTick();
+    cal00p_diag_record_event(fromExti ? CAL00P_EVENT_NFAULT_EXTI :
+                             CAL00P_EVENT_NFAULT_START_LOW,
+                             reason, ms, cycles, pins, bdtr, g_driverFaultLatched,
+                             g_pwmStopLatched, g_busFault);
     app_stop_f06_fault(MOTOR_FAULT_DRIVER);
     if (!g_driverFaultLatched) {
         g_stopTrace[4] = (pwm_stop_sample_t){ms, cycles,
@@ -597,8 +660,12 @@ void app_poll(void)
         } else {
             g_busFault = 5U;
         }
+        cal00p_diag_record_event(CAL00P_EVENT_BUS_FAULT, g_busFault, now,
+                                 DWT->CYCCNT, GPIOB->IDR, TIM1->BDTR,
+                                 g_driverFaultLatched, g_pwmStopLatched, g_busFault);
         app_stop_f06_fault(reason);
     }
+    cal00p_diag_poll(now, g_driverFaultLatched, g_pwmStopLatched, g_busFault);
     if (g_f06Running && bus.state == SERVICE_BUS_VOLTAGE_NORMAL) {
         g_f06BusPollMs = now;
     }

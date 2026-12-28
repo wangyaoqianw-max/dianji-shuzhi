@@ -332,7 +332,7 @@
               <MiscControls />
               <Define>USE_HAL_DRIVER,STM32G431xx</Define>
               <Undefine />
-              <IncludePath>../01_application;../02_service/service_telemetry;../02_service/service_encoder;../02_service/service_motor;../02_service/service_bus_voltage;../02_service/service_calibration;../02_service/service_command;../03_platform/platform_mcu/platform_spi;../03_platform/platform_mcu/platform_encoder;../04_implementation/impl_middleware/impl_foc/foc_algorithm;../04_implementation/impl_middleware/impl_foc/foc_control;../03_platform/platform_common;../03_platform/platform_mcu;../03_platform/platform_mcu/platform_adc;../03_platform/platform_mcu/platform_canfd;../03_platform/platform_mcu/platform_counter;../03_platform/platform_mcu/platform_flash;../03_platform/platform_mcu/platform_led;../03_platform/platform_mcu/platform_pwm;../03_platform/platform_mcu/platform_uart;../../../../02_middleware_all/justfloat/include;../../../../02_middleware_all/telemetry_tx/include;../04_implementation/impl_mcu/impl_uart;../Core/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32G4xx/Include;../Drivers/CMSIS/Include</IncludePath>
+              <IncludePath>../01_application;../02_service/cal00p_diag;../02_service/service_telemetry;../02_service/service_encoder;../02_service/service_motor;../02_service/service_bus_voltage;../02_service/service_calibration;../02_service/service_command;../03_platform/platform_mcu/platform_spi;../03_platform/platform_mcu/platform_encoder;../04_implementation/impl_middleware/impl_foc/foc_algorithm;../04_implementation/impl_middleware/impl_foc/foc_control;../03_platform/platform_common;../03_platform/platform_mcu;../03_platform/platform_mcu/platform_adc;../03_platform/platform_mcu/platform_canfd;../03_platform/platform_mcu/platform_counter;../03_platform/platform_mcu/platform_flash;../03_platform/platform_mcu/platform_led;../03_platform/platform_mcu/platform_pwm;../03_platform/platform_mcu/platform_uart;../../../../02_middleware_all/justfloat/include;../../../../02_middleware_all/telemetry_tx/include;../04_implementation/impl_mcu/impl_uart;../Core/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32G4xx/Include;../Drivers/CMSIS/Include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -425,6 +425,16 @@
               <FileName>service_calibration_store.c</FileName>
               <FileType>1</FileType>
               <FilePath>../02_service/service_calibration/service_calibration_store.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>02_service/cal00p_diag</GroupName>
+          <Files>
+            <File>
+              <FileName>cal00p_diag.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../02_service/cal00p_diag/cal00p_diag.c</FilePath>
             </File>
           </Files>
         </Group>
