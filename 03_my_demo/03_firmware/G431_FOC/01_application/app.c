@@ -94,6 +94,7 @@ static f06_spin_t g_spin;
 /* 0..3 最近一次正常单脉冲停机，4 首次驱动事件。发布后只读。 */
 static volatile pwm_stop_sample_t g_stopTrace[5];
 static volatile uint32_t g_stopGeneration;
+static volatile uint32_t g_sleepFaultEvents;
 
 static void app_stop_pwm(bool latch)
 {
@@ -368,6 +369,7 @@ static int32_t app_execute_uart_command(service_command_t command)
         switch (command.value) {
         case 12: g_commandReadback = (int32_t)(g_stopGeneration & 0xffffU); break;
         case 13: g_commandReadback = g_driverFaultLatched ? 1 : 0; break;
+        case 44: g_commandReadback = (int32_t)g_sleepFaultEvents; break;
         case 0: g_commandReadback = (int32_t)g_rejectMask; break;
         case 1: g_commandReadback = (int32_t)g_rejectAgeUs; break;
         case 2: g_commandReadback = (int32_t)g_rejectCooldown; break;
@@ -556,6 +558,18 @@ static void app_poll_uart(void)
 }
 
 /* ============================ 对外接口 ============================== */
+
+void app_on_driver_exti(uint32_t cycles, uint32_t pins, uint32_t bdtr, bool pendingBeforeSleep)
+{
+    if (!pendingBeforeSleep && !(pins & DRV_NSLEEP_OC_EN_Pin) && !(bdtr & TIM_BDTR_MOE)) {
+        if (g_sleepFaultEvents < 0xffffffU) ++g_sleepFaultEvents;
+        cal00p_diag_record_event(CAL00P_EVENT_NFAULT_EXTI, 0U, HAL_GetTick(),
+                                 cycles, pins, bdtr, g_driverFaultLatched,
+                                 g_pwmStopLatched, g_busFault);
+        return;
+    }
+    app_on_driver_fault(true, cycles, pins, bdtr);
+}
 
 void app_on_driver_fault(bool fromExti, uint32_t cycles, uint32_t pins, uint32_t bdtr)
 {

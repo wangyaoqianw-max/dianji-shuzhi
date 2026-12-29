@@ -18,9 +18,10 @@ cases = {
     "control_feedback": motor + ["02_service/service_encoder/service_encoder.c",
                                  "04_implementation/impl_mcu/impl_encoder/mt6816.c"],
     "f06_spin": ["01_application/f06_spin.c"],
-    "f06_start": motor + ["01_application/f06_cal.c", "01_application/f06_alignment.c",
+    "f06_start": ["-DF06_START_HOST_TEST"] + motor + ["01_application/f06_cal.c", "01_application/f06_alignment.c",
                           "01_application/f06_spin.c", "02_service/service_command/service_command.c",
-                          "02_service/service_calibration/service_calibration.c"]
+                          "02_service/service_calibration/service_calibration.c",
+                          "02_service/cal00p_diag/cal00p_diag.c"]
 }
 with tempfile.TemporaryDirectory() as tmp:
     for name, files in cases.items():

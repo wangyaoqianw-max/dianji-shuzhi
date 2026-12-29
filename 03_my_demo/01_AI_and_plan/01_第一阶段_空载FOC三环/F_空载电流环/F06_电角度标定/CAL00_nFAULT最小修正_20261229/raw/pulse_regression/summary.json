@@ -1,0 +1,532 @@
+[
+  {
+    "pulse": 1,
+    "folder": "01_pulse",
+    "trace_dir": "01_trace",
+    "trace": {
+      "generation": 1,
+      "driver_latched": false,
+      "entry": {
+        "ms": 132257,
+        "cycles": 1008853307,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 1
+      },
+      "moe_off": {
+        "ms": 132257,
+        "cycles": 1008853436,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 0
+      },
+      "sleep": {
+        "ms": 132257,
+        "cycles": 1008853580,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      },
+      "before_unmask": {
+        "ms": 132257,
+        "cycles": 1008854585,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      }
+    },
+    "peak_uA": 225585,
+    "hold_dq_A": [
+      0.10130479600694445,
+      -0.002325751816803913
+    ],
+    "travel_counts": [
+      0,
+      0
+    ],
+    "stop": 14,
+    "fault": 0,
+    "passed": true
+  },
+  {
+    "pulse": 2,
+    "folder": "02_pulse",
+    "trace_dir": "02_trace",
+    "trace": {
+      "generation": 2,
+      "driver_latched": false,
+      "entry": {
+        "ms": 143251,
+        "cycles": 2877832890,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 1
+      },
+      "moe_off": {
+        "ms": 143251,
+        "cycles": 2877833019,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 0
+      },
+      "sleep": {
+        "ms": 143251,
+        "cycles": 2877833163,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      },
+      "before_unmask": {
+        "ms": 143251,
+        "cycles": 2877834168,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      }
+    },
+    "peak_uA": 225585,
+    "hold_dq_A": [
+      0.09742567274305555,
+      -0.0012920843426688401
+    ],
+    "travel_counts": [
+      0,
+      0
+    ],
+    "stop": 14,
+    "fault": 0,
+    "passed": true
+  },
+  {
+    "pulse": 3,
+    "folder": "03_pulse",
+    "trace_dir": "03_trace",
+    "trace": {
+      "generation": 3,
+      "driver_latched": false,
+      "entry": {
+        "ms": 154280,
+        "cycles": 457792483,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 1
+      },
+      "moe_off": {
+        "ms": 154280,
+        "cycles": 457792612,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 0
+      },
+      "sleep": {
+        "ms": 154280,
+        "cycles": 457792756,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      },
+      "before_unmask": {
+        "ms": 154280,
+        "cycles": 457793761,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      }
+    },
+    "peak_uA": 233642,
+    "hold_dq_A": [
+      0.1021999782986111,
+      -0.0033594192909389845
+    ],
+    "travel_counts": [
+      0,
+      0
+    ],
+    "stop": 14,
+    "fault": 0,
+    "passed": true
+  },
+  {
+    "pulse": 4,
+    "folder": "04_pulse",
+    "trace_dir": "04_trace",
+    "trace": {
+      "generation": 4,
+      "driver_latched": false,
+      "entry": {
+        "ms": 165277,
+        "cycles": 2327282373,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 1
+      },
+      "moe_off": {
+        "ms": 165277,
+        "cycles": 2327282502,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 0
+      },
+      "sleep": {
+        "ms": 165277,
+        "cycles": 2327282646,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      },
+      "before_unmask": {
+        "ms": 165277,
+        "cycles": 2327283651,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      }
+    },
+    "peak_uA": 257812,
+    "hold_dq_A": [
+      0.09891764322916667,
+      -0.0007752506056013045
+    ],
+    "travel_counts": [
+      0,
+      0
+    ],
+    "stop": 14,
+    "fault": 0,
+    "passed": true
+  },
+  {
+    "pulse": 5,
+    "folder": "05_pulse",
+    "trace_dir": "05_trace",
+    "trace": {
+      "generation": 5,
+      "driver_latched": false,
+      "entry": {
+        "ms": 176335,
+        "cycles": 4207145371,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 1
+      },
+      "moe_off": {
+        "ms": 176335,
+        "cycles": 4207145500,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 0
+      },
+      "sleep": {
+        "ms": 176335,
+        "cycles": 4207145644,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      },
+      "before_unmask": {
+        "ms": 176335,
+        "cycles": 4207146649,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      }
+    },
+    "peak_uA": 225585,
+    "hold_dq_A": [
+      0.10205078125,
+      -0.0025841686853376802
+    ],
+    "travel_counts": [
+      0,
+      0
+    ],
+    "stop": 14,
+    "fault": 0,
+    "passed": true
+  },
+  {
+    "pulse": 6,
+    "folder": "06_pulse",
+    "trace_dir": "06_trace",
+    "trace": {
+      "generation": 6,
+      "driver_latched": false,
+      "entry": {
+        "ms": 187313,
+        "cycles": 1778434860,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 1
+      },
+      "moe_off": {
+        "ms": 187313,
+        "cycles": 1778434989,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 0
+      },
+      "sleep": {
+        "ms": 187313,
+        "cycles": 1778435133,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      },
+      "before_unmask": {
+        "ms": 187313,
+        "cycles": 1778436138,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      }
+    },
+    "peak_uA": 233642,
+    "hold_dq_A": [
+      0.107421875,
+      0.009303007267215651
+    ],
+    "travel_counts": [
+      0,
+      0
+    ],
+    "stop": 14,
+    "fault": 0,
+    "passed": true
+  },
+  {
+    "pulse": 7,
+    "folder": "07_pulse",
+    "trace_dir": "07_trace",
+    "trace": {
+      "generation": 7,
+      "driver_latched": false,
+      "entry": {
+        "ms": 198302,
+        "cycles": 3646564772,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 1
+      },
+      "moe_off": {
+        "ms": 198302,
+        "cycles": 3646564901,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 0
+      },
+      "sleep": {
+        "ms": 198302,
+        "cycles": 3646565045,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      },
+      "before_unmask": {
+        "ms": 198302,
+        "cycles": 3646566050,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      }
+    },
+    "peak_uA": 225585,
+    "hold_dq_A": [
+      0.10965983072916667,
+      -0.004909920502141593
+    ],
+    "travel_counts": [
+      0,
+      0
+    ],
+    "stop": 14,
+    "fault": 0,
+    "passed": true
+  },
+  {
+    "pulse": 8,
+    "folder": "08_pulse",
+    "trace_dir": "08_trace",
+    "trace": {
+      "generation": 8,
+      "driver_latched": false,
+      "entry": {
+        "ms": 209260,
+        "cycles": 1214457451,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 1
+      },
+      "moe_off": {
+        "ms": 209260,
+        "cycles": 1214457580,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 0
+      },
+      "sleep": {
+        "ms": 209260,
+        "cycles": 1214457724,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      },
+      "before_unmask": {
+        "ms": 209260,
+        "cycles": 1214458729,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      }
+    },
+    "peak_uA": 225585,
+    "hold_dq_A": [
+      0.11473253038194445,
+      0.0002584168685337679
+    ],
+    "travel_counts": [
+      0,
+      0
+    ],
+    "stop": 14,
+    "fault": 0,
+    "passed": true
+  },
+  {
+    "pulse": 9,
+    "folder": "09_pulse",
+    "trace_dir": "09_trace",
+    "trace": {
+      "generation": 9,
+      "driver_latched": false,
+      "entry": {
+        "ms": 220303,
+        "cycles": 3091767183,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 1
+      },
+      "moe_off": {
+        "ms": 220303,
+        "cycles": 3091767312,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 0
+      },
+      "sleep": {
+        "ms": 220303,
+        "cycles": 3091767456,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      },
+      "before_unmask": {
+        "ms": 220303,
+        "cycles": 3091768461,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      }
+    },
+    "peak_uA": 225585,
+    "hold_dq_A": [
+      0.10846625434027778,
+      -0.0028425855538714486
+    ],
+    "travel_counts": [
+      0,
+      0
+    ],
+    "stop": 14,
+    "fault": 0,
+    "passed": true
+  },
+  {
+    "pulse": 10,
+    "folder": "10_pulse",
+    "trace_dir": "10_trace",
+    "trace": {
+      "generation": 10,
+      "driver_latched": false,
+      "entry": {
+        "ms": 231356,
+        "cycles": 675811096,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 1
+      },
+      "moe_off": {
+        "ms": 231356,
+        "cycles": 675811225,
+        "pb10": 1,
+        "pb11": 1,
+        "pending": 0,
+        "moe": 0
+      },
+      "sleep": {
+        "ms": 231356,
+        "cycles": 675811369,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      },
+      "before_unmask": {
+        "ms": 231356,
+        "cycles": 675812374,
+        "pb10": 0,
+        "pb11": 1,
+        "pending": 1,
+        "moe": 0
+      }
+    },
+    "peak_uA": 209472,
+    "hold_dq_A": [
+      0.0980224609375,
+      0.00801092292454681
+    ],
+    "travel_counts": [
+      0,
+      0
+    ],
+    "stop": 14,
+    "fault": 0,
+    "passed": true
+  }
+]

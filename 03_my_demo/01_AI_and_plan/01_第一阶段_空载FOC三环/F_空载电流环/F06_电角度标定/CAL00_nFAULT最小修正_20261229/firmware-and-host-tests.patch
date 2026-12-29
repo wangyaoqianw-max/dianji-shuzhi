@@ -1,0 +1,444 @@
+diff --git a/03_my_demo/03_firmware/G431_FOC/01_application/app.c b/03_my_demo/03_firmware/G431_FOC/01_application/app.c
+index 361beed..184bd65 100644
+--- a/03_my_demo/03_firmware/G431_FOC/01_application/app.c
++++ b/03_my_demo/03_firmware/G431_FOC/01_application/app.c
+@@ -94,6 +94,7 @@ static f06_spin_t g_spin;
+ /* 0..3 最近一次正常单脉冲停机，4 首次驱动事件。发布后只读。 */
+ static volatile pwm_stop_sample_t g_stopTrace[5];
+ static volatile uint32_t g_stopGeneration;
++static volatile uint32_t g_sleepFaultEvents;
+ 
+ static void app_stop_pwm(bool latch)
+ {
+@@ -368,6 +369,7 @@ static int32_t app_execute_uart_command(service_command_t command)
+         switch (command.value) {
+         case 12: g_commandReadback = (int32_t)(g_stopGeneration & 0xffffU); break;
+         case 13: g_commandReadback = g_driverFaultLatched ? 1 : 0; break;
++        case 44: g_commandReadback = (int32_t)g_sleepFaultEvents; break;
+         case 0: g_commandReadback = (int32_t)g_rejectMask; break;
+         case 1: g_commandReadback = (int32_t)g_rejectAgeUs; break;
+         case 2: g_commandReadback = (int32_t)g_rejectCooldown; break;
+@@ -557,6 +559,18 @@ static void app_poll_uart(void)
+ 
+ /* ============================ 对外接口 ============================== */
+ 
++void app_on_driver_exti(uint32_t cycles, uint32_t pins, uint32_t bdtr, bool pendingBeforeSleep)
++{
++    if (!pendingBeforeSleep && !(pins & DRV_NSLEEP_OC_EN_Pin) && !(bdtr & TIM_BDTR_MOE)) {
++        if (g_sleepFaultEvents < 0xffffffU) ++g_sleepFaultEvents;
++        cal00p_diag_record_event(CAL00P_EVENT_NFAULT_EXTI, 0U, HAL_GetTick(),
++                                 cycles, pins, bdtr, g_driverFaultLatched,
++                                 g_pwmStopLatched, g_busFault);
++        return;
++    }
++    app_on_driver_fault(true, cycles, pins, bdtr);
++}
++
+ void app_on_driver_fault(bool fromExti, uint32_t cycles, uint32_t pins, uint32_t bdtr)
+ {
+     const bool running = g_f06Running;
+diff --git a/03_my_demo/03_firmware/G431_FOC/01_application/app.h b/03_my_demo/03_firmware/G431_FOC/01_application/app.h
+index 1d67020..dbe4d1f 100644
+--- a/03_my_demo/03_firmware/G431_FOC/01_application/app.h
++++ b/03_my_demo/03_firmware/G431_FOC/01_application/app.h
+@@ -30,6 +30,7 @@ void app_on_current_sample(const uint16_t raw[3]);
+ 
+ /** @brief 锁存 nFAULT 故障并关断 PWM。可从 EXTI 中断调用。 */
+ void app_on_driver_fault(bool fromExti, uint32_t cycles, uint32_t pins, uint32_t bdtr);
++void app_on_driver_exti(uint32_t cycles, uint32_t pins, uint32_t bdtr, bool pendingBeforeSleep);
+ 
+ /** @brief 返回本次启动以来的 nFAULT 锁存状态。 */
+ bool app_driver_fault_is_latched(void);
+diff --git a/03_my_demo/03_firmware/G431_FOC/03_platform/platform_mcu/platform_pwm/platform_pwm.h b/03_my_demo/03_firmware/G431_FOC/03_platform/platform_mcu/platform_pwm/platform_pwm.h
+index 3470b6d..8cb82de 100644
+--- a/03_my_demo/03_firmware/G431_FOC/03_platform/platform_mcu/platform_pwm/platform_pwm.h
++++ b/03_my_demo/03_firmware/G431_FOC/03_platform/platform_mcu/platform_pwm/platform_pwm.h
+@@ -42,6 +42,7 @@ typedef struct {
+ } pwm_stop_sample_t;
+ 
+ pwm_stop_sample_t platform_pwm_sample(void);
++bool platform_pwm_take_fault_pending_before_sleep(void);
+ void platform_pwm_stop_traced(volatile pwm_stop_sample_t *samples);
+ 
+ /** @brief 判断 MCU 侧 PWM 正在运行且预驱使能脚仍低。 */
+diff --git a/03_my_demo/03_firmware/G431_FOC/04_implementation/impl_mcu/impl_pwm/platform_pwm_g431.c b/03_my_demo/03_firmware/G431_FOC/04_implementation/impl_mcu/impl_pwm/platform_pwm_g431.c
+index 079bed4..4dfef1a 100644
+--- a/03_my_demo/03_firmware/G431_FOC/04_implementation/impl_mcu/impl_pwm/platform_pwm_g431.c
++++ b/03_my_demo/03_firmware/G431_FOC/04_implementation/impl_mcu/impl_pwm/platform_pwm_g431.c
+@@ -17,6 +17,27 @@
+                                     TIM_CCER_CC3E | TIM_CCER_CC3NE)
+ 
+ static bool g_cal00pLock;
++static volatile bool g_faultPendingBeforeSleep;
++
++bool platform_pwm_take_fault_pending_before_sleep(void)
++{
++    const bool pending = g_faultPendingBeforeSleep;
++    g_faultPendingBeforeSleep = false;
++    return pending;
++}
++
++static void pwm_enter_driver_sleep(void)
++{
++    const uint32_t primask = __get_PRIMASK();
++    __disable_irq();
++    /* Keep the hardware pending bit for the EXTI handler. */
++    if ((GPIOB->IDR & DRV_NSLEEP_OC_EN_Pin) &&
++        __HAL_GPIO_EXTI_GET_IT(DRV_NFAULT_Pin)) {
++        g_faultPendingBeforeSleep = true;
++    }
++    HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_RESET);
++    __set_PRIMASK(primask);
++}
+ 
+ void platform_pwm_init(void)
+ {
+@@ -193,12 +214,15 @@ bool platform_pwm_cal00p_set_driver_awake(bool awake)
+         return false;
+     }
+ 
+-    HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin,
+-                      awake ? GPIO_PIN_SET : GPIO_PIN_RESET);
++    if (awake) {
++        HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_SET);
++    } else {
++        pwm_enter_driver_sleep();
++    }
+     return platform_pwm_is_driver_enabled() == awake;
+ }
+ 
+-bool platform_pwm_start_test(void)
++static bool pwm_start(bool wakeDriver)
+ {
+     if (probeState || g_cal00pLock) return false;
+     g_startFailure = pwm_driver_blockers();
+@@ -226,10 +250,27 @@ bool platform_pwm_start_test(void)
+         platform_pwm_stop();
+         return false;
+     }
++    if (wakeDriver) {
++        HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_SET);
++        const uint32_t pins = GPIOB->IDR;
++        g_startFailure = ((pins & DRV_NSLEEP_OC_EN_Pin) ? 0U : 8U) |
++                         ((pins & DRV_NFAULT_Pin) ? 0U : 2U) |
++                         (__HAL_GPIO_EXTI_GET_IT(DRV_NFAULT_Pin) ? 4U : 0U);
++        if (g_startFailure != 0U) {
++            g_startFailure |= 8U;
++            platform_pwm_stop();
++            return false;
++        }
++    }
+     SET_BIT(TIM1->BDTR, TIM_BDTR_MOE);
+     return true;
+ }
+ 
++bool platform_pwm_start_test(void)
++{
++    return pwm_start(false);
++}
++
+ bool platform_pwm_start_f06(void)
+ {
+     if (probeState) return false;
+@@ -243,11 +284,7 @@ bool platform_pwm_start_f06(void)
+     TIM1->CCR1 = BOARD_PWM_HALF_PERIOD_TICKS / 2U;
+     TIM1->CCR2 = BOARD_PWM_HALF_PERIOD_TICKS / 2U;
+     TIM1->CCR3 = BOARD_PWM_HALF_PERIOD_TICKS / 2U;
+-    if (!platform_pwm_start_test()) {
+-        return false;
+-    }
+-    HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_SET);
+-    return true;
++    return pwm_start(true);
+ }
+ 
+ pwm_stop_sample_t platform_pwm_sample(void)
+@@ -271,12 +308,12 @@ static void pwm_stop_timers(void)
+ 
+ void platform_pwm_stop(void)
+ {
++    CLEAR_BIT(TIM1->BDTR, TIM_BDTR_MOE);
+     if (probeState == 1U) {
+         probe_disconnect();
+         probeState = 4U;
+     }
+-    CLEAR_BIT(TIM1->BDTR, TIM_BDTR_MOE);
+-    HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_RESET);
++    pwm_enter_driver_sleep();
+     pwm_stop_timers();
+ }
+ 
+@@ -286,7 +323,7 @@ void platform_pwm_stop_traced(volatile pwm_stop_sample_t *samples)
+     samples[0] = platform_pwm_sample();
+     CLEAR_BIT(TIM1->BDTR, TIM_BDTR_MOE);
+     samples[1] = platform_pwm_sample();
+-    HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_RESET);
++    pwm_enter_driver_sleep();
+     samples[2] = platform_pwm_sample();
+     pwm_stop_timers();
+ }
+diff --git a/03_my_demo/03_firmware/G431_FOC/Core/Src/stm32g4xx_it.c b/03_my_demo/03_firmware/G431_FOC/Core/Src/stm32g4xx_it.c
+index 5007ecb..f73a8cb 100644
+--- a/03_my_demo/03_firmware/G431_FOC/Core/Src/stm32g4xx_it.c
++++ b/03_my_demo/03_firmware/G431_FOC/Core/Src/stm32g4xx_it.c
+@@ -23,6 +23,7 @@
+ /* Private includes ----------------------------------------------------------*/
+ /* USER CODE BEGIN Includes */
+ #include "app.h"
++#include "platform_pwm.h"
+ #include "usart.h"
+ /* USER CODE END Includes */
+ 
+@@ -211,7 +212,7 @@ void EXTI15_10_IRQHandler(void)
+     CLEAR_BIT(TIM1->BDTR, TIM_BDTR_MOE);
+     const uint32_t pins = GPIOB->IDR;
+     __HAL_GPIO_EXTI_CLEAR_IT(DRV_NFAULT_Pin);
+-    app_on_driver_fault(true, cycles, pins, bdtr);
++    app_on_driver_exti(cycles, pins, bdtr, platform_pwm_take_fault_pending_before_sleep());
+   }
+ }
+ 
+diff --git a/03_my_demo/03_firmware/G431_FOC/tests/f06_start_host_test.c b/03_my_demo/03_firmware/G431_FOC/tests/f06_start_host_test.c
+index cc705e3..d886ffa 100644
+--- a/03_my_demo/03_firmware/G431_FOC/tests/f06_start_host_test.c
++++ b/03_my_demo/03_firmware/G431_FOC/tests/f06_start_host_test.c
+@@ -1,9 +1,13 @@
+ #include <assert.h>
+ #include <stdio.h>
+-#define TIM_BDTR_MOE (1U << 15)
++#include "platform_adc.h"
+ #include "app.c"
+ 
+ uint32_t hostTick;
++host_dwt_t hostDwt;
++host_gpio_t hostGpioB = {.IDR = DRV_NFAULT_Pin};
++host_tim_t hostTim1;
++host_tim_t hostTim2;
+ static bool enabled;
+ static unsigned probeStarts;
+ bool platform_sleep_probe_start(void) { ++probeStarts; return true; }
+@@ -15,9 +19,30 @@ static service_bus_voltage_sample_t busSample = {.state=SERVICE_BUS_VOLTAGE_NORM
+ static bool loaded = true;
+ 
+ bool platform_pwm_start_test(void) { return false; }
+-bool platform_pwm_start_f06(void) { return enabled = pwmFailure == 0; }
++bool platform_pwm_start_f06(void)
++{
++    if (pwmFailure != 0U) return false;
++    hostTim1.CR1 |= TIM_CR1_CEN;
++    hostTim1.BDTR |= TIM_BDTR_MOE;
++    hostGpioB.IDR |= DRV_NSLEEP_OC_EN_Pin;
++    enabled = true;
++    return true;
++}
+ uint32_t platform_pwm_start_failure(void) { return pwmFailure; }
+-void platform_pwm_stop(void) { enabled = false; }
++void platform_pwm_stop(void)
++{
++    hostTim1.CR1 &= ~TIM_CR1_CEN;
++    hostTim1.BDTR &= ~TIM_BDTR_MOE;
++    hostGpioB.IDR &= ~DRV_NSLEEP_OC_EN_Pin;
++    enabled = false;
++}
++bool platform_pwm_cal00p_lock_inputs(void) { return false; }
++bool platform_pwm_cal00p_set_driver_awake(bool awake) { (void)awake; return false; }
++bool platform_adc_read_raw(uint16_t values[PLATFORM_ADC_RAW_CHANNEL_COUNT])
++{
++    (void)values;
++    return false;
++}
+ static bool injectPending;
+ pwm_stop_sample_t platform_pwm_sample(void)
+ {
+@@ -63,6 +88,7 @@ static int request(uint8_t op, int value)
+ static void refresh(void)
+ {
+     encoder.sampleCycles = platform_time_now_cycles();
++    hostDwt.CYCCNT = encoder.sampleCycles;
+     app_poll();
+ }
+ 
+@@ -81,7 +107,7 @@ int main(void)
+     assert(request(0x1f,0x530001)==-2 && probeStarts==1);
+     assert(request(0x1c,pulse)==-2 && (g_commandReadback & 2));
+     for(int i=0;i<4;++i) assert(request(0x1e,40+i)==0 && g_commandReadback==i+1);
+-    assert(request(0x1e,44)==-3);
++    assert(request(0x1e,44)==0 && g_commandReadback==0);
+     g_pwmStopLatched = false; /* simulated reset */
+     puts("S UART only, interlock, one-shot and readback PASS");
+     hostTick = UINT32_MAX - 2000U;
+@@ -180,6 +206,42 @@ int main(void)
+     g_driverFaultLatched = false;
+     app_on_driver_fault(false,0U,0U,0U);
+     assert(g_driverFaultLatched && !(g_stopTrace[4].flags & 4U));
++    g_driverFaultLatched = g_pwmStopLatched = false; /* simulated reset */
++    for (unsigned i = 0; i < 10; ++i) {
++        app_on_driver_exti(i, 0U, 0U, false);
++        assert(!g_driverFaultLatched && !g_pwmStopLatched);
++    }
++    assert(request(0x1e,44) == 0 && g_commandReadback == 10);
++
++    for (unsigned i = 0; i < 10; ++i) {
++        hostTick += 5001U;
++        refresh();
++        assert(request(0x1c, pulse) == 0 && enabled);
++        for (unsigned ms = 0; ms < 600; ++ms) {
++            ++hostTick;
++            app_on_current_sample(raw);
++            app_on_tick();
++            refresh();
++        }
++        assert(!enabled && g_f06StopReason == 14);
++        app_on_driver_exti(hostDwt.CYCCNT, hostGpioB.IDR, hostTim1.BDTR, false);
++        assert(!g_driverFaultLatched && !g_pwmStopLatched);
++    }
++    assert(request(0x1e,44) == 0 && g_commandReadback == 20);
++
++    for (unsigned i = 0; i < 3; ++i) {
++        g_driverFaultLatched = g_pwmStopLatched = false; /* simulated reset */
++        hostTick += 5001U;
++        refresh();
++        assert(request(0x1c, pulse) == 0 && enabled);
++        app_on_driver_exti(hostDwt.CYCCNT, DRV_NSLEEP_OC_EN_Pin, TIM_BDTR_MOE, false);
++        assert(!enabled && g_driverFaultLatched && g_pwmStopLatched);
++    }
++    g_driverFaultLatched = g_pwmStopLatched = false; /* simulated reset */
++    app_on_driver_exti(hostDwt.CYCCNT, DRV_NFAULT_Pin, 0U, true);
++    assert(g_driverFaultLatched && g_pwmStopLatched);
++    assert(request(0x1e,44) == 0 && g_commandReadback == 20);
++    puts("nFAULT: 10 sleep events, 10 normal pulses, 3 running faults and pre-sleep pending PASS");
+     puts("F06 first fault, pending, idle, boot and split readback PASS");
+     puts("F06 app: repeated starts, wrap, cooldown, faults, feedback age, scan deadline PASS");
+ }
+diff --git a/03_my_demo/03_firmware/G431_FOC/tests/host/main.h b/03_my_demo/03_firmware/G431_FOC/tests/host/main.h
+index 2af673d..71b8008 100644
+--- a/03_my_demo/03_firmware/G431_FOC/tests/host/main.h
++++ b/03_my_demo/03_firmware/G431_FOC/tests/host/main.h
+@@ -1,4 +1,41 @@
+ #include <stdint.h>
++
++#ifdef F06_START_HOST_TEST
++typedef struct {
++    uint32_t CYCCNT;
++} host_dwt_t;
++
++typedef struct {
++    uint32_t IDR;
++} host_gpio_t;
++
++typedef struct {
++    uint32_t CR1;
++    uint32_t CCER;
++    uint32_t BDTR;
++} host_tim_t;
++
++extern host_dwt_t hostDwt;
++extern host_gpio_t hostGpioB;
++extern host_tim_t hostTim1;
++extern host_tim_t hostTim2;
++
++#define DWT (&hostDwt)
++#define GPIOB (&hostGpioB)
++#define TIM1 (&hostTim1)
++#define TIM2 (&hostTim2)
++#define DRV_NSLEEP_OC_EN_Pin (1U << 10)
++#define DRV_NFAULT_Pin (1U << 11)
++#define TIM_CR1_CEN (1U << 0)
++#define TIM_CCER_CC1E (1U << 0)
++#define TIM_CCER_CC1NE (1U << 2)
++#define TIM_CCER_CC2E (1U << 4)
++#define TIM_CCER_CC2NE (1U << 6)
++#define TIM_CCER_CC3E (1U << 8)
++#define TIM_CCER_CC3NE (1U << 10)
++#define TIM_BDTR_MOE (1U << 15)
++#endif
++
+ extern uint32_t hostTick;
+ #define HAL_GetTick() hostTick
+ #define __get_PRIMASK() 0U
+diff --git a/03_my_demo/03_firmware/G431_FOC/tests/run_f06_offline.py b/03_my_demo/03_firmware/G431_FOC/tests/run_f06_offline.py
+index 15896a0..f877fb2 100644
+--- a/03_my_demo/03_firmware/G431_FOC/tests/run_f06_offline.py
++++ b/03_my_demo/03_firmware/G431_FOC/tests/run_f06_offline.py
+@@ -18,9 +18,10 @@ cases = {
+     "control_feedback": motor + ["02_service/service_encoder/service_encoder.c",
+                                  "04_implementation/impl_mcu/impl_encoder/mt6816.c"],
+     "f06_spin": ["01_application/f06_spin.c"],
+-    "f06_start": motor + ["01_application/f06_cal.c", "01_application/f06_alignment.c",
++    "f06_start": ["-DF06_START_HOST_TEST"] + motor + ["01_application/f06_cal.c", "01_application/f06_alignment.c",
+                           "01_application/f06_spin.c", "02_service/service_command/service_command.c",
+-                          "02_service/service_calibration/service_calibration.c"]
++                          "02_service/service_calibration/service_calibration.c",
++                          "02_service/cal00p_diag/cal00p_diag.c"]
+ }
+ with tempfile.TemporaryDirectory() as tmp:
+     for name, files in cases.items():
+diff --git a/03_my_demo/03_firmware/G431_FOC/tests/sleep_probe_host_test.c b/03_my_demo/03_firmware/G431_FOC/tests/sleep_probe_host_test.c
+index e80962d..bcad737 100644
+--- a/03_my_demo/03_firmware/G431_FOC/tests/sleep_probe_host_test.c
++++ b/03_my_demo/03_firmware/G431_FOC/tests/sleep_probe_host_test.c
+@@ -1,5 +1,6 @@
+ /* Compile the real platform path against STM32 register layouts in RAM. */
+ #include <stdint.h>
++#include <stdbool.h>
+ #include <assert.h>
+ #include <stdio.h>
+ #define __CORE_CM4_H_GENERIC
+@@ -48,7 +49,18 @@ typedef struct { unsigned Pin,Mode,Alternate; } GPIO_InitTypeDef;
+ #define DRV_NFAULT_Pin 2048U
+ #define HAL_GPIO_Init(p,c) ((void)(c))
+ #define HAL_GPIO_ReadPin(p,m) (!!((p)->IDR & (m)))
+-#define HAL_GPIO_WritePin(p,m,v) MODIFY_REG((p)->ODR,m,(v)?(m):0U)
++static bool faultOnWake;
++static void write_pin(GPIO_TypeDef *port, uint32_t pin, unsigned value)
++{
++    MODIFY_REG(port->ODR, pin, value ? pin : 0U);
++    MODIFY_REG(port->IDR, pin, value ? pin : 0U);
++    if (faultOnWake && value && pin == DRV_NSLEEP_OC_EN_Pin) {
++        assert(!(t1.BDTR & TIM_BDTR_MOE));
++        port->IDR &= ~DRV_NFAULT_Pin;
++        exti.PR1 |= DRV_NFAULT_Pin;
++    }
++}
++#define HAL_GPIO_WritePin(p,m,v) write_pin(p,m,v)
+ uint32_t hostTick;
+ #include "../04_implementation/impl_mcu/impl_pwm/platform_pwm_g431.c"
+ 
+@@ -61,6 +73,9 @@ static void fresh(void)
+     t2=(TIM_TypeDef){0};
+     mockDwt.CYCCNT=0xfffffff0U;
+     exti.PR1=0;
++    faultOnWake=false;
++    g_cal00pLock=false;
++    g_faultPendingBeforeSleep=false;
+ }
+ 
+ int main(void)
+@@ -99,5 +114,27 @@ int main(void)
+         assert(probeState==4 && !t2.CR1 && !t2.CCER);
+         assert((b.MODER&GPIO_MODER_MODE10)==GPIO_MODER_MODE10_0 && !(b.ODR&GPIO_PIN_10));
+     }
++    for (unsigned i = 0; i < 10; ++i) {
++        fresh();
++        assert(platform_pwm_start_f06());
++        assert((b.IDR & GPIO_PIN_10) && (t1.BDTR & TIM_BDTR_MOE));
++        platform_pwm_stop();
++        assert(platform_pwm_is_stopped());
++        assert(!platform_pwm_take_fault_pending_before_sleep());
++        assert(platform_pwm_start_f06());
++        exti.PR1 = DRV_NFAULT_Pin;
++        platform_pwm_stop();
++        assert(platform_pwm_is_stopped());
++        assert(platform_pwm_take_fault_pending_before_sleep());
++        assert(!platform_pwm_take_fault_pending_before_sleep());
++        assert(exti.PR1 & DRV_NFAULT_Pin);
++        assert(!platform_pwm_start_f06());
++        fresh();
++        faultOnWake = true;
++        assert(!platform_pwm_start_f06());
++        assert(platform_pwm_is_stopped() && !(t1.BDTR & TIM_BDTR_MOE));
++        assert(platform_pwm_take_fault_pending_before_sleep());
++    }
+     puts("S platform: clamp, OPM registers, wrap, abort, timeout and exclusion PASS");
++    puts("PWM sleep and wake: 10 repeats, pending fault preserved, wake fault blocks MOE PASS");
+ }

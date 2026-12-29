@@ -42,6 +42,7 @@ typedef struct {
 } pwm_stop_sample_t;
 
 pwm_stop_sample_t platform_pwm_sample(void);
+bool platform_pwm_take_fault_pending_before_sleep(void);
 void platform_pwm_stop_traced(volatile pwm_stop_sample_t *samples);
 
 /** @brief 判断 MCU 侧 PWM 正在运行且预驱使能脚仍低。 */

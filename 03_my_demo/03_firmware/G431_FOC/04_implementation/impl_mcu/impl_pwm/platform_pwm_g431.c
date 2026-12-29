@@ -17,6 +17,27 @@
                                     TIM_CCER_CC3E | TIM_CCER_CC3NE)
 
 static bool g_cal00pLock;
+static volatile bool g_faultPendingBeforeSleep;
+
+bool platform_pwm_take_fault_pending_before_sleep(void)
+{
+    const bool pending = g_faultPendingBeforeSleep;
+    g_faultPendingBeforeSleep = false;
+    return pending;
+}
+
+static void pwm_enter_driver_sleep(void)
+{
+    const uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    /* Keep the hardware pending bit for the EXTI handler. */
+    if ((GPIOB->IDR & DRV_NSLEEP_OC_EN_Pin) &&
+        __HAL_GPIO_EXTI_GET_IT(DRV_NFAULT_Pin)) {
+        g_faultPendingBeforeSleep = true;
+    }
+    HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_RESET);
+    __set_PRIMASK(primask);
+}
 
 void platform_pwm_init(void)
 {
@@ -193,12 +214,15 @@ bool platform_pwm_cal00p_set_driver_awake(bool awake)
         return false;
     }
 
-    HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin,
-                      awake ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    if (awake) {
+        HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_SET);
+    } else {
+        pwm_enter_driver_sleep();
+    }
     return platform_pwm_is_driver_enabled() == awake;
 }
 
-bool platform_pwm_start_test(void)
+static bool pwm_start(bool wakeDriver)
 {
     if (probeState || g_cal00pLock) return false;
     g_startFailure = pwm_driver_blockers();
@@ -226,8 +250,25 @@ bool platform_pwm_start_test(void)
         platform_pwm_stop();
         return false;
     }
+    if (wakeDriver) {
+        HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_SET);
+        const uint32_t pins = GPIOB->IDR;
+        g_startFailure = ((pins & DRV_NSLEEP_OC_EN_Pin) ? 0U : 8U) |
+                         ((pins & DRV_NFAULT_Pin) ? 0U : 2U) |
+                         (__HAL_GPIO_EXTI_GET_IT(DRV_NFAULT_Pin) ? 4U : 0U);
+        if (g_startFailure != 0U) {
+            g_startFailure |= 8U;
+            platform_pwm_stop();
+            return false;
+        }
+    }
     SET_BIT(TIM1->BDTR, TIM_BDTR_MOE);
     return true;
+}
+
+bool platform_pwm_start_test(void)
+{
+    return pwm_start(false);
 }
 
 bool platform_pwm_start_f06(void)
@@ -243,11 +284,7 @@ bool platform_pwm_start_f06(void)
     TIM1->CCR1 = BOARD_PWM_HALF_PERIOD_TICKS / 2U;
     TIM1->CCR2 = BOARD_PWM_HALF_PERIOD_TICKS / 2U;
     TIM1->CCR3 = BOARD_PWM_HALF_PERIOD_TICKS / 2U;
-    if (!platform_pwm_start_test()) {
-        return false;
-    }
-    HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_SET);
-    return true;
+    return pwm_start(true);
 }
 
 pwm_stop_sample_t platform_pwm_sample(void)
@@ -271,12 +308,12 @@ static void pwm_stop_timers(void)
 
 void platform_pwm_stop(void)
 {
+    CLEAR_BIT(TIM1->BDTR, TIM_BDTR_MOE);
     if (probeState == 1U) {
         probe_disconnect();
         probeState = 4U;
     }
-    CLEAR_BIT(TIM1->BDTR, TIM_BDTR_MOE);
-    HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_RESET);
+    pwm_enter_driver_sleep();
     pwm_stop_timers();
 }
 
@@ -286,7 +323,7 @@ void platform_pwm_stop_traced(volatile pwm_stop_sample_t *samples)
     samples[0] = platform_pwm_sample();
     CLEAR_BIT(TIM1->BDTR, TIM_BDTR_MOE);
     samples[1] = platform_pwm_sample();
-    HAL_GPIO_WritePin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin, GPIO_PIN_RESET);
+    pwm_enter_driver_sleep();
     samples[2] = platform_pwm_sample();
     pwm_stop_timers();
 }

@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "app.h"
+#include "platform_pwm.h"
 #include "usart.h"
 /* USER CODE END Includes */
 
@@ -211,7 +212,7 @@ void EXTI15_10_IRQHandler(void)
     CLEAR_BIT(TIM1->BDTR, TIM_BDTR_MOE);
     const uint32_t pins = GPIOB->IDR;
     __HAL_GPIO_EXTI_CLEAR_IT(DRV_NFAULT_Pin);
-    app_on_driver_fault(true, cycles, pins, bdtr);
+    app_on_driver_exti(cycles, pins, bdtr, platform_pwm_take_fault_pending_before_sleep());
   }
 }
 

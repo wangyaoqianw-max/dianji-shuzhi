@@ -1,9 +1,13 @@
 #include <assert.h>
 #include <stdio.h>
-#define TIM_BDTR_MOE (1U << 15)
+#include "platform_adc.h"
 #include "app.c"
 
 uint32_t hostTick;
+host_dwt_t hostDwt;
+host_gpio_t hostGpioB = {.IDR = DRV_NFAULT_Pin};
+host_tim_t hostTim1;
+host_tim_t hostTim2;
 static bool enabled;
 static unsigned probeStarts;
 bool platform_sleep_probe_start(void) { ++probeStarts; return true; }
@@ -15,9 +19,30 @@ static service_bus_voltage_sample_t busSample = {.state=SERVICE_BUS_VOLTAGE_NORM
 static bool loaded = true;
 
 bool platform_pwm_start_test(void) { return false; }
-bool platform_pwm_start_f06(void) { return enabled = pwmFailure == 0; }
+bool platform_pwm_start_f06(void)
+{
+    if (pwmFailure != 0U) return false;
+    hostTim1.CR1 |= TIM_CR1_CEN;
+    hostTim1.BDTR |= TIM_BDTR_MOE;
+    hostGpioB.IDR |= DRV_NSLEEP_OC_EN_Pin;
+    enabled = true;
+    return true;
+}
 uint32_t platform_pwm_start_failure(void) { return pwmFailure; }
-void platform_pwm_stop(void) { enabled = false; }
+void platform_pwm_stop(void)
+{
+    hostTim1.CR1 &= ~TIM_CR1_CEN;
+    hostTim1.BDTR &= ~TIM_BDTR_MOE;
+    hostGpioB.IDR &= ~DRV_NSLEEP_OC_EN_Pin;
+    enabled = false;
+}
+bool platform_pwm_cal00p_lock_inputs(void) { return false; }
+bool platform_pwm_cal00p_set_driver_awake(bool awake) { (void)awake; return false; }
+bool platform_adc_read_raw(uint16_t values[PLATFORM_ADC_RAW_CHANNEL_COUNT])
+{
+    (void)values;
+    return false;
+}
 static bool injectPending;
 pwm_stop_sample_t platform_pwm_sample(void)
 {
@@ -63,6 +88,7 @@ static int request(uint8_t op, int value)
 static void refresh(void)
 {
     encoder.sampleCycles = platform_time_now_cycles();
+    hostDwt.CYCCNT = encoder.sampleCycles;
     app_poll();
 }
 
@@ -81,7 +107,7 @@ int main(void)
     assert(request(0x1f,0x530001)==-2 && probeStarts==1);
     assert(request(0x1c,pulse)==-2 && (g_commandReadback & 2));
     for(int i=0;i<4;++i) assert(request(0x1e,40+i)==0 && g_commandReadback==i+1);
-    assert(request(0x1e,44)==-3);
+    assert(request(0x1e,44)==0 && g_commandReadback==0);
     g_pwmStopLatched = false; /* simulated reset */
     puts("S UART only, interlock, one-shot and readback PASS");
     hostTick = UINT32_MAX - 2000U;
@@ -180,6 +206,42 @@ int main(void)
     g_driverFaultLatched = false;
     app_on_driver_fault(false,0U,0U,0U);
     assert(g_driverFaultLatched && !(g_stopTrace[4].flags & 4U));
+    g_driverFaultLatched = g_pwmStopLatched = false; /* simulated reset */
+    for (unsigned i = 0; i < 10; ++i) {
+        app_on_driver_exti(i, 0U, 0U, false);
+        assert(!g_driverFaultLatched && !g_pwmStopLatched);
+    }
+    assert(request(0x1e,44) == 0 && g_commandReadback == 10);
+
+    for (unsigned i = 0; i < 10; ++i) {
+        hostTick += 5001U;
+        refresh();
+        assert(request(0x1c, pulse) == 0 && enabled);
+        for (unsigned ms = 0; ms < 600; ++ms) {
+            ++hostTick;
+            app_on_current_sample(raw);
+            app_on_tick();
+            refresh();
+        }
+        assert(!enabled && g_f06StopReason == 14);
+        app_on_driver_exti(hostDwt.CYCCNT, hostGpioB.IDR, hostTim1.BDTR, false);
+        assert(!g_driverFaultLatched && !g_pwmStopLatched);
+    }
+    assert(request(0x1e,44) == 0 && g_commandReadback == 20);
+
+    for (unsigned i = 0; i < 3; ++i) {
+        g_driverFaultLatched = g_pwmStopLatched = false; /* simulated reset */
+        hostTick += 5001U;
+        refresh();
+        assert(request(0x1c, pulse) == 0 && enabled);
+        app_on_driver_exti(hostDwt.CYCCNT, DRV_NSLEEP_OC_EN_Pin, TIM_BDTR_MOE, false);
+        assert(!enabled && g_driverFaultLatched && g_pwmStopLatched);
+    }
+    g_driverFaultLatched = g_pwmStopLatched = false; /* simulated reset */
+    app_on_driver_exti(hostDwt.CYCCNT, DRV_NFAULT_Pin, 0U, true);
+    assert(g_driverFaultLatched && g_pwmStopLatched);
+    assert(request(0x1e,44) == 0 && g_commandReadback == 20);
+    puts("nFAULT: 10 sleep events, 10 normal pulses, 3 running faults and pre-sleep pending PASS");
     puts("F06 first fault, pending, idle, boot and split readback PASS");
     puts("F06 app: repeated starts, wrap, cooldown, faults, feedback age, scan deadline PASS");
 }

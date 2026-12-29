@@ -30,6 +30,7 @@ void app_on_current_sample(const uint16_t raw[3]);
 
 /** @brief 锁存 nFAULT 故障并关断 PWM。可从 EXTI 中断调用。 */
 void app_on_driver_fault(bool fromExti, uint32_t cycles, uint32_t pins, uint32_t bdtr);
+void app_on_driver_exti(uint32_t cycles, uint32_t pins, uint32_t bdtr, bool pendingBeforeSleep);
 
 /** @brief 返回本次启动以来的 nFAULT 锁存状态。 */
 bool app_driver_fault_is_latched(void);

@@ -1,5 +1,6 @@
 /* Compile the real platform path against STM32 register layouts in RAM. */
 #include <stdint.h>
+#include <stdbool.h>
 #include <assert.h>
 #include <stdio.h>
 #define __CORE_CM4_H_GENERIC
@@ -48,7 +49,18 @@ typedef struct { unsigned Pin,Mode,Alternate; } GPIO_InitTypeDef;
 #define DRV_NFAULT_Pin 2048U
 #define HAL_GPIO_Init(p,c) ((void)(c))
 #define HAL_GPIO_ReadPin(p,m) (!!((p)->IDR & (m)))
-#define HAL_GPIO_WritePin(p,m,v) MODIFY_REG((p)->ODR,m,(v)?(m):0U)
+static bool faultOnWake;
+static void write_pin(GPIO_TypeDef *port, uint32_t pin, unsigned value)
+{
+    MODIFY_REG(port->ODR, pin, value ? pin : 0U);
+    MODIFY_REG(port->IDR, pin, value ? pin : 0U);
+    if (faultOnWake && value && pin == DRV_NSLEEP_OC_EN_Pin) {
+        assert(!(t1.BDTR & TIM_BDTR_MOE));
+        port->IDR &= ~DRV_NFAULT_Pin;
+        exti.PR1 |= DRV_NFAULT_Pin;
+    }
+}
+#define HAL_GPIO_WritePin(p,m,v) write_pin(p,m,v)
 uint32_t hostTick;
 #include "../04_implementation/impl_mcu/impl_pwm/platform_pwm_g431.c"
 
@@ -61,6 +73,9 @@ static void fresh(void)
     t2=(TIM_TypeDef){0};
     mockDwt.CYCCNT=0xfffffff0U;
     exti.PR1=0;
+    faultOnWake=false;
+    g_cal00pLock=false;
+    g_faultPendingBeforeSleep=false;
 }
 
 int main(void)
@@ -99,5 +114,27 @@ int main(void)
         assert(probeState==4 && !t2.CR1 && !t2.CCER);
         assert((b.MODER&GPIO_MODER_MODE10)==GPIO_MODER_MODE10_0 && !(b.ODR&GPIO_PIN_10));
     }
+    for (unsigned i = 0; i < 10; ++i) {
+        fresh();
+        assert(platform_pwm_start_f06());
+        assert((b.IDR & GPIO_PIN_10) && (t1.BDTR & TIM_BDTR_MOE));
+        platform_pwm_stop();
+        assert(platform_pwm_is_stopped());
+        assert(!platform_pwm_take_fault_pending_before_sleep());
+        assert(platform_pwm_start_f06());
+        exti.PR1 = DRV_NFAULT_Pin;
+        platform_pwm_stop();
+        assert(platform_pwm_is_stopped());
+        assert(platform_pwm_take_fault_pending_before_sleep());
+        assert(!platform_pwm_take_fault_pending_before_sleep());
+        assert(exti.PR1 & DRV_NFAULT_Pin);
+        assert(!platform_pwm_start_f06());
+        fresh();
+        faultOnWake = true;
+        assert(!platform_pwm_start_f06());
+        assert(platform_pwm_is_stopped() && !(t1.BDTR & TIM_BDTR_MOE));
+        assert(platform_pwm_take_fault_pending_before_sleep());
+    }
     puts("S platform: clamp, OPM registers, wrap, abort, timeout and exclusion PASS");
+    puts("PWM sleep and wake: 10 repeats, pending fault preserved, wake fault blocks MOE PASS");
 }
