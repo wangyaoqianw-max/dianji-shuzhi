@@ -15,12 +15,14 @@
 #include <string.h>
 
 #include "main.h"
+#include "board_config.h"
 #include "control_config.h"
 #include "d02_pwm_capture.h"
 #include "f06_alignment.h"
 #include "f06_spin.h"
 #include "motor_config.h"
 #include "platform_fdcan.h"
+#include "platform_encoder.h"
 #include "platform_pwm.h"
 #include "platform_uart.h"
 #include "service_bus_voltage.h"
@@ -67,6 +69,13 @@ static volatile bool g_f06Running;
 static volatile uint32_t g_f06StartMs;
 static volatile uint32_t g_f06TimeoutMs;
 static volatile uint32_t g_f06SampleMs;
+#ifndef F06_START_HOST_TEST
+extern volatile uint32_t g_pwmWriteTimerCount;
+volatile uint32_t g_t05Samples, g_t05MinPwmMarginTicks, g_t05DurationMs;
+volatile float g_t05MaxFeedbackAgeUs;
+static bool g_t05Active;
+static uint32_t g_t05StartCycles;
+#endif
 static volatile uint32_t g_f06BusPollMs;
 static volatile uint8_t g_f06StopReason;
 static volatile bool g_f06Align;
@@ -81,8 +90,17 @@ static uint32_t g_rejectMask, g_rejectAgeUs, g_rejectCooldown, g_rejectSequence;
 static volatile bool g_f06FixedHasStopped;
 static volatile uint32_t g_f06FixedStoppedMs;
 static uint16_t g_f06FixedOrigin;
+static f06_scan_guard_t g_scanGuard;
+static uint16_t g_f06TurnLastRaw;
+static uint8_t g_f06TurnStarted;
+static int32_t g_f06TurnPosition;
+static bool g_f06TurnBlocked;
+static platform_encoder_read_diag_t g_encoderFirstFault;
 static f06_fixed_pulse_t g_fixedPulse;
 static float g_fixedAngle;
+static uint32_t g_sweepSamples[600];
+static uint32_t g_sweepCount;
+static uint32_t g_sweepNextMs;
 static float g_fixedSine;
 static float g_fixedCosine;
 static float g_vectorCurrentA;
@@ -113,11 +131,21 @@ static void app_stop_pwm(bool latch)
                                  g_driverFaultLatched, g_pwmStopLatched, g_busFault);
     }
     if (g_f06Fixed || g_calActive) {
+        if (g_f06Fixed && g_fixedPulse.sweepSequence &&
+            g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR && g_f06StopReason != 14U) {
+            g_f06TurnBlocked = true;
+        }
         g_calActive = false;
         g_f06FixedStoppedMs = HAL_GetTick();
         g_f06FixedHasStopped = true;
         g_f06Fixed = false;
     }
+#ifndef F06_START_HOST_TEST
+    if (g_t05Active) {
+        g_t05DurationMs = HAL_GetTick() - g_f06StartMs;
+        g_t05Active = false;
+    }
+#endif
     g_f06Running = false;
     g_f06Align = false;
     g_f06Spin = false;
@@ -247,8 +275,22 @@ static int32_t app_execute_calibration(service_command_t command)
     return 0;
 }
 
+#ifdef SPI_DMA_TIMING_BENCH
+static uint32_t g_spiBenchDryStartMs;
+static bool g_spiBenchDryRunning;
+volatile uint32_t g_spiBenchPhaseMask;
+#endif
+
 static int32_t app_execute_command(service_command_t command)
 {
+#ifdef SPI_DMA_BENCH
+#ifdef SPI_DMA_TIMING_BENCH
+    if (command.opcode == 0x11U) {
+        if (command.value != 0 || platform_pwm_is_driver_enabled()) return -3;
+    } else
+#endif
+    if (command.opcode != 0x01U && command.opcode != 0x02U) return -3;
+#endif
     if (command.opcode == 0x01U) {
         if (g_busFault != 0U) {
             return g_busFault;
@@ -274,6 +316,11 @@ static int32_t app_execute_command(service_command_t command)
     if (!g_pwmStopLatched && !g_driverFaultLatched && !g_calibrationRunning && !g_f06Running &&
         platform_pwm_start_test()) {
         g_controlTest = true;
+#ifdef SPI_DMA_TIMING_BENCH
+        g_spiBenchDryStartMs = HAL_GetTick();
+        g_spiBenchDryRunning = true;
+        g_spiBenchPhaseMask = 0U;
+#endif
         service_motor_set_command(command.opcode - 0x10U, command.value);
         result = 0;
     }
@@ -284,6 +331,23 @@ static int32_t app_execute_command(service_command_t command)
 static int32_t app_execute_uart_command(service_command_t command)
 {
     g_commandReadback = 0;
+#ifdef SPI_DMA_BENCH
+    extern volatile uint32_t g_spiBenchRequest;
+    extern volatile uint32_t g_spiBenchActive;
+    if (command.opcode == 0x1eU && command.value >= 9101 && command.value <= 9104 &&
+        platform_pwm_is_stopped() && g_spiBenchRequest == 0U && g_spiBenchActive == 0U) {
+        g_spiBenchRequest = (uint32_t)(command.value - 9100);
+        return 0;
+    }
+#ifdef SPI_DMA_TIMING_BENCH
+    if (command.opcode != 0x01U && command.opcode != 0x02U && command.opcode != 0x11U &&
+        command.opcode != APP_UART_TEST_STOP &&
+        !(command.opcode >= 0x40U && command.opcode <= 0x43U) &&
+        !(command.opcode >= 0x50U && command.opcode <= 0x53U)) return -3;
+#else
+    if (command.opcode != 0x01U && command.opcode != 0x02U) return -3;
+#endif
+#endif
     if (command.opcode == APP_UART_SLEEP_PROBE) {
         if (command.value != 0x530001) return -3;
         const uint32_t mask = __get_PRIMASK();
@@ -353,6 +417,53 @@ static int32_t app_execute_uart_command(service_command_t command)
         return -3;
     }
     if (command.opcode == APP_UART_F06_DIAG) {
+        if (command.value == 45) {
+            g_commandReadback = (int32_t)g_sweepCount;
+            return 0;
+        }
+        if (command.value == 46) {
+            g_commandReadback = (int32_t)g_f06FixedOrigin;
+            return 0;
+        }
+        if (command.value == 47) {
+            g_commandReadback = (int32_t)F06_TOTAL_LIMIT_COUNTS;
+            return 0;
+        }
+        if (command.value >= 48 && command.value <= 50) {
+            g_commandReadback = command.value == 48 ? g_f06TurnStarted :
+                command.value == 49 ? g_f06TurnPosition : g_f06TurnBlocked;
+            return 0;
+        }
+        if (command.value >= 51 && command.value <= 59) {
+            const platform_encoder_read_stats_t stats = platform_encoder_read_stats();
+            const platform_encoder_read_diag_t *d = &g_encoderFirstFault;
+            switch (command.value) {
+                case 51: g_commandReadback = d->reason; break;
+                case 52: g_commandReadback = d->high | ((uint32_t)d->low << 8U) |
+                                             ((uint32_t)d->highAgain << 16U); break;
+                case 53: g_commandReadback = d->stage | ((uint32_t)d->spiResult << 4U) |
+                                             ((uint32_t)d->retries << 8U) | ((uint32_t)d->status << 16U); break;
+                case 54: g_commandReadback = (int32_t)d->elapsedCycles; break;
+                case 55: g_commandReadback = (int32_t)(d->startCycles & 0xffffU); break;
+                case 56: g_commandReadback = (int32_t)(d->startCycles >> 16U); break;
+                case 57: g_commandReadback = (int32_t)stats.coherenceMismatches; break;
+                case 58: g_commandReadback = (int32_t)stats.recoveredSamples; break;
+                case 59: g_commandReadback = (int32_t)stats.maxElapsedCycles; break;
+            }
+            return 0;
+        }
+        if (command.value >= 100 && command.value < 700) {
+            const uint32_t index = (uint32_t)command.value - 100U;
+            if (g_f06Running || index >= g_sweepCount) return -3;
+            g_commandReadback = (int32_t)(g_sweepSamples[index] & 0x3fffU);
+            return 0;
+        }
+        if (command.value >= 1000 && command.value < 1600) {
+            const uint32_t index = (uint32_t)command.value - 1000U;
+            if (g_f06Running || index >= g_sweepCount) return -3;
+            g_commandReadback = (int32_t)(g_sweepSamples[index] >> 14U);
+            return 0;
+        }
         if (command.value >= 40 && command.value <= 43) {
             g_commandReadback = (int32_t)platform_sleep_probe_read((unsigned)command.value - 40U);
             return 0;
@@ -428,11 +539,16 @@ static int32_t app_execute_uart_command(service_command_t command)
         for (uint8_t gain = 0U; gain < 4U; ++gain) {
             if (!voltageSpin && service_motor_read_gain(gain) <= 0) blocked |= 512U << gain;
         }
-        if ((fixed || scan) && fabsf(encoder.speedRadS) > 0.05f) blocked |= 8192U;
+        const float startSpeedLimit = fixed && pulse.currentMa >= 500U ?
+                                      F06_FIXED_EXTENDED_START_SPEED_RAD_S : 0.05f;
+        if ((fixed || scan) && fabsf(encoder.speedRadS) > startSpeedLimit) blocked |= 8192U;
         const uint32_t sinceStop = HAL_GetTick() - g_f06FixedStoppedMs;
         const uint32_t remaining = g_f06FixedHasStopped && sinceStop < F06_FIXED_COOLDOWN_MS ?
                                    F06_FIXED_COOLDOWN_MS - sinceStop : 0U;
         if (remaining) blocked |= 16384U;
+        const bool turn = fixed && pulse.sweepSequence && pulse.holdMs == F06_FIXED_TURN_SELECTOR;
+        if ((turn && (g_f06TurnBlocked || g_f06TurnStarted >= F06_FIXED_TURN_SEGMENTS)) ||
+            (!turn && g_f06TurnStarted > 0U && g_f06TurnStarted < F06_FIXED_TURN_SEGMENTS)) blocked |= 32768U;
         if (!blocked && platform_pwm_start_f06()) {
             service_motor_set_bus(bus.voltageV, true);
             service_motor_set_powered(true);
@@ -450,7 +566,17 @@ static int32_t app_execute_uart_command(service_command_t command)
                 g_commandReadback = command.value;
             } else if (fixed) {
                 g_fixedPulse = pulse;
+                if (pulse.sweepSequence) {
+                    g_sweepCount = 0U;
+                    g_sweepNextMs = 0U;
+                }
+                service_motor_set_fixed_pulse_limit(pulse.currentMa, turn && g_f06TurnStarted == 0U);
                 g_f06FixedOrigin = encoder.raw;
+                g_scanGuard = (f06_scan_guard_t){0};
+                if (turn) {
+                    if (g_f06TurnStarted == 0U) g_f06TurnLastRaw = encoder.raw;
+                    ++g_f06TurnStarted;
+                }
                 g_fixedAngle = fixedAngle;
                 g_fixedSine = fixedSine;
                 g_fixedCosine = fixedCosine;
@@ -469,7 +595,23 @@ static int32_t app_execute_uart_command(service_command_t command)
             g_calActive = scan;
             g_f06VoltageSpin = voltageSpin;
             g_f06StartMs = now;
-            g_f06TimeoutMs = scan ? CAL_TOTAL_MS : fixed ? F06_FIXED_HARD_TIMEOUT_MS :
+#ifndef F06_START_HOST_TEST
+            if (turn) {
+                g_t05Samples = 0U;
+                g_t05DurationMs = 0U;
+                g_t05MinPwmMarginTicks = UINT32_MAX;
+                g_t05MaxFeedbackAgeUs = 0.0f;
+                g_t05StartCycles = DWT->CYCCNT;
+                g_t05Active = true;
+            }
+#endif
+            g_f06TimeoutMs = turn ? F06_FIXED_TURN_SEGMENT_MS :
+                             pulse.sweepSequence && (pulse.holdMs == F06_FIXED_MAP_240_SELECTOR ||
+                             pulse.holdMs == F06_FIXED_MAP_360_SELECTOR) ? F06_FIXED_MAP_240_TOTAL_MS :
+                             pulse.sweepSequence && (pulse.holdMs == 301U || pulse.holdMs == 302U || pulse.holdMs == 303U) ? 3000U :
+                             pulse.sweepSequence && pulse.holdMs != 400U ? pulse.holdMs * 10U :
+                             (pulse.stepSequence || pulse.sweepSequence) ? F06_FIXED_STEP_TOTAL_MS :
+                             scan ? CAL_TOTAL_MS : fixed ? F06_FIXED_HARD_TIMEOUT_MS :
                              spin ? CONTROL_F06_SPIN_TIMEOUT_MS :
                              align ? CONTROL_F06_ALIGN_TIMEOUT_MS : CONTROL_F06_PULSE_MS;
             g_f06SampleMs = now;
@@ -612,6 +754,9 @@ void app_on_tick(void)
             if (g_calActive) {
                 g_f06StopReason = 9U;
                 app_stop_f06_fault(MOTOR_FAULT_ALIGN_TIMEOUT);
+            } else if (g_f06Fixed && (g_fixedPulse.stepSequence || g_fixedPulse.sweepSequence)) {
+                g_f06StopReason = 14U;
+                app_stop_pwm(false);
             } else if (g_f06Fixed) {
                 g_f06StopReason = 16U;
                 app_stop_f06_fault(MOTOR_FAULT_FIXED_PULSE_TIMEOUT);
@@ -637,6 +782,19 @@ void app_on_current_sample(const uint16_t raw[3])
         service_calibration_on_current_sample(raw);
     } else if (g_controlTest) {
         const bool committed = service_motor_on_sample(raw);
+#ifndef F06_START_HOST_TEST
+        if (g_t05Active) {
+            const float age = service_motor_last_step_feedback_age_us();
+            if (age > g_t05MaxFeedbackAgeUs) g_t05MaxFeedbackAgeUs = age;
+            if (committed) {
+                const uint32_t phase = g_pwmWriteTimerCount;
+                const uint32_t limit = BOARD_PWM_PERIOD_TICKS - 100U;
+                const uint32_t margin = phase >= BOARD_SAMPLE_TRIGGER_TICKS && phase < limit ?
+                                        limit - phase : 0U;
+                if (margin < g_t05MinPwmMarginTicks) g_t05MinPwmMarginTicks = margin;
+            }
+        }
+#endif
         if (g_f06Running) {
             if (committed) {
                 g_f06SampleMs = HAL_GetTick();
@@ -649,6 +807,19 @@ void app_on_current_sample(const uint16_t raw[3])
         d02_pwm_on_sample();
     }
 }
+
+#ifndef F06_START_HOST_TEST
+static bool app_encoder_launch_window(void)
+{
+    if ((TIM1->CR1 & TIM_CR1_CEN) == 0U || (TIM2->CR1 & TIM_CR1_CEN) == 0U) return true;
+    const uint32_t phase = TIM2->CNT;
+    const uint32_t ticksPerUs = BOARD_TIMER_CLOCK_HZ / 1000000U;
+    /* Leave 60 us for the sample plus 2 us from the launch check to the next ADC trigger. */
+    return phase >= BOARD_SAMPLE_TRIGGER_TICKS + 28U * ticksPerUs &&
+           phase <= BOARD_SAMPLE_TRIGGER_TICKS + BOARD_SAMPLE_PERIOD_TICKS -
+                    (PLATFORM_ENCODER_READ_BUDGET_US + 2U) * ticksPerUs;
+}
+#endif
 
 void app_poll(void)
 {
@@ -701,9 +872,39 @@ void app_poll(void)
     }
     app_poll_uart();
     const uint32_t encoderNow = HAL_GetTick();
-    if (encoderNow != lastEncoderMs) {
+#ifdef F06_START_HOST_TEST
+    const bool launchAllowed = true;
+#else
+    bool launchAllowed = app_encoder_launch_window();
+#endif
+#ifdef SPI_DMA_TIMING_BENCH
+    uint32_t phaseBin = 0U;
+    if (g_spiBenchDryRunning) {
+        const uint32_t elapsed = encoderNow - g_spiBenchDryStartMs;
+        if (elapsed >= 2000U || platform_pwm_is_driver_enabled() || !g_controlTest) {
+            const uint32_t mask = __get_PRIMASK();
+            __disable_irq();
+            app_stop_pwm(false);
+            __set_PRIMASK(mask);
+            g_spiBenchDryRunning = false;
+            launchAllowed = true;
+        } else {
+            const uint32_t phase = TIM2->CNT;
+
+            /* Exercise both halves of the production window in alternating 100 ms blocks. */
+            const uint32_t split = BOARD_SAMPLE_TRIGGER_TICKS + 33U * (BOARD_TIMER_CLOCK_HZ / 1000000U);
+            phaseBin = phase < split ? 0U : 1U;
+            launchAllowed = launchAllowed && phaseBin == (elapsed / 100U) % 2U;
+        }
+    }
+#endif
+    if (launchAllowed && encoderNow != lastEncoderMs && platform_encoder_start()) {
         lastEncoderMs = encoderNow;
-        service_encoder_poll();
+#ifdef SPI_DMA_TIMING_BENCH
+        if (g_spiBenchDryRunning) g_spiBenchPhaseMask |= 1U << phaseBin;
+#endif
+    }
+    if (service_encoder_poll()) {
         const service_encoder_sample_t sample = service_encoder_get_sample();
         const calibration_snapshot_t calibration = service_calibration_get_snapshot();
         const float angle = g_f06Align ? sample.electricalRad :
@@ -734,13 +935,55 @@ void app_poll(void)
             const float electrical = g_spin.commandTravelRad * MOTOR_POLE_PAIRS;
             targetSine = sinf(electrical);
             targetCosine = cosf(electrical);
+        } else if (g_f06Fixed && g_fixedPulse.sweepSequence) {
+            const uint32_t elapsed = encoderNow - g_f06StartMs;
+            if ((g_fixedPulse.holdMs == F06_FIXED_MAP_360_SELECTOR ||
+                 g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR) && sample.valid && sample.speedValid &&
+                !f06_scan_guard_update(&g_scanGuard, g_f06FixedOrigin, sample.raw, elapsed)) {
+                g_f06StopReason = 15U;
+                app_stop_pwm(false);
+                return;
+            }
+            const float degrees = (g_fixedPulse.holdMs == F06_FIXED_MAP_360_SELECTOR ||
+                                  g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR) ? f06_map_360_angle(elapsed) :
+                                  g_fixedPulse.holdMs == F06_FIXED_MAP_240_SELECTOR ? f06_map_240_angle(elapsed) :
+                                  g_fixedPulse.holdMs == 303U ? f06_closed_bidirectional_angle(elapsed) :
+                                  g_fixedPulse.holdMs == 302U ? f06_bidirectional_angle(elapsed) :
+                                  g_fixedPulse.holdMs == 301U ? (elapsed < 600U ? 90.0f : 150.0f) :
+                                  g_fixedPulse.holdMs == 300U ? f06_long_sweep_angle(elapsed) :
+                                  g_fixedPulse.holdMs == 400U ? f06_fixed_sweep_angle(elapsed) : 90.0f;
+            const float sweepAngle = degrees * 0.01745329252f;
+            targetSine = sinf(sweepAngle);
+            targetCosine = cosf(sweepAngle);
         }
         const uint32_t primask = __get_PRIMASK();
         __disable_irq();
         service_motor_set_angle(angleSine, angleCosine, outputAngle, outputSpeed, sample.valid,
                                 sample.speedValid, sample.sampleCycles);
+#ifndef F06_START_HOST_TEST
+        if (g_t05Active && sample.valid && (int32_t)(sample.sampleCycles - g_t05StartCycles) >= 0) {
+            ++g_t05Samples;
+        }
+#endif
         service_motor_set_bus(bus.voltageV, bus.state == SERVICE_BUS_VOLTAGE_NORMAL);
+        if (g_f06TurnStarted && !g_f06TurnBlocked) {
+            if (sample.valid) {
+                g_f06TurnPosition += f06_turn_delta(g_f06TurnLastRaw, sample.raw);
+                g_f06TurnLastRaw = sample.raw;
+            }
+            if (!sample.valid || f06_turn_outside(g_f06TurnPosition)) {
+                g_f06TurnBlocked = true;
+                if (sample.valid && g_f06Fixed && g_fixedPulse.sweepSequence &&
+                    g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR) {
+                    g_f06StopReason = 15U;
+                    app_stop_pwm(false);
+                }
+            }
+        }
         if ((g_f06Align || g_f06Spin || g_f06Fixed || g_calActive) && (!sample.valid || !sample.speedValid)) {
+            if (!sample.valid && g_encoderFirstFault.reason == PLATFORM_ENCODER_OK) {
+                g_encoderFirstFault = platform_encoder_last_read_diag();
+            }
             g_f06StopReason = 7U;
             app_stop_f06_fault(sample.valid ? MOTOR_FAULT_SPEED_INVALID : MOTOR_FAULT_ENCODER_INVALID);
         } else if (g_calActive) {
@@ -759,13 +1002,42 @@ void app_poll(void)
             }
         } else if (g_f06Fixed) {
             const uint32_t elapsed = encoderNow - g_f06StartMs;
-            if (f06_fixed_displaced(g_f06FixedOrigin, sample.raw, ENCODER_COUNTS_PER_TURN)) {
+            if (g_fixedPulse.sweepSequence && elapsed >= g_sweepNextMs && g_sweepCount < 600U) {
+                g_sweepSamples[g_sweepCount++] = (elapsed << 14U) | sample.raw;
+                g_sweepNextMs += 5U;
+                if (g_sweepNextMs <= elapsed) g_sweepNextMs = elapsed + 5U;
+            }
+            if (!(g_fixedPulse.sweepSequence && (g_fixedPulse.holdMs == F06_FIXED_MAP_360_SELECTOR ||
+                  g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR)) &&
+                f06_fixed_displaced(g_f06FixedOrigin, sample.raw,
+                                    ENCODER_COUNTS_PER_TURN, g_fixedPulse.currentMa)) {
                 g_f06StopReason = 15U;
                 app_stop_pwm(false);
-            } else if (f06_fixed_hold_done(g_fixedPulse.holdMs, elapsed)) {
+            } else if (!g_fixedPulse.sweepSequence && f06_fixed_hold_done(g_fixedPulse.holdMs, elapsed)) {
                 g_f06StopReason = 14U;
                 app_stop_pwm(false);
             } else {
+                if (g_fixedPulse.sweepSequence) {
+                    const float degrees = (g_fixedPulse.holdMs == F06_FIXED_MAP_360_SELECTOR ||
+                                          g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR) ? f06_map_360_angle(elapsed) :
+                                          g_fixedPulse.holdMs == F06_FIXED_MAP_240_SELECTOR ? f06_map_240_angle(elapsed) :
+                                          g_fixedPulse.holdMs == 303U ? f06_closed_bidirectional_angle(elapsed) :
+                                          g_fixedPulse.holdMs == 302U ? f06_bidirectional_angle(elapsed) :
+                                          g_fixedPulse.holdMs == 301U ? (elapsed < 600U ? 90.0f : 150.0f) :
+                                          g_fixedPulse.holdMs == 300U ? f06_long_sweep_angle(elapsed) :
+                                          g_fixedPulse.holdMs == 400U ? f06_fixed_sweep_angle(elapsed) : 90.0f;
+                    g_fixedAngle = degrees * 0.01745329252f;
+                    g_fixedSine = targetSine;
+                    g_fixedCosine = targetCosine;
+                }
+                if (g_fixedPulse.stepSequence) {
+                    const float angle = f06_fixed_step_angle(elapsed) * 0.01745329252f;
+                    if (angle != g_fixedAngle) {
+                        g_fixedAngle = angle;
+                        g_fixedSine = sinf(angle);
+                        g_fixedCosine = cosf(angle);
+                    }
+                }
                 service_motor_set_vector_current(f06_fixed_current(g_fixedPulse.currentMa, elapsed),
                                                  g_fixedSine, g_fixedCosine, g_fixedAngle);
             }

@@ -1,0 +1,44 @@
+{
+  "start": {
+    "g_spiBenchPhaseMask": 0,
+    "g_adcFastMaxCycles": 0,
+    "g_pwmMinimumMarginTicks": 4294967295,
+    "g_pwmCommitCount": 0,
+    "g_pwmLateCount": 0,
+    "g_encoderStarted": 782,
+    "g_encoderFailed": 0,
+    "g_encoderSpiUncertainCount": 0,
+    "g_encoderSpiObservedMaxCycles": 370,
+    "g_encoderMaxConsumeDelay": 632,
+    "g_encoderSpiMaxStartCpuCycles": 208,
+    "g_encoderSpiMaxFinishCpuCycles": 255,
+    "bdtr": 33,
+    "tim1_cr1": 192,
+    "tim2_cr1": 0,
+    "pb": 2248
+  },
+  "end": {
+    "g_spiBenchPhaseMask": 3,
+    "g_adcFastMaxCycles": 3842,
+    "g_pwmMinimumMarginTicks": 194,
+    "g_pwmCommitCount": 19996,
+    "g_pwmLateCount": 0,
+    "g_encoderStarted": 5087,
+    "g_encoderFailed": 0,
+    "g_encoderSpiUncertainCount": 0,
+    "g_encoderSpiObservedMaxCycles": 374,
+    "g_encoderMaxConsumeDelay": 761,
+    "g_encoderSpiMaxStartCpuCycles": 210,
+    "g_encoderSpiMaxFinishCpuCycles": 257,
+    "bdtr": 33,
+    "tim1_cr1": 192,
+    "tim2_cr1": 0,
+    "pb": 2248
+  },
+  "faults": 0,
+  "uncertain": 0,
+  "phase_bins": [
+    0,
+    1
+  ]
+}

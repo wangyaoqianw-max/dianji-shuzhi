@@ -19,7 +19,7 @@
 
 static service_encoder_sample_t g_sample;
 
-void service_encoder_poll(void)
+bool service_encoder_poll(void)
 {
     static bool hasPrevious;
     static uint16_t previous;
@@ -33,13 +33,15 @@ void service_encoder_poll(void)
     uint8_t status = 0U;
     uint32_t sampleCycles = 0U;
 
-    g_sample.valid = platform_encoder_read_raw(&angle, &status, &sampleCycles);
+    const platform_encoder_result_t result = platform_encoder_take(&angle, &status, &sampleCycles);
+    if (result == PLATFORM_ENCODER_PENDING) return false;
+    g_sample.valid = result == PLATFORM_ENCODER_VALID;
     g_sample.speedValid = false;
     g_sample.speedRadS = 0.0f;
     if (!g_sample.valid) {
         hasPrevious = false;
         windowCount = 0U;
-        return;
+        return true;
     }
 
     const uint32_t interval = sampleCycles - previousCycles;
@@ -83,6 +85,7 @@ void service_encoder_poll(void)
     const uint32_t electricalCount =
         ((uint32_t)angle * MOTOR_POLE_PAIRS) % (uint32_t)ENCODER_COUNTS_PER_TURN;
     g_sample.electricalRad = (float)electricalCount * ENCODER_RAD_PER_COUNT;
+    return true;
 }
 
 service_encoder_sample_t service_encoder_get_sample(void)

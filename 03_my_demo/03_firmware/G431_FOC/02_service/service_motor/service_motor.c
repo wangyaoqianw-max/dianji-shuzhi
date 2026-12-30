@@ -48,6 +48,9 @@ static bool g_powered;
 static bool g_voltageOpenLoop;
 static float g_vectorVoltageV;
 static volatile float g_phasePeak;
+static float g_phaseLimitA = CONTROL_F06_PHASE_CURRENT_MAX_A;
+static float g_fixedCurrentLimitA = CONTROL_DRY_RUN_IQ_LIMIT_A;
+static float g_outputSpeedLimitRadS = CONTROL_F06_MAX_OUTPUT_SPEED_RAD_S;
 static bool g_busUsable;
 static service_motor_fault_t g_stepFault;
 static bool g_currentSampleValid;
@@ -55,6 +58,7 @@ static bool g_previousCurrentValid;
 static float g_currentSampleSpeed;
 static float g_fault[SERVICE_MOTOR_FAULT_CHANNELS];
 static uint32_t g_angleSampleCycles;
+volatile uint32_t g_motorEncoderSampleSequence;
 static foc_abc_t g_duty;
 static bool g_resetOnRecovery;
 static service_motor_step_state_t g_stepState;
@@ -152,6 +156,7 @@ void service_motor_set_angle(float angleSine, float angleCosine, float mechanica
     g_angleValid = valid;
     g_speedValid = speedValid;
     g_angleSampleCycles = sampleCycles;
+    ++g_motorEncoderSampleSequence;
 }
 
 void service_motor_set_bus(float voltageV, bool usable)
@@ -172,11 +177,31 @@ void service_motor_set_powered(bool powered)
         g_stepFault = MOTOR_FAULT_NONE;
     }
     g_powered = powered;
+    if (!powered) {
+        g_phaseLimitA = CONTROL_F06_PHASE_CURRENT_MAX_A;
+        g_fixedCurrentLimitA = CONTROL_DRY_RUN_IQ_LIMIT_A;
+        g_outputSpeedLimitRadS = CONTROL_F06_MAX_OUTPUT_SPEED_RAD_S;
+    }
+}
+
+void service_motor_set_fixed_pulse_limit(uint16_t currentMa, bool firstTurnRetest)
+{
+    (void)firstTurnRetest;
+    if (currentMa >= 500U) {
+        g_phaseLimitA = currentMa * 0.001f + 0.4f;
+        g_fixedCurrentLimitA = fmaxf(CONTROL_DRY_RUN_IQ_LIMIT_A, currentMa * 0.001f);
+        g_outputSpeedLimitRadS = CONTROL_F06_EXTENDED_PULSE_SPEED_RAD_S;
+    }
 }
 
 uint32_t service_motor_feedback_age_us(void)
 {
     return (platform_time_now_cycles() - g_angleSampleCycles) / (BOARD_TIMER_CLOCK_HZ / 1000000U);
+}
+
+float service_motor_last_step_feedback_age_us(void)
+{
+    return g_sampleAgeUs;
 }
 
 float service_motor_phase_peak(void)
@@ -301,7 +326,7 @@ bool service_motor_on_sample(const uint16_t raw[3])
             .iq = {g_gainConfig[2] * scale, g_gainConfig[3] * scale, 0.0f},
             .speed = {g_gainConfig[4] * scale, g_gainConfig[5] * scale, 0.0f},
             .positionKp = g_gainConfig[6] * scale,
-            .iqLimitA = CONTROL_DRY_RUN_IQ_LIMIT_A,
+            .iqLimitA = g_fixedCurrentLimitA,
             .speedLimitRadS = CONTROL_DRY_RUN_SPEED_LIMIT_RAD_S,
         };
         g_resetOnRecovery = false;
@@ -313,9 +338,9 @@ bool service_motor_on_sample(const uint16_t raw[3])
         g_feedback.currentA = (foc_abc_t){amps[0], amps[1], amps[2]};
     } else if (!g_speedValid) {
         g_stepFault = MOTOR_FAULT_SPEED_INVALID;
-    } else if (fabsf(g_feedback.speedRadS) > CONTROL_F06_MAX_OUTPUT_SPEED_RAD_S) {
+    } else if (fabsf(g_feedback.speedRadS) > g_outputSpeedLimitRadS) {
         g_stepFault = MOTOR_FAULT_SPEED_LIMIT;
-    } else if (g_phasePeak >= CONTROL_F06_PHASE_CURRENT_MAX_A) {
+    } else if (g_phasePeak >= g_phaseLimitA) {
         g_stepFault = MOTOR_FAULT_PHASE_CURRENT;
     }
     if (g_stepFault != MOTOR_FAULT_NONE) {

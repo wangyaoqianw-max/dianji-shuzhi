@@ -84,7 +84,9 @@ void service_motor_set_current_offsets(const uint16_t offset[3]);
  */
 bool service_motor_on_sample(const uint16_t raw[3]);
 void service_motor_set_powered(bool powered);
+void service_motor_set_fixed_pulse_limit(uint16_t currentMa, bool firstTurnRetest);
 uint32_t service_motor_feedback_age_us(void);
+float service_motor_last_step_feedback_age_us(void);
 float service_motor_phase_peak(void);
 void service_motor_vector_feedback(float *d, float *q);
 void service_motor_set_vector_current(float amps, float angleSine, float angleCosine,

@@ -347,6 +347,14 @@ bool platform_pwm_is_driver_enabled(void)
     return HAL_GPIO_ReadPin(DRV_NSLEEP_OC_EN_GPIO_Port, DRV_NSLEEP_OC_EN_Pin) == GPIO_PIN_SET;
 }
 
+volatile uint32_t g_pwmWriteCycles;
+volatile uint32_t g_pwmWriteTimerCount;
+volatile uint32_t g_pwmLateCount;
+#ifdef SPI_DMA_TIMING_BENCH
+volatile uint32_t g_pwmMinimumMarginTicks = UINT32_MAX;
+volatile uint32_t g_pwmCommitCount;
+#endif
+
 platform_pwm_commit_result_t platform_pwm_stage_duty(float dutyA, float dutyB, float dutyC)
 {
     if (!(dutyA >= 0.0f && dutyA <= 1.0f &&
@@ -370,12 +378,21 @@ platform_pwm_commit_result_t platform_pwm_stage_duty(float dutyA, float dutyB, f
     /* 三相 CCR 必须赶在采样后的第一个 TIM1 谷底前写完。 */
     if (phase < BOARD_SAMPLE_TRIGGER_TICKS || phase >= BOARD_PWM_PERIOD_TICKS - 100U) {
         __set_PRIMASK(primask);
+        ++g_pwmLateCount;
         return PLATFORM_PWM_COMMIT_LATE;
     }
 
     TIM1->CCR1 = compareA;
     TIM1->CCR2 = compareB;
     TIM1->CCR3 = compareC;
+    g_pwmWriteCycles = DWT->CYCCNT;
+    g_pwmWriteTimerCount = TIM2->CNT;
+#ifdef SPI_DMA_TIMING_BENCH
+    const uint32_t limit = BOARD_PWM_PERIOD_TICKS - 100U;
+    const uint32_t margin = g_pwmWriteTimerCount < limit ? limit - g_pwmWriteTimerCount : 0U;
+    if (margin < g_pwmMinimumMarginTicks) g_pwmMinimumMarginTicks = margin;
+    ++g_pwmCommitCount;
+#endif
     __set_PRIMASK(primask);
     return PLATFORM_PWM_COMMIT_OK;
 }

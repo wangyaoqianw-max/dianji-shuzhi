@@ -1,0 +1,53 @@
+[
+  {
+    "trial": 1,
+    "summary": "../cal_20261230_160030_33ws6ap4/summary.json",
+    "duration_ms": 1800,
+    "samples": 1799,
+    "max_age_us": 1067.305908203125,
+    "pwm_min_us": 1.011764705882353,
+    "retries": 0,
+    "recoveries": 0,
+    "peak_A": 1.724121,
+    "stop": 14,
+    "fault": 0,
+    "late": 0,
+    "failed": 0,
+    "uncertain": 0,
+    "rate_hz": 999.4444444444445
+  },
+  {
+    "trial": 2,
+    "summary": "../cal_20261230_160115_6sy29rvw/summary.json",
+    "duration_ms": 1800,
+    "samples": 1799,
+    "max_age_us": 1067.317626953125,
+    "pwm_min_us": 1.0235294117647058,
+    "retries": 0,
+    "recoveries": 0,
+    "peak_A": 1.651611,
+    "stop": 14,
+    "fault": 0,
+    "late": 0,
+    "failed": 0,
+    "uncertain": 0,
+    "rate_hz": 999.4444444444445
+  },
+  {
+    "trial": 3,
+    "summary": "../cal_20261230_160159_xi999333/summary.json",
+    "duration_ms": 1800,
+    "samples": 1799,
+    "max_age_us": 1065.3941650390625,
+    "pwm_min_us": 1.0235294117647058,
+    "retries": 0,
+    "recoveries": 0,
+    "peak_A": 1.651611,
+    "stop": 14,
+    "fault": 0,
+    "late": 0,
+    "failed": 0,
+    "uncertain": 0,
+    "rate_hz": 999.4444444444445
+  }
+]

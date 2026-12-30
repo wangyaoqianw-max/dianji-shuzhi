@@ -37,7 +37,7 @@ bool app_init(void)
         service_motor_set_current_offsets(currentOffsets);
     }
     platform_spi_encoder_init();
-    platform_encoder_init(platform_spi_encoder_transfer16);
+    platform_encoder_init(platform_spi_encoder_start16);
     d02_pwm_capture_init();
     platform_adc_set_sample_callback(app_on_current_sample);
     return platform_adc_init() && platform_fdcan_start(APP_CAN_REQUEST_ID) &&

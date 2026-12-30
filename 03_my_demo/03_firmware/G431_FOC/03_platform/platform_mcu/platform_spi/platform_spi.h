@@ -10,19 +10,25 @@
 #ifndef PLATFORM_SPI_H
 #define PLATFORM_SPI_H
 
-#include <stdbool.h>
 #include <stdint.h>
 
-/**
- * @brief 执行一次带片选的 16 位事务。
- * @param[in] tx 待发送的帧。
- * @param[out] rx 接收到的帧。
- * @param[out] midpointCycles 事务起止时刻的核心周期计数中点。
- * @return 成功返回 true，失败时不更新输出。
- */
-typedef bool (*platform_spi_transfer16_t)(uint16_t tx, uint16_t *rx, uint32_t *midpointCycles);
+typedef enum {
+    PLATFORM_SPI_OK,
+    PLATFORM_SPI_RX_TIMEOUT,
+    PLATFORM_SPI_BUSY_TIMEOUT,
+    PLATFORM_SPI_DEADLINE,
+    PLATFORM_SPI_DMA_ERROR,
+    PLATFORM_SPI_COMPLETION_UNCERTAIN,
+    PLATFORM_SPI_RESULT_COUNT
+} platform_spi_result_t;
+
+typedef void (*platform_spi_done_t)(platform_spi_result_t result, uint16_t rx,
+                                     uint32_t midpointCycles);
+typedef void (*platform_spi_start16_t)(uint16_t tx, uint32_t deadlineCycles,
+                                       platform_spi_done_t done);
 
 void platform_spi_encoder_init(void);
-bool platform_spi_encoder_transfer16(uint16_t tx, uint16_t *rx, uint32_t *midpointCycles);
+void platform_spi_encoder_start16(uint16_t tx, uint32_t deadlineCycles,
+                                  platform_spi_done_t done);
 
 #endif

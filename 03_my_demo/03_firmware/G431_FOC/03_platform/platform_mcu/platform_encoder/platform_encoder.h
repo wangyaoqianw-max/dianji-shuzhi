@@ -15,14 +15,48 @@
 
 #include "platform_spi.h"
 
-void platform_encoder_init(platform_spi_transfer16_t transfer);
-/**
- * @brief 读取通过一致性和偶校验的角度样本。
- * @param[out] angle 14 位原始角度计数。
- * @param[out] status 编码器状态寄存器原值。
- * @param[out] sampleCycles 角度低字节 SPI 事务的中点时间。
- * @return 样本有效时返回 true。
- */
-bool platform_encoder_read_raw(uint16_t *angle, uint8_t *status, uint32_t *sampleCycles);
+#define PLATFORM_ENCODER_READ_BUDGET_US 60U
+
+typedef enum {
+    PLATFORM_ENCODER_OK,
+    PLATFORM_ENCODER_SPI_FAILURE,
+    PLATFORM_ENCODER_COHERENCE_FAILURE,
+    PLATFORM_ENCODER_PARITY_FAILURE,
+    PLATFORM_ENCODER_DEADLINE
+} platform_encoder_failure_t;
+
+typedef struct {
+    platform_encoder_failure_t reason;
+    platform_spi_result_t spiResult;
+    uint32_t startCycles;
+    uint32_t elapsedCycles;
+    uint8_t stage; /* 1=首高字节，2=低字节，3=复核高字节，4=状态 */
+    uint8_t retries;
+    uint8_t high;
+    uint8_t low;
+    uint8_t highAgain;
+    uint8_t status;
+} platform_encoder_read_diag_t;
+
+typedef struct {
+    uint32_t coherenceMismatches;
+    uint32_t recoveredSamples;
+    uint32_t maxElapsedCycles;
+} platform_encoder_read_stats_t;
+
+platform_encoder_read_diag_t platform_encoder_last_read_diag(void);
+platform_encoder_read_stats_t platform_encoder_read_stats(void);
+void platform_encoder_init(platform_spi_start16_t start);
+bool platform_encoder_start(void);
+
+/* Only the foreground consumes results. The ISR never overwrites an unread result. */
+typedef enum {
+    PLATFORM_ENCODER_PENDING,
+    PLATFORM_ENCODER_VALID,
+    PLATFORM_ENCODER_INVALID
+} platform_encoder_result_t;
+
+platform_encoder_result_t platform_encoder_take(uint16_t *angle, uint8_t *status,
+                                                  uint32_t *sampleCycles);
 
 #endif

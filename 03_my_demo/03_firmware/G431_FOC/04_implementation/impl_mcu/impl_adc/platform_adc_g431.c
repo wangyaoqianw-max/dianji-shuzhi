@@ -86,11 +86,17 @@ bool platform_adc_init(void)
     return true;
 }
 
+volatile uint32_t g_adcFastStartCycles;
+volatile uint32_t g_adcFastEndCycles;
+volatile uint32_t g_adcFastMaxCycles;
+
 void ADC1_2_IRQHandler(void)
 {
+    const uint32_t start = DWT->CYCCNT;
     if ((ADC1->ISR & ADC_ISR_JEOS) == 0U) {
         return;
     }
+    g_adcFastStartCycles = start;
     g_injectedTimerCount = TIM2->CNT;
     ADC1->ISR = ADC_ISR_JEOS | ADC_ISR_JEOC;
     if ((ADC2->ISR & ADC_ISR_JEOS) == 0U) {
@@ -98,7 +104,7 @@ void ADC1_2_IRQHandler(void)
         if (s_sampleCallback != NULL) {
             s_sampleCallback(NULL);
         }
-        return;
+        goto done;
     }
 
     g_phaseRaw[0] = (uint16_t)ADC2->JDR1;
@@ -111,6 +117,12 @@ void ADC1_2_IRQHandler(void)
         const uint16_t phaseRaw[3] = {g_phaseRaw[0], g_phaseRaw[1], g_phaseRaw[2]};
         s_sampleCallback(phaseRaw);
     }
+
+done: {
+    g_adcFastEndCycles = DWT->CYCCNT;
+    const uint32_t elapsed = g_adcFastEndCycles - start;
+    if (elapsed > g_adcFastMaxCycles) g_adcFastMaxCycles = elapsed;
+}
 }
 
 static bool adc_read_regular(ADC_TypeDef *adc, uint32_t channel, uint16_t *raw)

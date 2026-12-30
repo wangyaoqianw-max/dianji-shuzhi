@@ -12,6 +12,7 @@ foc = ["04_implementation/impl_middleware/impl_foc/foc_algorithm/foc_algorithm.c
        "04_implementation/impl_middleware/impl_foc/foc_control/foc_control.c"]
 motor = foc + ["02_service/service_motor/service_motor.c"]
 cases = {
+    "spi_dma": ["-IDrivers/CMSIS/Include", "-IDrivers/CMSIS/Device/ST/STM32G4xx/Include"],
     "sleep_probe": ["-IDrivers/CMSIS/Include", "-IDrivers/CMSIS/Device/ST/STM32G4xx/Include"],
     "f06_fixed_pulse": ["02_service/service_command/service_command.c"],
     "f06_cal": ["01_application/f06_cal.c"],
@@ -20,6 +21,7 @@ cases = {
     "f06_spin": ["01_application/f06_spin.c"],
     "f06_start": ["-DF06_START_HOST_TEST"] + motor + ["01_application/f06_cal.c", "01_application/f06_alignment.c",
                           "01_application/f06_spin.c", "02_service/service_command/service_command.c",
+                          "04_implementation/impl_mcu/impl_encoder/mt6816.c",
                           "02_service/service_calibration/service_calibration.c",
                           "02_service/cal00p_diag/cal00p_diag.c"]
 }

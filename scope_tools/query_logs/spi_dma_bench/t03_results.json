@@ -1,0 +1,38 @@
+[
+  {
+    "case": 1,
+    "ack": 0.0,
+    "outcome": "0x1000001",
+    "failure_delta": 0,
+    "publication": 42400,
+    "consumed": 42933,
+    "passed": true
+  },
+  {
+    "case": 2,
+    "ack": 0.0,
+    "outcome": "0x10101",
+    "failure_delta": 1,
+    "publication": 43092,
+    "consumed": 43627,
+    "passed": true
+  },
+  {
+    "case": 3,
+    "ack": 0.0,
+    "outcome": "0x50101",
+    "failure_delta": 1,
+    "publication": 43791,
+    "consumed": 44325,
+    "passed": true
+  },
+  {
+    "case": 4,
+    "ack": 0.0,
+    "outcome": "0x10101",
+    "failure_delta": 1,
+    "publication": 44484,
+    "consumed": 45025,
+    "passed": true
+  }
+]

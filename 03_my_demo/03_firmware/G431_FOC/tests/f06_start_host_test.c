@@ -61,7 +61,13 @@ bool platform_pwm_is_stopped(void) { return !enabled; }
 platform_pwm_commit_result_t platform_pwm_stage_duty(float a,float b,float c)
 { (void)a; (void)b; (void)c; return PLATFORM_PWM_COMMIT_OK; }
 uint32_t platform_time_now_cycles(void) { return hostTick * 170000U; }
-void service_encoder_poll(void) {}
+bool service_encoder_poll(void)
+{
+    static uint32_t lastTick;
+    if (hostTick == lastTick) return false;
+    lastTick = hostTick;
+    return true;
+}
 service_encoder_sample_t service_encoder_get_sample(void) { return encoder; }
 void service_bus_voltage_poll(uint32_t now) { (void)now; }
 service_bus_voltage_sample_t service_bus_voltage_get_sample(uint32_t now)
@@ -92,8 +98,16 @@ static void refresh(void)
     app_poll();
 }
 
+static void mock_encoder_start(uint16_t tx, uint32_t deadline, platform_spi_done_t done)
+{
+    (void)tx;
+    (void)deadline;
+    done(PLATFORM_SPI_RX_TIMEOUT, 0U, 0U);
+}
+
 int main(void)
 {
+    platform_encoder_init(mock_encoder_start);
     const int pulse = 512 + (500 << 12);
     assert(request(0x1f,0)==-3);
     busSample.voltageV = 22;

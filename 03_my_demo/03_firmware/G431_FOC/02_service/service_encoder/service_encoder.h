@@ -28,7 +28,7 @@ typedef struct {
 } service_encoder_sample_t;
 
 /** @brief 主循环执行一次 SPI 采样，更新连续位置和测速快照。 */
-void service_encoder_poll(void);
+bool service_encoder_poll(void);
 
 /** @brief 读取最近快照，角度无效时保留上次有效位置。 */
 service_encoder_sample_t service_encoder_get_sample(void);
