@@ -10,6 +10,7 @@
 #include "foc_control.h"
 
 #include <math.h>
+#include <stddef.h>
 
 #include "board_config.h"
 
@@ -22,14 +23,26 @@ static float foc_clamp(float value, float limit)
     return fminf(limit, fmaxf(-limit, value));
 }
 
-static float foc_pi_step(foc_pi_t *pi, float error, float dtS, float limit)
+static float foc_pi_step(foc_pi_t *pi, float error, float dtS, float limit
+#ifdef F06_FAST_TRACE_BENCH
+                         , unsigned int *flags, unsigned int bit
+#endif
+                         )
 {
     const float nextIntegral = pi->integral + pi->ki * dtS * error;
     const float output = pi->kp * error + nextIntegral;
-    if (output == foc_clamp(output, limit) || output * error < 0.0f) {
+    const float clipped = foc_clamp(output, limit);
+    const bool integrate = output == clipped || output * error < 0.0f;
+    if (integrate) {
         pi->integral = nextIntegral;
     }
-    return foc_clamp(output, limit);
+#ifdef F06_FAST_TRACE_BENCH
+    if (flags != NULL && output != clipped) {
+        *flags |= bit;
+        if (!integrate) *flags |= bit << 2U;
+    }
+#endif
+    return clipped;
 }
 
 bool foc_control_step(foc_control_t *control, const foc_control_command_t *command,
@@ -73,7 +86,11 @@ bool foc_control_step(foc_control_t *control, const foc_control_command_t *comma
     } else if (tick % FOC_SPEED_DIVIDER == 0U) {
         control->iqTargetA = foc_pi_step(&control->speed,
             control->speedTargetRadS - feedback->speedRadS,
-            FOC_DT_S * FOC_SPEED_DIVIDER, control->iqLimitA);
+            FOC_DT_S * FOC_SPEED_DIVIDER, control->iqLimitA
+#ifdef F06_FAST_TRACE_BENCH
+            , NULL, 0U
+#endif
+            );
     }
 
     /* 主循环按角度样本计算一次正余弦，本拍两个变换共用。 */
@@ -83,12 +100,32 @@ bool foc_control_step(foc_control_t *control, const foc_control_command_t *comma
     const float voltageLimit = 0.57735026919f * feedback->busV;
     const float idIntegral = control->id.integral;
     const float iqIntegral = control->iq.integral;
+    const float idError = idTargetA - current.d;
+    const float iqError = control->iqTargetA - current.q;
+#ifdef F06_FAST_TRACE_BENCH
+    unsigned int *flags = control->observeCurrent ? &control->currentLimitFlags : NULL;
+    if (flags != NULL) {
+        *flags = 0U;
+        control->observedCurrent = current;
+    }
+#endif
     foc_dq_t voltage = {
-        foc_pi_step(&control->id, idTargetA - current.d, FOC_DT_S, voltageLimit),
-        foc_pi_step(&control->iq, control->iqTargetA - current.q, FOC_DT_S, voltageLimit),
+        foc_pi_step(&control->id, idError, FOC_DT_S, voltageLimit
+#ifdef F06_FAST_TRACE_BENCH
+                    , flags, 1U
+#endif
+                    ),
+        foc_pi_step(&control->iq, iqError, FOC_DT_S, voltageLimit
+#ifdef F06_FAST_TRACE_BENCH
+                    , flags, 2U
+#endif
+                    ),
     };
     const float magnitude = sqrtf(voltage.d * voltage.d + voltage.q * voltage.q);
     if (magnitude > voltageLimit) {
+#ifdef F06_FAST_TRACE_BENCH
+        if (flags != NULL) *flags |= 1U << 4U;
+#endif
         const float scale = voltageLimit / magnitude;
         voltage.d *= scale;
         voltage.q *= scale;

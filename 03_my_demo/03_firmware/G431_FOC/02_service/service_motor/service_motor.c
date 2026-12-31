@@ -69,6 +69,29 @@ static uint32_t g_feedbackRejectCount;
 static uint32_t g_committedCount;
 static float g_sampleAgeUs = -1.0f;
 
+#ifdef F06_FAST_TRACE_BENCH
+#define F06_FAST_TRACE_CAPACITY 1000U
+typedef struct {
+    int16_t idMa, iqMa;
+    uint16_t raw[3];
+    uint16_t flags, executionCycles, marginTicks;
+} f06_fast_current_sample_t;
+volatile f06_fast_current_sample_t g_f06FastTrace[F06_FAST_TRACE_CAPACITY];
+volatile uint32_t g_f06FastCount, g_f06FastWorstCycles, g_f06FastMinMargin, g_f06FastCommitCount;
+extern volatile uint32_t g_pwmWriteTimerCount;
+static bool g_fastTraceActive, g_fastTraceCapture;
+
+void service_motor_fast_trace_begin(bool capture)
+{
+    g_f06FastCount = 0U;
+    g_f06FastWorstCycles = 0U;
+    g_f06FastMinMargin = UINT32_MAX;
+    g_f06FastCommitCount = 0U;
+    g_fastTraceCapture = capture;
+    g_fastTraceActive = true;
+}
+#endif
+
 /* ============================ 控制拍处理 ============================ */
 
 static void motor_finish_step(service_motor_step_state_t state, uint32_t startCycles)
@@ -167,6 +190,9 @@ void service_motor_set_bus(float voltageV, bool usable)
 
 void service_motor_set_powered(bool powered)
 {
+#ifdef F06_FAST_TRACE_BENCH
+    if (!powered) g_fastTraceActive = false;
+#endif
     if (powered) {
         g_phasePeak = 0.0f;
         for (unsigned int i = 0U; i < SERVICE_MOTOR_FAULT_CHANNELS; ++i) {
@@ -370,6 +396,10 @@ bool service_motor_on_sample(const uint16_t raw[3])
         return false;
     }
     foc_svpwm_result_t pwm;
+#ifdef F06_FAST_TRACE_BENCH
+    g_control.observeCurrent = g_fastTraceActive && g_fastTraceCapture && g_command.idA >= 0.5f &&
+                               g_f06FastCount < F06_FAST_TRACE_CAPACITY;
+#endif
     const bool calculated = g_voltageOpenLoop
         ? foc_svpwm((foc_alphabeta_t){g_vectorVoltageV * g_feedback.angleCosine,
                                      g_vectorVoltageV * g_feedback.angleSine},
@@ -387,6 +417,29 @@ bool service_motor_on_sample(const uint16_t raw[3])
         g_duty = pwm.duty;
         ++g_committedCount;
         motor_finish_step(MOTOR_STEP_COMMITTED, startCycles);
+#ifdef F06_FAST_TRACE_BENCH
+        if (g_fastTraceActive) {
+            const uint32_t phase = g_pwmWriteTimerCount;
+            const uint32_t limit = BOARD_PWM_PERIOD_TICKS - 100U;
+            const uint32_t margin = phase >= BOARD_SAMPLE_TRIGGER_TICKS && phase < limit ? limit - phase : 0U;
+            if (margin < g_f06FastMinMargin) g_f06FastMinMargin = margin;
+            ++g_f06FastCommitCount;
+            if (g_control.observeCurrent) {
+                volatile f06_fast_current_sample_t *row = &g_f06FastTrace[g_f06FastCount];
+                row->idMa = (int16_t)(g_control.observedCurrent.d * 1000.0f);
+                row->iqMa = (int16_t)(g_control.observedCurrent.q * 1000.0f);
+                row->raw[0] = raw[0];
+                row->raw[1] = raw[1];
+                row->raw[2] = raw[2];
+                row->flags = (uint16_t)(g_control.currentLimitFlags | (pwm.voltage_scale < 1.0f ? 32U : 0U));
+                row->marginTicks = (uint16_t)margin;
+                row->executionCycles = (uint16_t)(platform_time_now_cycles() - startCycles);
+                ++g_f06FastCount;
+            }
+            const uint32_t cycles = platform_time_now_cycles() - startCycles;
+            if (cycles > g_f06FastWorstCycles) g_f06FastWorstCycles = cycles;
+        }
+#endif
     } else {
         g_resetOnRecovery = true;
         if (result == PLATFORM_PWM_COMMIT_LATE) {

@@ -18,6 +18,7 @@ cases = {
     "f06_cal": ["01_application/f06_cal.c"],
     "control_feedback": motor + ["02_service/service_encoder/service_encoder.c",
                                  "04_implementation/impl_mcu/impl_encoder/mt6816.c"],
+    "f06_start_still": [],
     "f06_spin": ["01_application/f06_spin.c"],
     "f06_start": ["-DF06_START_HOST_TEST"] + motor + ["01_application/f06_cal.c", "01_application/f06_alignment.c",
                           "01_application/f06_spin.c", "02_service/service_command/service_command.c",

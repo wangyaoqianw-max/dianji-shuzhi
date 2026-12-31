@@ -49,6 +49,11 @@ typedef struct {
     float iqTargetA;
     unsigned int activeLoops;
     unsigned int tick;
+#ifdef F06_FAST_TRACE_BENCH
+    bool observeCurrent;
+    unsigned int currentLimitFlags;
+    foc_dq_t observedCurrent;
+#endif
 } foc_control_t;
 
 typedef struct {

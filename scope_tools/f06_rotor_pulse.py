@@ -1,6 +1,7 @@
 """Run one F06 rotor-frame pulse and retain its telemetry."""
 
 import argparse
+from decimal import Decimal, InvalidOperation
 import json
 import math
 import tempfile
@@ -12,12 +13,42 @@ import serial
 from f06_closed_loop_retest import Link
 from run_sign_diagnostic import command_frame
 
+GAIN_NAMES = ("id_kp", "id_ki", "iq_kp", "iq_ki")
+BASELINE = (725, 1382300, 725, 1382300)
+
+
+def fixed_gain(value, maximum):
+    try:
+        scaled = Decimal(value) * 10000
+        if scaled.is_finite() and 0 <= scaled <= maximum and scaled == scaled.to_integral_value():
+            return int(scaled)
+    except InvalidOperation:
+        pass
+    raise argparse.ArgumentTypeError(f"expected 0 to {maximum / 10000:g} in increments of 0.0001")
+
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("test", choices=("A", "B", "C", "Q+", "Q-", "D-step", "noise-A", "noise-B", "noise-C"))
+    parser.add_argument("--baseline", action="store_true", help="explicitly load the four baseline gains")
+    parser.add_argument("--fast-trace", action="store_true", help="enable 10 kHz capture on the diagnostic image")
+    parser.add_argument("--step-target-ma", type=int, choices=(500, 750), default=500)
+    for name, maximum in zip(GAIN_NAMES, BASELINE):
+        parser.add_argument("--" + name.replace("_", "-"),
+                            type=lambda value, maximum=maximum: fixed_gain(value, maximum))
     args = parser.parse_args()
+    overrides = tuple(getattr(args, name) for name in GAIN_NAMES)
+    if args.test != "D-step" and (args.baseline or any(value is not None for value in overrides)):
+        parser.error("gain options require D-step")
+    if (args.fast_trace or args.step_target_ma != 500) and args.test != "D-step":
+        parser.error("fast trace and step target require D-step")
+    if args.step_target_ma == 750 and not args.fast_trace:
+        parser.error("750 mA requires the fast trace diagnostic image")
+    if args.baseline and any(value is not None for value in overrides):
+        parser.error("--baseline and individual gain overrides are mutually exclusive")
     iq_ma = {"A": 0, "B": 500, "C": -500, "Q+": 250, "Q-": -250, "D-step": 1, "noise-A": 2, "noise-B": 3, "noise-C": 4}[args.test]
+    if args.fast_trace:
+        iq_ma = 6 if args.step_target_ma == 750 else 5
     folder = Path(tempfile.mkdtemp(prefix=f"rotor_{args.test}_",
                                   dir=Path(__file__).parent / "query_logs"))
     print(folder, flush=True)
@@ -48,10 +79,20 @@ def main():
             if v is None or len(v) != 62 or v[21] or v[55] or v[31] != 2 or not 22 < v[30] < 26:
                 raise RuntimeError("idle and normal bus required")
             seq = int(v[27])
-            for i, gain in enumerate((725, 1382300, 725, 1382300)):
-                request(0x50 + i, gain)
-                if request(0x40 + i, 0, echo=False)[54] != gain:
-                    raise RuntimeError("gain readback mismatch")
+            before = tuple(int(request(0x40 + i, 0, echo=False)[54]) for i in range(4))
+            requested = BASELINE if args.baseline or args.test != "D-step" else tuple(
+                old if override is None else override for old, override in zip(before, overrides))
+            for i, (old, gain) in enumerate(zip(before, requested)):
+                if old != gain:
+                    request(0x50 + i, gain)
+            applied = tuple(int(request(0x40 + i, 0, echo=False)[54]) for i in range(4))
+            if applied != requested:
+                raise RuntimeError("gain readback mismatch")
+            metadata = {"prior_pi_fixed": dict(zip(GAIN_NAMES, before)),
+                        "requested_pi_fixed": dict(zip(GAIN_NAMES, requested)),
+                        "applied_pi_fixed": dict(zip(GAIN_NAMES, applied)),
+                        "pi_scale": 10000}
+            (folder / "pi_readback.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
             v = request(0x27, 3598335)
             if not int(v[41]) & 2 or v[38] != 1 or abs(v[40] - 3.598335) > 0.000002:
                 raise RuntimeError("RAM electrical reference readback mismatch")
@@ -64,6 +105,8 @@ def main():
             if v[21] or v[55] or v[31] != 2 or not 22 < v[30] < 26:
                 raise RuntimeError("idle and normal bus required before pulse")
             origin = int(v[15])
+            initial_bus = v[30]
+            initial_electrical_angle = v[43]
             seen = len(link.frames)
             pending = True
             sent = time.monotonic()
@@ -87,15 +130,20 @@ def main():
                              "iq_A": -alpha * math.sin(angle) + beta * math.cos(angle),
                              "travel_count": (int(v[15]) - origin + 8192) % 16384 - 8192,
                              "motor_speed_rad_s": v[52]})
-            report = {"test": args.test, "id_target_A": 0.5 if args.test == "D-step" else 0.25 if args.test == "noise-C" else 0.5 if iq_ma == 0 else 0,
+            report = {**metadata, "test": args.test, "id_target_A": args.step_target_ma / 1000 if args.test == "D-step" else 0.25 if args.test == "noise-C" else 0.5 if iq_ma == 0 else 0,
+                      "fast_trace_enabled": args.fast_trace,
                       "iq_target_A": 0 if args.test == "D-step" or args.test.startswith("noise-") else iq_ma / 1000, "offset_rad": final[40],
                       "initial_encoder_count": origin,
+                      "initial_motor_angle_rad": origin * math.tau / 16384,
+                      "initial_electrical_angle_rad": initial_electrical_angle,
+                      "initial_bus_V": initial_bus,
                       "stop": int(final[32]), "fault": int(final[55]),
                       "final_travel_count": (int(final[15]) - origin + 8192) % 16384 - 8192,
                       "active": rows}
             (folder / "summary.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
             print(json.dumps(report), flush=True)
-            if (not active and args.test != "noise-A") or report["fault"] or report["stop"] not in (6, 15):
+            expected_stops = (6,) if args.test == "D-step" else (6, 15)
+            if (not active and args.test != "noise-A") or report["fault"] or report["stop"] not in expected_stops:
                 raise RuntimeError("pulse requires review")
         finally:
             if pending:

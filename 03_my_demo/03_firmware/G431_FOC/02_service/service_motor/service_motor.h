@@ -98,6 +98,9 @@ typedef struct {
 
 bool service_motor_read_rotor_sample(service_motor_rotor_sample_t *sample);
 void service_motor_begin_rotor_pulse(void);
+#ifdef F06_FAST_TRACE_BENCH
+void service_motor_fast_trace_begin(bool capture);
+#endif
 void service_motor_set_rotor_pulse_current(float idA, float iqA);
 void service_motor_set_vector_current(float amps, float angleSine, float angleCosine,
                                       float diagnosticTarget);
