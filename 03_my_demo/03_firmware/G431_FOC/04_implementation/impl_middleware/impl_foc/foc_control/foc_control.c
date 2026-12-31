@@ -24,7 +24,7 @@ static float foc_clamp(float value, float limit)
 }
 
 static float foc_pi_step(foc_pi_t *pi, float error, float dtS, float limit
-#ifdef F06_FAST_TRACE_BENCH
+#if defined(F06_FAST_TRACE_BENCH) || defined(F06_Q_STEP_BENCH)
                          , unsigned int *flags, unsigned int bit
 #endif
                          )
@@ -36,7 +36,7 @@ static float foc_pi_step(foc_pi_t *pi, float error, float dtS, float limit
     if (integrate) {
         pi->integral = nextIntegral;
     }
-#ifdef F06_FAST_TRACE_BENCH
+#if defined(F06_FAST_TRACE_BENCH) || defined(F06_Q_STEP_BENCH)
     if (flags != NULL && output != clipped) {
         *flags |= bit;
         if (!integrate) *flags |= bit << 2U;
@@ -87,7 +87,7 @@ bool foc_control_step(foc_control_t *control, const foc_control_command_t *comma
         control->iqTargetA = foc_pi_step(&control->speed,
             control->speedTargetRadS - feedback->speedRadS,
             FOC_DT_S * FOC_SPEED_DIVIDER, control->iqLimitA
-#ifdef F06_FAST_TRACE_BENCH
+#if defined(F06_FAST_TRACE_BENCH) || defined(F06_Q_STEP_BENCH)
             , NULL, 0U
 #endif
             );
@@ -102,7 +102,7 @@ bool foc_control_step(foc_control_t *control, const foc_control_command_t *comma
     const float iqIntegral = control->iq.integral;
     const float idError = idTargetA - current.d;
     const float iqError = control->iqTargetA - current.q;
-#ifdef F06_FAST_TRACE_BENCH
+#if defined(F06_FAST_TRACE_BENCH) || defined(F06_Q_STEP_BENCH)
     unsigned int *flags = control->observeCurrent ? &control->currentLimitFlags : NULL;
     if (flags != NULL) {
         *flags = 0U;
@@ -111,19 +111,19 @@ bool foc_control_step(foc_control_t *control, const foc_control_command_t *comma
 #endif
     foc_dq_t voltage = {
         foc_pi_step(&control->id, idError, FOC_DT_S, voltageLimit
-#ifdef F06_FAST_TRACE_BENCH
+#if defined(F06_FAST_TRACE_BENCH) || defined(F06_Q_STEP_BENCH)
                     , flags, 1U
 #endif
                     ),
         foc_pi_step(&control->iq, iqError, FOC_DT_S, voltageLimit
-#ifdef F06_FAST_TRACE_BENCH
+#if defined(F06_FAST_TRACE_BENCH) || defined(F06_Q_STEP_BENCH)
                     , flags, 2U
 #endif
                     ),
     };
     const float magnitude = sqrtf(voltage.d * voltage.d + voltage.q * voltage.q);
     if (magnitude > voltageLimit) {
-#ifdef F06_FAST_TRACE_BENCH
+#if defined(F06_FAST_TRACE_BENCH) || defined(F06_Q_STEP_BENCH)
         if (flags != NULL) *flags |= 1U << 4U;
 #endif
         const float scale = voltageLimit / magnitude;

@@ -1,0 +1,54 @@
+{
+  "trace_rows": 132,
+  "post_rows": 120,
+  "post_valid_rows": 120,
+  "pulse_rows": 61,
+  "stop_reason": 20,
+  "fault": 0,
+  "stop_flags": 6,
+  "edge_flags": 3,
+  "zero_before_ms": 5.072858823529412,
+  "hold_ms": 6.099994117647059,
+  "zero_after_ms": 2.1015176470588237,
+  "stop_call_us": 1.2941176470588236,
+  "sample_dt_us": [
+    99.76470588235294,
+    100.21764705882353
+  ],
+  "gaps_over_150us": 0,
+  "iq_baseline": {
+    "n": 29,
+    "mean": -3.0549719813279808,
+    "std": 30.80490940074965
+  },
+  "iq_late": {
+    "n": 30,
+    "mean": 5.362262188767393,
+    "std": 36.730485561349155
+  },
+  "iq_delta_ma": 8.417234170095373,
+  "iq_peak_abs_ma": 94.0309390425682,
+  "id_baseline": {
+    "n": 29,
+    "mean": -0.17834612939121394,
+    "std": 27.13331180780544
+  },
+  "id_late": {
+    "n": 30,
+    "mean": 2.691252881777473,
+    "std": 21.213184341755756
+  },
+  "id_peak_abs_ma": 95.71875631809235,
+  "phase_peak_abs_ma": 112.79296875,
+  "feedback_age_max_us": 996.2352941176471,
+  "execution_max_us": 23.794117647058822,
+  "pwm_margin_min_ticks": 147,
+  "fast_max_disp_count": 0,
+  "post_max_disp_count": 1,
+  "fast_max_speed_rad_s": 0.0,
+  "post_max_speed_rad_s": 0.009591465815901756,
+  "last_post_count": 0,
+  "last_post_speed_rad_s": 0.0,
+  "post_slip_from_last_fast_count": 1,
+  "post_peak_to_peak_count": 1
+}

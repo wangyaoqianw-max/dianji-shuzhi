@@ -1,0 +1,27 @@
+{
+  "command": "0x28",
+  "value": 6025,
+  "sequence": 75,
+  "before_encoder": 8271.0,
+  "bus_v_before": 24.044475555419922,
+  "offsets_raw": [
+    2043.0,
+    2044.0,
+    2043.0
+  ],
+  "frames_after": 56,
+  "replies": [
+    [
+      0.0,
+      6025.0
+    ]
+  ],
+  "stop_codes": [
+    0.0,
+    20.0
+  ],
+  "fault_codes": [
+    0.0
+  ],
+  "last_encoder": 8271.0
+}

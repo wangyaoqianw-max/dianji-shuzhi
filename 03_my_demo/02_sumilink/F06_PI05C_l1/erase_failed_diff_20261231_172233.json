@@ -1,0 +1,11 @@
+{
+  "file": "erase_failed_flash_20261231_172233.bin",
+  "bytes": 131072,
+  "sha256": "0E09816FD2EE99D4BF46F472D3BEC2EBC85A154A7E2D3D1DCC76979DC4C1A915",
+  "pagesChanged": [
+    {
+      "page": 0,
+      "changedBytes": 2039
+    }
+  ]
+}

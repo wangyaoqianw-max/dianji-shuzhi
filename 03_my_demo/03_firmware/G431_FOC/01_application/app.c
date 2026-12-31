@@ -21,6 +21,9 @@
 #include "f06_alignment.h"
 #include "f06_spin.h"
 #include "f06_start_still.h"
+#if defined(F06_Q_STEP_BENCH) && defined(F06_FAST_TRACE_BENCH)
+#error Q step and D step fast traces require separate targets
+#endif
 #include "motor_config.h"
 #include "platform_fdcan.h"
 #include "platform_adc.h"
@@ -161,6 +164,62 @@ static bool g_f06VoltageSpin;
 static f06_alignment_t g_alignment;
 static f06_spin_t g_spin;
 
+#ifdef F06_Q_STEP_BENCH
+#define APP_UART_F06_Q_STEP 0x28U
+#define Q_STEP_ZERO_BEFORE (BOARD_TIMER_CLOCK_HZ / 200U)
+#define Q_STEP_HOLD (6U * (BOARD_TIMER_CLOCK_HZ / 1000U))
+#define Q_STEP_ZERO_AFTER (BOARD_TIMER_CLOCK_HZ / 500U)
+#define Q_STEP_GAP_LIMIT (BOARD_SAMPLE_PERIOD_TICKS * 3U / 2U)
+#define Q_STEP_ARM_LIMIT (Q_STEP_ZERO_BEFORE + Q_STEP_GAP_LIMIT)
+#define Q_STEP_TRACE_CAPACITY 160U
+#define Q_STEP_POST_CAPACITY 128U
+#define Q_STEP_POST_MS 120U
+#define Q_STEP_POST_CYCLES (Q_STEP_POST_MS * (BOARD_TIMER_CLOCK_HZ / 1000U))
+
+enum {
+    Q_STEP_STOP_COMPLETE = 20U,
+    Q_STEP_STOP_DEADLINE,
+    Q_STEP_STOP_BAD_REQUEST,
+    Q_STEP_STOP_ABORT,
+    Q_STEP_STOP_FAULT
+};
+
+typedef struct {
+    uint32_t cycles, feedbackAgeCycles, executionCycles;
+    float electricalRad, speedRadS, idA, iqA;
+    int16_t idRefMa, iqRefMa;
+    uint16_t raw[3], encoder, pwmMarginTicks, flags;
+} f06_q_step_row_t;
+
+typedef struct {
+    uint32_t cycles;
+    float speedRadS;
+    uint16_t encoder, flags;
+} f06_q_step_encoder_t;
+
+/* SWD readback after stop. Count is published only after the corresponding row. */
+volatile f06_q_step_row_t g_f06QTrace[Q_STEP_TRACE_CAPACITY];
+volatile f06_q_step_encoder_t g_f06QPost[Q_STEP_POST_CAPACITY];
+volatile uint32_t g_f06QTraceCount, g_f06QPostCount;
+volatile uint32_t g_f06QArmCycles, g_f06QRiseCycles, g_f06QFallCycles;
+volatile uint32_t g_f06QStopRequestCycles, g_f06QStoppedCycles, g_f06QOrigin;
+volatile uint32_t g_f06QStopReason, g_f06QFault, g_f06QStopFlags, g_f06QEdgeFlags;
+static volatile bool g_qStepActive, g_qStepPostActive;
+static volatile uint32_t g_qStepPostStartMs;
+static int16_t g_qStepIqMa;
+static volatile uint32_t g_qStepLastCycles;
+static uint32_t g_qStepEncoderCycles;
+static uint16_t g_qStepEncoder;
+static float g_qStepAngle, g_qStepSpeed;
+
+static bool app_q_step_deadline_missed(uint32_t now)
+{
+    return (g_f06QEdgeFlags & 1U)
+        ? now - g_f06QRiseCycles > Q_STEP_HOLD + Q_STEP_ZERO_AFTER + 2U * Q_STEP_GAP_LIMIT
+        : now - g_f06QArmCycles > Q_STEP_ARM_LIMIT;
+}
+#endif
+
 /* 0..3 最近一次正常单脉冲停机，4 首次驱动事件。发布后只读。 */
 static volatile pwm_stop_sample_t g_stopTrace[5];
 static volatile uint32_t g_stopGeneration;
@@ -172,11 +231,27 @@ static void app_stop_pwm(bool latch)
     __disable_irq();
     const bool driverWasEnabled = platform_pwm_is_driver_enabled();
     const bool trace = !latch && g_f06Fixed && g_f06StopReason == 14U && !g_driverFaultLatched;
+#ifdef F06_Q_STEP_BENCH
+    const bool qStopping = g_qStepActive;
+    if (qStopping) g_f06QStopRequestCycles = platform_time_now_cycles();
+#endif
     if (trace) {
         platform_pwm_stop_traced(g_stopTrace);
     } else {
         platform_pwm_stop();
     }
+#ifdef F06_Q_STEP_BENCH
+    if (qStopping) {
+        const pwm_stop_sample_t stopped = platform_pwm_sample();
+        g_f06QStoppedCycles = stopped.cycles;
+        g_qStepPostStartMs = stopped.ms;
+        g_qStepPostActive = true;
+        g_f06QStopFlags = stopped.flags;
+        g_f06QStopReason = g_f06StopReason ? g_f06StopReason : Q_STEP_STOP_ABORT;
+        if (g_f06QStopReason == Q_STEP_STOP_ABORT) g_f06StopReason = Q_STEP_STOP_ABORT;
+        g_qStepActive = false;
+    }
+#endif
     if (driverWasEnabled && !platform_pwm_is_driver_enabled()) {
         cal00p_diag_record_event(CAL00P_EVENT_NSLEEP_AUTO_LOW, 0U, HAL_GetTick(),
                                  DWT->CYCCNT, GPIOB->IDR, TIM1->BDTR,
@@ -226,6 +301,12 @@ static void app_stop_f06_fault(service_motor_fault_t reason)
     __disable_irq();
     if (g_f06Running) {
         service_motor_latch_fault(reason);
+#ifdef F06_Q_STEP_BENCH
+        if (g_qStepActive) {
+            if (!g_f06StopReason) g_f06StopReason = Q_STEP_STOP_FAULT;
+            g_f06QFault = service_motor_fault_reason();
+        }
+#endif
     }
     app_stop_pwm(true);
     __set_PRIMASK(primask);
@@ -579,7 +660,22 @@ static int32_t app_execute_uart_command(service_command_t command)
         g_commandReadback = command.value;
         return 0;
     }
-    if (command.opcode == APP_UART_F06_PULSE || command.opcode == APP_UART_F06_ROTOR_PULSE ||
+#ifdef F06_Q_STEP_BENCH
+    const bool qStep = command.opcode == APP_UART_F06_Q_STEP;
+    if (qStep && command.value != -6025 && command.value != 6025) {
+        const uint32_t mask = __get_PRIMASK();
+        __disable_irq();
+        if (g_qStepActive) g_f06StopReason = Q_STEP_STOP_BAD_REQUEST;
+        app_stop_pwm(true);
+        __set_PRIMASK(mask);
+        return -3;
+    }
+#endif
+    if (
+#ifdef F06_Q_STEP_BENCH
+        qStep ||
+#endif
+        command.opcode == APP_UART_F06_PULSE || command.opcode == APP_UART_F06_ROTOR_PULSE ||
         command.opcode == APP_UART_F06_ALIGN ||
         command.opcode == APP_UART_F06_SPIN || command.opcode == APP_UART_F06_VOLTAGE_SPIN ||
         command.opcode == APP_UART_F06_FIXED_PULSE || command.opcode == APP_UART_F06_CAL) {
@@ -591,15 +687,27 @@ static int32_t app_execute_uart_command(service_command_t command)
         const bool spin = command.opcode == APP_UART_F06_SPIN || voltageSpin;
         const bool vector = align || spin || fixed || scan;
         const int32_t limit = voltageSpin ? APP_F06_VOLTAGE_SPIN_MAX_MV : CONTROL_F06_IQ_LIMIT_MA;
+#ifdef F06_Q_STEP_BENCH
+        const bool rotor = command.opcode == APP_UART_F06_ROTOR_PULSE || qStep;
+#else
         const bool rotor = command.opcode == APP_UART_F06_ROTOR_PULSE;
+#endif
         const bool noise = rotor && command.value >= 2 && command.value <= 4;
         const bool adcOnly = noise && command.value == 2;
-        if (rotor && !noise) {
+        if (rotor && !noise
+#ifdef F06_Q_STEP_BENCH
+            && !qStep
+#endif
+        ) {
             if (command.value != 0 && command.value != -500 && command.value != 500 &&
                 command.value != -250 && command.value != 250 && !app_f06_is_d_step(command.value)) return -3;
         } else if (scan) {
             if (command.value != 100 && command.value != 200 && command.value != 300) return -3;
-        } else if (!noise && (fixed ? !f06_fixed_decode((uint32_t)command.value, &pulse) :
+        } else if (!noise
+#ifdef F06_Q_STEP_BENCH
+                   && !qStep
+#endif
+                   && (fixed ? !f06_fixed_decode((uint32_t)command.value, &pulse) :
                     (command.value < (vector ? 1 : 0) || command.value > limit))) {
             return -3;
         }
@@ -640,6 +748,24 @@ static int32_t app_execute_uart_command(service_command_t command)
         const bool turn = fixed && pulse.sweepSequence && pulse.holdMs == F06_FIXED_TURN_SELECTOR;
         if ((turn && (g_f06TurnBlocked || g_f06TurnStarted >= F06_FIXED_TURN_SEGMENTS)) ||
             (!turn && g_f06TurnStarted > 0U && g_f06TurnStarted < F06_FIXED_TURN_SEGMENTS)) blocked |= 32768U;
+#ifdef F06_Q_STEP_BENCH
+        if (qStep) {
+            if (g_qStepActive) {
+                g_f06StopReason = Q_STEP_STOP_BAD_REQUEST;
+                app_stop_pwm(true);
+                __set_PRIMASK(primask);
+                return -2;
+            }
+            if (!platform_pwm_is_stopped() || platform_pwm_is_driver_enabled() ||
+                !isfinite(encoder.speedRadS) || !isfinite(g_qStepAngle) || !isfinite(g_qStepSpeed) ||
+                cal.direction != 1 || !isfinite(cal.electricalOffsetRad) ||
+                fabsf(cal.electricalOffsetRad - 3.598335f) > 0.000002f ||
+                service_motor_read_gain(0U) != 725 ||
+                service_motor_read_gain(1U) != 1105840 ||
+                service_motor_read_gain(2U) != 725 ||
+                service_motor_read_gain(3U) != 1382300) blocked |= 65536U;
+        }
+#endif
         if (!blocked && (adcOnly ? platform_pwm_start_adc_only() : platform_pwm_start_f06())) {
             g_f06StartStill.count = 0U;
             service_motor_set_bus(bus.voltageV, true);
@@ -731,6 +857,22 @@ static int32_t app_execute_uart_command(service_command_t command)
                              scan ? CAL_TOTAL_MS : fixed ? F06_FIXED_HARD_TIMEOUT_MS :
                              spin ? CONTROL_F06_SPIN_TIMEOUT_MS :
                              align ? CONTROL_F06_ALIGN_TIMEOUT_MS : CONTROL_F06_PULSE_MS;
+#ifdef F06_Q_STEP_BENCH
+            if (qStep) {
+                g_f06QArmCycles = platform_time_now_cycles();
+                g_qStepLastCycles = g_f06QArmCycles;
+                g_f06QTraceCount = g_f06QPostCount = 0U;
+                g_qStepPostActive = false;
+                g_f06QRiseCycles = g_f06QFallCycles = g_f06QEdgeFlags = 0U;
+                g_f06QStopRequestCycles = g_f06QStoppedCycles = 0U;
+                g_f06QStopReason = g_f06QFault = g_f06QStopFlags = 0U;
+                g_f06QOrigin = encoder.raw;
+                g_qStepIqMa = command.value < 0 ? -25 : 25;
+                service_motor_q_step_begin();
+                g_qStepActive = true;
+                g_f06TimeoutMs = 16U;
+            }
+#endif
             g_f06SampleMs = now;
             g_f06BusPollMs = now;
             g_f06StopReason = 0U;
@@ -861,6 +1003,15 @@ void app_on_tick(void)
     __disable_irq();
     if (g_pwmStopLatched) platform_sleep_probe_poll();
     if (g_f06Running) {
+#ifdef F06_Q_STEP_BENCH
+        const uint32_t cycles = platform_time_now_cycles();
+        if (g_qStepActive && (app_q_step_deadline_missed(cycles) ||
+                             cycles - g_qStepLastCycles > Q_STEP_GAP_LIMIT ||
+                             now - g_f06StartMs >= g_f06TimeoutMs)) {
+            g_f06StopReason = Q_STEP_STOP_DEADLINE;
+            app_stop_f06_fault(MOTOR_FAULT_SAMPLE_TIMEOUT);
+        } else
+#endif
         if (now - g_f06BusPollMs >= CONTROL_VBUS_MAX_SAMPLE_AGE_MS) {
             g_f06StopReason = 5U;
             app_stop_f06_fault(MOTOR_FAULT_BUS_INVALID);
@@ -893,8 +1044,78 @@ void app_on_tick(void)
     service_telemetry_on_tick();
 }
 
+#ifdef F06_Q_STEP_BENCH
+static void app_q_step_on_sample(const uint16_t raw[3])
+{
+    const uint32_t now = platform_time_now_cycles();
+    if (app_q_step_deadline_missed(now) || now - g_qStepLastCycles > Q_STEP_GAP_LIMIT ||
+        g_f06QTraceCount >= Q_STEP_TRACE_CAPACITY) {
+        g_f06StopReason = Q_STEP_STOP_DEADLINE;
+        app_stop_f06_fault(MOTOR_FAULT_SAMPLE_TIMEOUT);
+        return;
+    }
+    g_qStepLastCycles = now;
+    const bool rise = !(g_f06QEdgeFlags & 1U) && now - g_f06QArmCycles >= Q_STEP_ZERO_BEFORE;
+    const uint32_t elapsed = now - g_f06QRiseCycles;
+    const bool fall = (g_f06QEdgeFlags & 1U) && !(g_f06QEdgeFlags & 2U) && elapsed >= Q_STEP_HOLD;
+    if (raw && (g_f06QEdgeFlags & 2U) && now - g_f06QFallCycles >= Q_STEP_ZERO_AFTER) {
+        g_f06StopReason = Q_STEP_STOP_COMPLETE;
+        app_stop_pwm(false);
+        return;
+    }
+    const int16_t iqMa = rise || ((g_f06QEdgeFlags & 1U) && elapsed < Q_STEP_HOLD) ? g_qStepIqMa : 0;
+    service_motor_set_rotor_pulse_current(0.0f, iqMa * 0.001f);
+    const bool committed = service_motor_on_sample(raw);
+    const uint32_t mask = __get_PRIMASK();
+    __disable_irq();
+    if (!g_qStepActive) {
+        __set_PRIMASK(mask);
+        return;
+    }
+    if (!committed) {
+        g_f06StopReason = 7U;
+        app_stop_f06_fault(MOTOR_FAULT_NONE);
+        __set_PRIMASK(mask);
+        return;
+    }
+    if (rise) {
+        g_f06QRiseCycles = now;
+        g_f06QEdgeFlags |= 1U;
+    }
+    if (fall) {
+        g_f06QFallCycles = now;
+        g_f06QEdgeFlags |= 2U;
+    }
+    g_f06SampleMs = HAL_GetTick();
+    __set_PRIMASK(mask);
+
+    extern volatile uint32_t g_pwmWriteTimerCount;
+    const uint32_t phase = g_pwmWriteTimerCount;
+    const uint32_t limit = BOARD_PWM_PERIOD_TICKS - 100U;
+    const uint16_t margin = phase >= BOARD_SAMPLE_TRIGGER_TICKS && phase < limit ? limit - phase : 0U;
+    float id, iq;
+    uint16_t flags;
+    service_motor_q_step_feedback(&id, &iq, &flags);
+    volatile f06_q_step_row_t *row = &g_f06QTrace[g_f06QTraceCount];
+    *row = (f06_q_step_row_t){
+        .cycles = now, .feedbackAgeCycles = now - g_qStepEncoderCycles,
+        .electricalRad = g_qStepAngle, .speedRadS = g_qStepSpeed, .idA = id, .iqA = iq,
+        .iqRefMa = iqMa, .raw = {raw[0], raw[1], raw[2]}, .encoder = g_qStepEncoder,
+        .pwmMarginTicks = margin, .flags = flags
+    };
+    row->executionCycles = platform_time_now_cycles() - now;
+    ++g_f06QTraceCount;
+}
+#endif
+
 void app_on_current_sample(const uint16_t raw[3])
 {
+#ifdef F06_Q_STEP_BENCH
+    if (g_qStepActive) {
+        app_q_step_on_sample(raw);
+        return;
+    }
+#endif
     if (g_calibrationRunning && raw != NULL) {
         service_calibration_on_current_sample(raw);
     } else if (g_controlTest) {
@@ -1124,6 +1345,23 @@ void app_poll(void)
             noiseRow.flags |= (TIM2->CR1 & TIM_CR1_CEN) ? 8U : 0U;
 #endif
         }
+#ifdef F06_Q_STEP_BENCH
+        g_qStepEncoder = sample.raw;
+        g_qStepEncoderCycles = sample.sampleCycles;
+        g_qStepAngle = angle;
+        g_qStepSpeed = outputSpeed;
+        if (g_qStepPostActive && HAL_GetTick() - g_qStepPostStartMs > Q_STEP_POST_MS) {
+            g_qStepPostActive = false;
+        }
+        if (g_qStepPostActive && g_f06QPostCount < Q_STEP_POST_CAPACITY &&
+            sample.sampleCycles - g_f06QStoppedCycles < Q_STEP_POST_CYCLES) {
+            g_f06QPost[g_f06QPostCount] = (f06_q_step_encoder_t){
+                sample.sampleCycles, outputSpeed, sample.raw,
+                (sample.valid ? 1U : 0U) | (sample.speedValid ? 2U : 0U)
+            };
+            ++g_f06QPostCount;
+        }
+#endif
         const bool traceDStep = app_f06_is_d_step(g_f06RotorIqMa);
         if (g_f06RotorTrace) g_f06RotorLastRaw = sample.raw;
         service_motor_set_angle(angleSine, angleCosine, outputAngle, outputSpeed, sample.valid,
@@ -1159,7 +1397,18 @@ void app_poll(void)
             const int32_t travelLimit = traceDStep ? 2048 : APP_F06_ROTOR_TRAVEL_COUNTS;
             if (travel <= -travelLimit || travel >= travelLimit) {
                 g_f06StopReason = 15U;
+#ifdef F06_Q_STEP_BENCH
+                app_stop_pwm(g_qStepActive);
+#else
                 app_stop_pwm(false);
+#endif
+#ifdef F06_Q_STEP_BENCH
+            } else if (g_qStepActive) {
+                if (!isfinite(angle) || !isfinite(outputSpeed)) {
+                    g_f06StopReason = 7U;
+                    app_stop_f06_fault(MOTOR_FAULT_ENCODER_INVALID);
+                }
+#endif
             } else if (noiseMode) {
                 const float id = noiseMode == 4U ? f06_fixed_current(250U, traceMs) : 0.0f;
                 service_motor_set_rotor_pulse_current(id, 0.0f);

@@ -1,0 +1,29 @@
+{"opcode": "0x40", "seq": 17, "request": 0}
+{"opcode": "0x40", "ack": 0.0, "readback": 0.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x41", "seq": 18, "request": 0}
+{"opcode": "0x41", "ack": 0.0, "readback": 0.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x42", "seq": 19, "request": 0}
+{"opcode": "0x42", "ack": 0.0, "readback": 0.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x43", "seq": 20, "request": 0}
+{"opcode": "0x43", "ack": 0.0, "readback": 0.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x50", "seq": 21, "request": 725}
+{"opcode": "0x50", "ack": 0.0, "readback": 725.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x51", "seq": 22, "request": 1105840}
+{"opcode": "0x51", "ack": 0.0, "readback": 1105840.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x52", "seq": 23, "request": 725}
+{"opcode": "0x52", "ack": 0.0, "readback": 725.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x53", "seq": 24, "request": 1382300}
+{"opcode": "0x53", "ack": 0.0, "readback": 1382300.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x40", "seq": 25, "request": 0}
+{"opcode": "0x40", "ack": 0.0, "readback": 725.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x41", "seq": 26, "request": 0}
+{"opcode": "0x41", "ack": 0.0, "readback": 1105840.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x42", "seq": 27, "request": 0}
+{"opcode": "0x42", "ack": 0.0, "readback": 725.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x43", "seq": 28, "request": 0}
+{"opcode": "0x43", "ack": 0.0, "readback": 1382300.0, "offset": 0.0, "offset_flags": 0.0, "direction": 1.0}
+{"opcode": "0x27", "seq": 29, "request": 3598335}
+{"opcode": "0x27", "ack": 0.0, "readback": 3598335.0, "offset": 3.598335027694702, "offset_flags": 2.0, "direction": 1.0}
+{"opcode": "0x1e", "seq": 30, "request": 9201}
+{"opcode": "0x1e", "ack": 0.0, "readback": 1.0, "offset": 3.598335027694702, "offset_flags": 2.0, "direction": 1.0}
+{"initial_gains": [0, 0, 0, 0], "gains_readback": [725, 1105840, 725, 1382300], "offset_rad": 3.598335027694702, "direction": 1.0, "still_ready": 1.0, "bus_voltage": 4.375762939453125, "current_offsets": [2043.0, 2044.0, 2043.0]}

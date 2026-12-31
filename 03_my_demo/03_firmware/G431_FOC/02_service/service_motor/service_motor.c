@@ -53,10 +53,32 @@ static float g_fixedCurrentLimitA = CONTROL_DRY_RUN_IQ_LIMIT_A;
 static float g_outputSpeedLimitRadS = CONTROL_F06_MAX_OUTPUT_SPEED_RAD_S;
 static bool g_busUsable;
 static service_motor_fault_t g_stepFault;
+static float g_fault[SERVICE_MOTOR_FAULT_CHANNELS];
+#ifdef F06_Q_STEP_BENCH
+static uint16_t g_qStepLimitFlags;
+static bool g_qStepCapture;
+
+void service_motor_q_step_begin(void)
+{
+    g_qStepCapture = true;
+}
+
+uint32_t service_motor_fault_reason(void)
+{
+    return (uint32_t)g_fault[0];
+}
+
+void service_motor_q_step_feedback(float *d, float *q, uint16_t *flags)
+{
+    *d = g_control.observedCurrent.d;
+    *q = g_control.observedCurrent.q;
+    *flags = g_qStepLimitFlags;
+}
+#endif
 static bool g_currentSampleValid;
 static bool g_previousCurrentValid;
 static float g_currentSampleSpeed;
-static float g_fault[SERVICE_MOTOR_FAULT_CHANNELS];
+
 static uint32_t g_angleSampleCycles;
 volatile uint32_t g_motorEncoderSampleSequence;
 static foc_abc_t g_duty;
@@ -190,6 +212,9 @@ void service_motor_set_bus(float voltageV, bool usable)
 
 void service_motor_set_powered(bool powered)
 {
+#ifdef F06_Q_STEP_BENCH
+    g_qStepCapture = false;
+#endif
 #ifdef F06_FAST_TRACE_BENCH
     if (!powered) g_fastTraceActive = false;
 #endif
@@ -396,6 +421,9 @@ bool service_motor_on_sample(const uint16_t raw[3])
         return false;
     }
     foc_svpwm_result_t pwm;
+#ifdef F06_Q_STEP_BENCH
+    g_control.observeCurrent = g_qStepCapture;
+#endif
 #ifdef F06_FAST_TRACE_BENCH
     g_control.observeCurrent = g_fastTraceActive && g_fastTraceCapture && g_command.idA >= 0.5f &&
                                g_f06FastCount < F06_FAST_TRACE_CAPACITY;
@@ -416,6 +444,12 @@ bool service_motor_on_sample(const uint16_t raw[3])
     if (result == PLATFORM_PWM_COMMIT_OK) {
         g_duty = pwm.duty;
         ++g_committedCount;
+#ifdef F06_Q_STEP_BENCH
+        if (g_qStepCapture) {
+            g_qStepLimitFlags = (uint16_t)(g_control.currentLimitFlags |
+                                          (pwm.voltage_scale < 1.0f ? 32U : 0U));
+        }
+#endif
         motor_finish_step(MOTOR_STEP_COMMITTED, startCycles);
 #ifdef F06_FAST_TRACE_BENCH
         if (g_fastTraceActive) {

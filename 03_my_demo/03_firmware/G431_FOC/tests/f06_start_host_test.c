@@ -9,6 +9,12 @@ host_gpio_t hostGpioB = {.IDR = DRV_NFAULT_Pin};
 host_tim_t hostTim1;
 host_tim_t hostTim2;
 static bool enabled;
+#ifdef F06_Q_STEP_BENCH
+static uint32_t subTickCycles, mockStopCycles;
+static bool faultAtCommit;
+static platform_pwm_commit_result_t commitResult;
+volatile uint32_t g_pwmWriteTimerCount = BOARD_SAMPLE_TRIGGER_TICKS + 100U;
+#endif
 static unsigned probeStarts;
 bool platform_sleep_probe_start(void) { ++probeStarts; return true; }
 void platform_sleep_probe_poll(void) {}
@@ -35,6 +41,9 @@ void platform_pwm_stop(void)
     hostTim1.BDTR &= ~TIM_BDTR_MOE;
     hostGpioB.IDR &= ~DRV_NSLEEP_OC_EN_Pin;
     enabled = false;
+#ifdef F06_Q_STEP_BENCH
+    subTickCycles += mockStopCycles;
+#endif
 }
 bool platform_pwm_cal00p_lock_inputs(void) { return false; }
 bool platform_pwm_cal00p_set_driver_awake(bool awake) { (void)awake; return false; }
@@ -46,7 +55,11 @@ bool platform_adc_read_raw(uint16_t values[PLATFORM_ADC_RAW_CHANNEL_COUNT])
 static bool injectPending;
 pwm_stop_sample_t platform_pwm_sample(void)
 {
+#ifdef F06_Q_STEP_BENCH
+    return (pwm_stop_sample_t){hostTick, platform_time_now_cycles(), enabled ? 11U : 2U};
+#else
     return (pwm_stop_sample_t){hostTick, 0x12345678U, injectPending ? 4U : 2U};
+#endif
 }
 void platform_pwm_stop_traced(volatile pwm_stop_sample_t *s)
 {
@@ -59,8 +72,25 @@ bool platform_pwm_is_driver_enabled(void) { return enabled; }
 bool platform_pwm_is_test_running(void) { return false; }
 bool platform_pwm_is_stopped(void) { return !enabled; }
 platform_pwm_commit_result_t platform_pwm_stage_duty(float a,float b,float c)
-{ (void)a; (void)b; (void)c; return PLATFORM_PWM_COMMIT_OK; }
-uint32_t platform_time_now_cycles(void) { return hostTick * 170000U; }
+{
+    (void)a; (void)b; (void)c;
+#ifdef F06_Q_STEP_BENCH
+    if (faultAtCommit) {
+        app_on_driver_fault(true, platform_time_now_cycles(), 0U, TIM1->BDTR);
+    }
+    return commitResult;
+#else
+    return PLATFORM_PWM_COMMIT_OK;
+#endif
+}
+uint32_t platform_time_now_cycles(void)
+{
+#ifdef F06_Q_STEP_BENCH
+    return hostTick * 170000U + subTickCycles;
+#else
+    return hostTick * 170000U;
+#endif
+}
 bool service_encoder_poll(void)
 {
     static uint32_t lastTick;
@@ -264,4 +294,5 @@ int main(void)
     puts("nFAULT: 10 sleep events, 10 normal pulses, 3 running faults and pre-sleep pending PASS");
     puts("F06 first fault, pending, idle, boot and split readback PASS");
     puts("F06 app: repeated starts, wrap, cooldown, faults, feedback age, scan deadline PASS");
+    return 0;
 }

@@ -1,0 +1,6 @@
+{
+  "hex_bytes_matched": 41684,
+  "calibration_bytes_identical": 4096,
+  "readback_sha256": "33d83ade9d12ec0844c075e4ce5f7a6077bd06e37b1d46935b86c9f77611fc19",
+  "calibration_sha256": "76a6d68ef631318dbc4b080e8e05c9b51ab2e80917b3d0bdddd94194bc094cd1"
+}

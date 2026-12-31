@@ -26,6 +26,7 @@ cases = {
                           "02_service/service_calibration/service_calibration.c",
                           "02_service/cal00p_diag/cal00p_diag.c"]
 }
+cases["f06_q_step"] = ["-DF06_Q_STEP_BENCH", *cases["f06_start"]]
 with tempfile.TemporaryDirectory() as tmp:
     for name, files in cases.items():
         exe = Path(tmp) / (name + ".exe")

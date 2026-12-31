@@ -98,6 +98,11 @@ typedef struct {
 
 bool service_motor_read_rotor_sample(service_motor_rotor_sample_t *sample);
 void service_motor_begin_rotor_pulse(void);
+#ifdef F06_Q_STEP_BENCH
+void service_motor_q_step_begin(void);
+void service_motor_q_step_feedback(float *d, float *q, uint16_t *flags);
+uint32_t service_motor_fault_reason(void);
+#endif
 #ifdef F06_FAST_TRACE_BENCH
 void service_motor_fast_trace_begin(bool capture);
 #endif

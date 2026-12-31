@@ -1,0 +1,59 @@
+app.o: 0
+f06_alignment.o: 0
+f06_cal.o: 0
+f06_spin.o: 0
+app_init.o: 0
+service_calibration.o: 0
+service_calibration_store.o: 0
+cal00p_diag.o: 0
+service_bus_voltage.o: 0
+service_motor.o: 0
+service_command.o: 0
+platform_pwm_g431.o: 0
+d02_pwm_capture.o: 0
+foc_control.o: 0
+service_encoder.o: 0
+service_telemetry.o: 0
+platform_spi_g431.o: 0
+mt6816.o: 0
+platform_flash_g431.o: 0
+platform_adc_g431.o: 0
+platform_uart_g431.o: 0
+telemetry_tx_g431.o: 0
+platform_fdcan_g431.o: 0
+platform_time_g431.o: 0
+justfloat.o: 0
+telemetry_tx.o: 0
+foc_algorithm.o: 0
+startup_stm32g431xx.o: 0
+main.o: 0
+gpio.o: 0
+fdcan.o: 0
+usart.o: 0
+stm32g4xx_it.o: 0
+stm32g4xx_hal_msp.o: 0
+stm32g4xx_hal_fdcan.o: 0
+stm32g4xx_hal.o: 0
+stm32g4xx_hal_rcc.o: 0
+stm32g4xx_hal_rcc_ex.o: 0
+stm32g4xx_hal_flash.o: 0
+stm32g4xx_hal_flash_ex.o: 0
+stm32g4xx_hal_flash_ramfunc.o: 0
+stm32g4xx_hal_gpio.o: 0
+stm32g4xx_hal_exti.o: 0
+stm32g4xx_hal_dma.o: 0
+stm32g4xx_hal_dma_ex.o: 0
+stm32g4xx_hal_pwr.o: 0
+stm32g4xx_hal_pwr_ex.o: 0
+stm32g4xx_hal_cortex.o: 0
+stm32g4xx_hal_tim.o: 0
+stm32g4xx_hal_tim_ex.o: 0
+stm32g4xx_hal_uart.o: 0
+stm32g4xx_hal_uart_ex.o: 0
+system_stm32g4xx.o: 0
+Program Size: Code=40472 RO-data=1168 RW-data=712 ZI-data=24368
+
+HEX SHA-256 047935db9a3c66d414c4a18944ee34c9d9c8600ff48d1d095c83676d502dfac0
+Q diagnostic symbols check PASS
+Load Region LR_IROM1 (Base: 0x08000000, Size: 0x0000a570, Max: 0x0001f000, ABSOLUTE, COMPRESSED[0x0000a2d4])
+Execution Region RW_IRAM1 (Base: 0x20000000, Size: 0x000061f8, Max: 0x00008000, ABSOLUTE, COMPRESSED[0x0000002c])

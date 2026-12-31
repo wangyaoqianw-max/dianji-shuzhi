@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#ifdef F06_FAST_TRACE_BENCH
+#if defined(F06_FAST_TRACE_BENCH) || defined(F06_Q_STEP_BENCH)
 #define CAL00P_DIAG_SAMPLE_CAPACITY 16U
 #else
 #define CAL00P_DIAG_SAMPLE_CAPACITY 1000U

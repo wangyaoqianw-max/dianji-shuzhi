@@ -1,0 +1,32 @@
+{
+  "read_only_commands": [
+    {
+      "opcode": "0x40",
+      "value": 0,
+      "reply": 725.0
+    },
+    {
+      "opcode": "0x41",
+      "value": 0,
+      "reply": 1105840.0
+    },
+    {
+      "opcode": "0x42",
+      "value": 0,
+      "reply": 725.0
+    },
+    {
+      "opcode": "0x43",
+      "value": 0,
+      "reply": 1382300.0
+    },
+    {
+      "opcode": "0x1e",
+      "value": 9201,
+      "reply": 1.0
+    }
+  ],
+  "bus_v": 24.07465362548828,
+  "offset_rad": 3.598335027694702,
+  "direction": 1.0
+}
