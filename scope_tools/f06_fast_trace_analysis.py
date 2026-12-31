@@ -26,8 +26,8 @@ def metrics(ids, target, period_ms):
                 settling_ms=(outside + 1) * period_ms if (len(ids) - 1 - outside) * period_ms >= 20 else None)
 
 
-def compare(folder):
-    slow, baseline = analyze(folder)
+def compare(folder, *, allow_missing_first=False):
+    slow, baseline = analyze(folder, allow_missing_first=allow_missing_first)
     timing = json.loads((folder / "fast_timing.json").read_text(encoding="utf-8-sig"))
     trace = folder / "fast_trace.bin"
     count = timing["count"]

@@ -32,14 +32,16 @@ def main():
     parser.add_argument("test", choices=("A", "B", "C", "Q+", "Q-", "D-step", "noise-A", "noise-B", "noise-C"))
     parser.add_argument("--baseline", action="store_true", help="explicitly load the four baseline gains")
     parser.add_argument("--fast-trace", action="store_true", help="enable 10 kHz capture on the diagnostic image")
+    parser.add_argument("--gains-only", action="store_true", help="read back gains without starting the motor")
     parser.add_argument("--step-target-ma", type=int, choices=(500, 750), default=500)
     for name, maximum in zip(GAIN_NAMES, BASELINE):
         parser.add_argument("--" + name.replace("_", "-"),
                             type=lambda value, maximum=maximum: fixed_gain(value, maximum))
     args = parser.parse_args()
     overrides = tuple(getattr(args, name) for name in GAIN_NAMES)
-    if args.test != "D-step" and (args.baseline or any(value is not None for value in overrides)):
-        parser.error("gain options require D-step")
+    if args.test not in ("D-step", "noise-A", "noise-B", "noise-C") and (
+            args.baseline or any(value is not None for value in overrides)):
+        parser.error("gain options require D-step or a noise diagnostic")
     if (args.fast_trace or args.step_target_ma != 500) and args.test != "D-step":
         parser.error("fast trace and step target require D-step")
     if args.step_target_ma == 750 and not args.fast_trace:
@@ -80,7 +82,8 @@ def main():
                 raise RuntimeError("idle and normal bus required")
             seq = int(v[27])
             before = tuple(int(request(0x40 + i, 0, echo=False)[54]) for i in range(4))
-            requested = BASELINE if args.baseline or args.test != "D-step" else tuple(
+            requested = BASELINE if args.baseline or (args.test != "D-step" and all(
+                value is None for value in overrides)) else tuple(
                 old if override is None else override for old, override in zip(before, overrides))
             for i, (old, gain) in enumerate(zip(before, requested)):
                 if old != gain:
@@ -93,6 +96,16 @@ def main():
                         "applied_pi_fixed": dict(zip(GAIN_NAMES, applied)),
                         "pi_scale": 10000}
             (folder / "pi_readback.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+            if args.gains_only:
+                v = link.latest()
+                status = dict(mode=v[21], fault=v[55], bus_V=v[30], bus_state=v[31],
+                              stop=v[32], current_calibration=v[33], encoder_direction=v[38],
+                              offset_rad=v[40], reference_state=v[41], flash_offset_state=v[44],
+                              encoder_valid=v[16], encoder_count=int(v[15]))
+                (folder / "idle_status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
+                print(json.dumps(metadata), flush=True)
+                print(json.dumps(status), flush=True)
+                return
             v = request(0x27, 3598335)
             if not int(v[41]) & 2 or v[38] != 1 or abs(v[40] - 3.598335) > 0.000002:
                 raise RuntimeError("RAM electrical reference readback mismatch")

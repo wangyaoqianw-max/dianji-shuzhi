@@ -1,0 +1,3 @@
+E:\AAAAA_Space\01_workspace\02_embedded\2026\12_20_dianji_shuzhi\scope_tools\query_logs\rotor_D-step_zwo6nobr
+{"prior_pi_fixed": {"id_kp": 725, "id_ki": 1105840, "iq_kp": 725, "iq_ki": 1382300}, "requested_pi_fixed": {"id_kp": 725, "id_ki": 1105840, "iq_kp": 725, "iq_ki": 1382300}, "applied_pi_fixed": {"id_kp": 725, "id_ki": 1105840, "iq_kp": 725, "iq_ki": 1382300}, "pi_scale": 10000}
+{"mode": 0.0, "fault": 0.0, "bus_V": 24.090564727783203, "bus_state": 2.0, "stop": 6.0, "current_calibration": 0.0, "encoder_direction": 1.0, "offset_rad": 3.598335027694702, "reference_state": 2.0, "flash_offset_state": 1.0, "encoder_valid": 1.0, "encoder_count": 8272}

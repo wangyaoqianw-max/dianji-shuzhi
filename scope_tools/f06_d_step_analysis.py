@@ -15,7 +15,7 @@ REPEAT_METRICS = ("rise_ms", "overshoot_pct", "tail_error_mA", "tail_std_mA",
                   "iq_peak_abs_mA", "iq_rms_mA", "iq_tail_mean_mA")
 
 
-def analyze(folder):
+def analyze(folder, *, allow_missing_first=False):
     run = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
     swd = json.loads((folder / "swd_metrics.json").read_text(encoding="utf-8-sig"))
     if run["test"] != "D-step" or run["id_target_A"] not in (0.5, 0.75) or run["iq_target_A"] != 0:
@@ -31,14 +31,15 @@ def analyze(folder):
                          id_mA=id_ma, iq_mA=iq_ma, ud_mV=ud, uq_mV=uq, bus_mV=bus,
                          dq_voltage_utilization=math.hypot(ud, uq) * math.sqrt(3) / bus if bus else None,
                          execution_cycles=cycles, pwm_commits=commits))
-    if len(rows) != swd["samples"] or [row["ms"] for row in rows] != list(range(1, 200)):
+    first_ms = 2 if allow_missing_first and len(rows) == 198 else 1
+    if len(rows) != swd["samples"] or [row["ms"] for row in rows] != list(range(first_ms, 200)):
         raise ValueError(f"{folder}: expected all 199 consecutive 1 kHz samples")
     step = next((row["ms"] for row in rows if row["id_target_mA"] == target), None)
     if (step not in (100, 101)
-            or any(row["id_target_mA"] != 100 for row in rows[59:step - 1])
-            or any(row["id_target_mA"] != target for row in rows[step - 1:])):
+            or any(row["id_target_mA"] != 100 for row in rows if 60 <= row["ms"] < step)
+            or any(row["id_target_mA"] != target for row in rows if row["ms"] >= step)):
         raise ValueError(f"{folder}: unexpected D-step reference")
-    after = rows[step - 1:]
+    after = rows[step - first_ms:]
     times = [row["ms"] - step for row in after]
     ids = [row["id_mA"] for row in after]
     iqs = [row["iq_mA"] for row in after]
@@ -58,7 +59,7 @@ def analyze(folder):
                   rise_ms=t90 - t10 if t90 is not None else None,
                   peak_id_mA=max(ids), peak_id_ms=times[ids.index(max(ids))],
                   overshoot_pct=100 * (max(ids) - target) / increment,
-                  pre_step_mean_mA=mean(row["id_mA"] for row in rows[59:step - 1]),
+                  pre_step_mean_mA=mean(row["id_mA"] for row in rows if 60 <= row["ms"] < step),
                   tail_mean_mA=mean(tail), tail_error_mA=mean(tail) - target,
                   tail_std_mA=pstdev(tail), tail_pp_mA=max(tail) - min(tail),
                   settling_raw_ms=outside + 1 if times[-1] - outside >= 20 else None,

@@ -1,0 +1,2 @@
+E:\AAAAA_Space\01_workspace\02_embedded\2026\12_20_dianji_shuzhi\scope_tools\query_logs\rotor_D-step_nt5ar6uh
+{"prior_pi_fixed": {"id_kp": 435, "id_ki": 1105840, "iq_kp": 725, "iq_ki": 1382300}, "requested_pi_fixed": {"id_kp": 725, "id_ki": 1105840, "iq_kp": 725, "iq_ki": 1382300}, "applied_pi_fixed": {"id_kp": 725, "id_ki": 1105840, "iq_kp": 725, "iq_ki": 1382300}, "pi_scale": 10000}
