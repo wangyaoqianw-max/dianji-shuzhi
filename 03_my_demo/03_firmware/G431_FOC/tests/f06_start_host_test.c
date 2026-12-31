@@ -85,6 +85,12 @@ bool platform_fdcan_receive(platform_fdcan_frame_t *f) { (void)f; return false; 
 bool platform_fdcan_can_send(void) { return false; }
 bool platform_fdcan_send(const platform_fdcan_frame_t *f) { (void)f; return false; }
 void d02_pwm_on_sample(void) {}
+bool platform_pwm_start_adc_only(void) { return false; }
+uint32_t platform_adc_injected_snapshot(uint16_t raw[3])
+{
+    raw[0] = raw[1] = raw[2] = 2048U;
+    return 0U;
+}
 
 static int request(uint8_t op, int value)
 {

@@ -222,7 +222,7 @@ bool platform_pwm_cal00p_set_driver_awake(bool awake)
     return platform_pwm_is_driver_enabled() == awake;
 }
 
-static bool pwm_start(bool wakeDriver)
+static bool pwm_start(bool wakeDriver, bool enableOutput)
 {
     if (probeState || g_cal00pLock) return false;
     g_startFailure = pwm_driver_blockers();
@@ -242,7 +242,7 @@ static bool pwm_start(bool wakeDriver)
         TIM2->SMCR = TIM_SMCR_SMS_2 | TIM_SMCR_SMS_1;
     }
 
-    SET_BIT(TIM1->CCER, PWM_OUTPUT_ENABLE_MASK);
+    if (enableOutput) SET_BIT(TIM1->CCER, PWM_OUTPUT_ENABLE_MASK);
     SET_BIT(TIM1->CR1, TIM_CR1_CEN);
     g_startFailure = pwm_driver_blockers();
     if (g_startFailure != 0U) {
@@ -262,13 +262,19 @@ static bool pwm_start(bool wakeDriver)
             return false;
         }
     }
-    SET_BIT(TIM1->BDTR, TIM_BDTR_MOE);
+    if (enableOutput) SET_BIT(TIM1->BDTR, TIM_BDTR_MOE);
     return true;
+}
+
+bool platform_pwm_start_adc_only(void)
+{
+    if (!platform_pwm_is_stopped() || platform_pwm_is_driver_enabled()) return false;
+    return pwm_start(false, false);
 }
 
 bool platform_pwm_start_test(void)
 {
-    return pwm_start(false);
+    return pwm_start(false, true);
 }
 
 bool platform_pwm_start_f06(void)
@@ -284,7 +290,7 @@ bool platform_pwm_start_f06(void)
     TIM1->CCR1 = BOARD_PWM_HALF_PERIOD_TICKS / 2U;
     TIM1->CCR2 = BOARD_PWM_HALF_PERIOD_TICKS / 2U;
     TIM1->CCR3 = BOARD_PWM_HALF_PERIOD_TICKS / 2U;
-    return pwm_start(true);
+    return pwm_start(true, true);
 }
 
 pwm_stop_sample_t platform_pwm_sample(void)

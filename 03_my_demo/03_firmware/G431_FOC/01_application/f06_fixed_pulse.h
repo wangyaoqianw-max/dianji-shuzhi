@@ -18,6 +18,8 @@
 #define F06_FIXED_MAP_240_SELECTOR 304U
 #define F06_FIXED_MAP_360_SELECTOR 305U
 #define F06_FIXED_TURN_SELECTOR 306U
+#define F06_FIXED_ZERO_SELECTOR 308U
+#define F06_FIXED_ZERO_TOTAL_MS 1800U
 #define F06_FIXED_TURN_SEGMENT_MS 1800U
 #define F06_FIXED_TURN_SEGMENTS 14U
 #define F06_FIXED_MAP_360_DISPLACEMENT_COUNTS 1344U
@@ -99,12 +101,20 @@ static inline bool f06_fixed_decode(uint32_t value, f06_fixed_pulse_t *pulse)
                                       pulse->holdMs == 400U ||
                                       ((pulse->holdMs == F06_FIXED_MAP_240_SELECTOR ||
                                         pulse->holdMs == F06_FIXED_MAP_360_SELECTOR ||
-                                        pulse->holdMs == F06_FIXED_TURN_SELECTOR) &&
+                                        pulse->holdMs == F06_FIXED_TURN_SELECTOR ||
+                                        pulse->holdMs == F06_FIXED_ZERO_SELECTOR) &&
                                        pulse->currentMa == 1500U)))) &&
            (!pulse->stepSequence || (pulse->angleDeg == 90U && pulse->currentMa == 1000U &&
                                      pulse->holdMs == F06_FIXED_STEP_HOLD_MS)) &&
            pulse->holdMs >= 1U &&
            pulse->holdMs <= 500U;
+}
+
+static inline float f06_fixed_zero_angle(uint32_t elapsedMs)
+{
+    if (elapsedMs >= 600U && elapsedMs < 900U) return 150.0f;
+    if (elapsedMs >= 1200U && elapsedMs < 1500U) return 30.0f;
+    return 90.0f;
 }
 
 static inline float f06_map_240_angle(uint32_t elapsedMs)

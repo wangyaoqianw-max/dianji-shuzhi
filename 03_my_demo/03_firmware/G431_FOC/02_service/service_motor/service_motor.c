@@ -239,6 +239,28 @@ void service_motor_read_fault(float values[SERVICE_MOTOR_FAULT_CHANNELS])
     }
 }
 
+bool service_motor_read_rotor_sample(service_motor_rotor_sample_t *sample)
+{
+    if (g_stepState != MOTOR_STEP_COMMITTED) return false;
+    *sample = (service_motor_rotor_sample_t){
+        g_feedback.currentA.a, g_feedback.currentA.b, g_feedback.currentA.c,
+        g_duty.a, g_duty.b, g_duty.c, g_feedback.angleSine, g_feedback.angleCosine,
+        g_feedback.busV, g_feedback.speedRadS, g_command.idA, g_command.iqA, g_lastCycles, g_committedCount
+    };
+    return true;
+}
+
+void service_motor_begin_rotor_pulse(void)
+{
+    g_phaseLimitA = 0.9f;
+}
+
+void service_motor_set_rotor_pulse_current(float idA, float iqA)
+{
+    g_command.idA = idA;
+    g_command.iqA = iqA;
+}
+
 void service_motor_set_vector_current(float amps, float angleSine, float angleCosine,
                                       float diagnosticTarget)
 {

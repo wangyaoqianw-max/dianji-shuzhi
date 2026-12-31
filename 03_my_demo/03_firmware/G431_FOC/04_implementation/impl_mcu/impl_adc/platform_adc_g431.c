@@ -125,6 +125,14 @@ done: {
 }
 }
 
+uint32_t platform_adc_injected_snapshot(uint16_t raw[3])
+{
+    raw[0] = g_phaseRaw[0];
+    raw[1] = g_phaseRaw[1];
+    raw[2] = g_phaseRaw[2];
+    return g_injectedCount;
+}
+
 static bool adc_read_regular(ADC_TypeDef *adc, uint32_t channel, uint16_t *raw)
 {
     if ((adc->CR & ADC_CR_ADSTART) != 0U) {

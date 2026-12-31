@@ -38,6 +38,7 @@ bool platform_adc_read_raw(uint16_t values[PLATFORM_ADC_RAW_CHANNEL_COUNT]);
  * @param[out] raw 原始计数。触发窗口外或转换失败时保持旧值。
  * @return 本次转换成功时返回 true。
  */
+uint32_t platform_adc_injected_snapshot(uint16_t raw[3]);
 bool platform_adc_read_bus_raw(uint16_t *raw);
 
 #endif /* PLATFORM_ADC_H */

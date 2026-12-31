@@ -89,6 +89,16 @@ uint32_t service_motor_feedback_age_us(void);
 float service_motor_last_step_feedback_age_us(void);
 float service_motor_phase_peak(void);
 void service_motor_vector_feedback(float *d, float *q);
+typedef struct {
+    float phaseA, phaseB, phaseC;
+    float dutyA, dutyB, dutyC;
+    float sine, cosine, busV, speedRadS, idTargetA, iqTargetA;
+    uint32_t executionCycles, committedCount;
+} service_motor_rotor_sample_t;
+
+bool service_motor_read_rotor_sample(service_motor_rotor_sample_t *sample);
+void service_motor_begin_rotor_pulse(void);
+void service_motor_set_rotor_pulse_current(float idA, float iqA);
 void service_motor_set_vector_current(float amps, float angleSine, float angleCosine,
                                       float diagnosticTarget);
 void service_motor_set_vector_voltage(float volts, float angleSine, float angleCosine,

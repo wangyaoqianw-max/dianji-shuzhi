@@ -15,6 +15,45 @@ def ntc_temperature_c(raw, beta):
     return 1.0 / (1.0 / 298.15 + math.log(resistance_ratio) / beta) - 273.15
 
 
+def summarize_basic_zero(samples):
+    times = [sample["elapsed_ms"] for sample in samples]
+    if len(times) != 360 or times[0] not in (0, 1) or times[1:] != list(range(5, 1800, 5)):
+        raise ValueError("incomplete 1.8 s calibration capture")
+    anchor = samples[0]["raw"]
+    windows = [[(row["raw"] - anchor + 8192) % 16384 - 8192
+                for row in samples if end - 100 <= row["elapsed_ms"] < end]
+               for end in (600, 900, 1200, 1500, 1800)]
+    initial, high, return_a, low, return_b = [mean(window) for window in windows]
+    spans = [max(window) - min(window) for window in windows]
+    step = high - initial
+    approach_a = return_a - high
+    approach_b = return_b - low
+    separation = (return_b - return_a + 8192) % 16384 - 8192
+    ideal = 16384 / (14 * 6)
+    direction = 1 if step > 0 else -1
+    result = {"hold_spans_count": spans, "step_count": step, "ideal_step_count": ideal,
+              "step_error_count": abs(step) - ideal,
+              "return_a_count": (anchor + return_a) % 16384,
+              "return_b_count": (anchor + return_b) % 16384,
+              "approach_counts": [approach_a, approach_b],
+              "return_b_minus_a_count": separation,
+              "half_separation_electrical_deg": abs(separation) * 14 * 180 / 16384,
+              "candidate_available": False}
+    if max(spans[2], spans[4]) > 4 or step == 0 or not (
+            direction * approach_a < 0 < direction * approach_b):
+        return result
+
+    angles = [math.tau * (anchor + position) / 16384
+              for window in (windows[2], windows[4]) for position in window]
+    mechanical = math.atan2(sum(map(math.sin, angles)), sum(map(math.cos, angles))) % math.tau
+    offset = (direction * 14 * mechanical - math.pi / 2) % math.tau
+    return {**result, "candidate_available": True, "encoder_direction": direction,
+            "mechanical_alignment_rad": mechanical,
+            "mechanical_alignment_count": mechanical * 16384 / math.tau,
+            "firmware_subtract_offset_rad": offset,
+            "additive_offset_rad": (-offset) % math.tau}
+
+
 def summarize_map(samples, origin, steps=4):
     times = [sample["elapsed_ms"] for sample in samples]
     if (len(times) != 600 or times[0] not in (0, 1) or times[-1] != 2995 or
@@ -206,6 +245,7 @@ def execute(args):
                 raise RuntimeError("diagnostics unsupported")
             mapping = args.sweep and args.hold in (304, 305)
             turn = args.sweep and args.hold == 306
+            basic_zero = args.sweep and args.hold == 308
             if (mapping or turn) and request(0x1e, 46)[28] != 0:
                 raise RuntimeError("map firmware required")
             if turn or (mapping and args.hold == 305):
@@ -252,7 +292,7 @@ def execute(args):
             else:
                 if reply[54] != packed:
                     raise RuntimeError("request readback mismatch")
-                duration = 1.8 if turn else 3.0 if mapping else args.hold * 0.01 if args.sweep and args.hold != 400 else 0.5
+                duration = 1.8 if turn or basic_zero else 3.0 if mapping else args.hold * 0.01 if args.sweep and args.hold != 400 else 0.5
                 deadline = time.monotonic() + (15.3 if args.scan else duration + 0.4)
                 while time.monotonic() < deadline:
                     link.pump(0.02)
@@ -308,6 +348,10 @@ def execute(args):
                         raise RuntimeError("sweep timestamp read failed")
                     samples.append({"elapsed_ms": int(v[54]), "raw": raw})
                 report["sweep_samples"] = samples
+                if basic_zero:
+                    if report["state"] != "completed" or report["stop"] != 14:
+                        raise RuntimeError("basic zero calibration stopped early")
+                    report["basic_zero"] = summarize_basic_zero(samples)
                 if turn:
                     if report["state"] != "completed" or report["stop"] != 14:
                         raise RuntimeError("turn segment stopped early")
@@ -387,8 +431,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.sweep and ((args.angle, args.scan, args.steps, args.diag_only, args.replay) != (
             90, False, False, False, None) or args.ma not in (1000, 1250, 1500)
-            or args.hold not in (100, 200, 300, 301, 302, 303, 304, 305, 306, 400)
-            or (args.hold in (304, 305, 306) and args.ma != 1500)):
+            or args.hold not in (100, 200, 300, 301, 302, 303, 304, 305, 306, 308, 400)
+            or (args.hold in (304, 305, 306, 308) and args.ma != 1500)):
         parser.error("invalid sweep configuration")
     if args.sweep and args.hold == 306 and (args.turn_index is None or args.thermal_limit is None):
         parser.error("turn segment requires an index and two thermal limits")

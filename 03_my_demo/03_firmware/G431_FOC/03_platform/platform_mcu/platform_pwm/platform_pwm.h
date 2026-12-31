@@ -32,6 +32,7 @@ bool platform_pwm_cal00p_set_driver_awake(bool awake);
 /** @brief 预驱禁能且无故障时开启 MCU 侧 PWM。调用方须在临界区内执行。 */
 bool platform_pwm_start_test(void);
 bool platform_pwm_start_f06(void);
+bool platform_pwm_start_adc_only(void);
 uint32_t platform_pwm_start_failure(void);
 
 /** @brief 关闭 PWM 主输出、预驱和两路定时器。调用方须在临界区内执行。 */

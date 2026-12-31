@@ -22,6 +22,7 @@
 #include "f06_spin.h"
 #include "motor_config.h"
 #include "platform_fdcan.h"
+#include "platform_adc.h"
 #include "platform_encoder.h"
 #include "platform_pwm.h"
 #include "platform_uart.h"
@@ -42,6 +43,10 @@
 #define APP_CAN_TEST_LENGTH 12U
 #define APP_UART_TEST_STOP 0x30U
 #define APP_UART_F06_PULSE 0x17U
+#define APP_UART_F06_ROTOR_PULSE 0x19U
+#define APP_UART_F06_RAM_ZERO 0x27U
+#define APP_F06_ROTOR_TRAVEL_COUNTS 195
+#define APP_F06_ROTOR_TRACE_MS 250U
 #define APP_UART_F06_ALIGN 0x18U
 #define APP_UART_F06_SPIN 0x1AU
 #define APP_UART_F06_VOLTAGE_SPIN 0x1BU
@@ -66,6 +71,29 @@ static volatile bool g_calibrationRunning;
 static uint32_t g_calibrationStartMs;
 static bool g_importedCurrentOffsets;
 static volatile bool g_f06Running;
+static volatile bool g_f06RotorPulse;
+#define APP_F06_D_STEP_SELECTOR 1
+static int32_t g_f06RotorIqMa;
+static bool g_f06RotorTrace;
+static uint16_t g_f06RotorLastRaw;
+typedef struct {
+    uint16_t ms, raw;
+    int16_t speedMradS, iqTargetMa, idMa, iqMa, udMv, uqMv;
+    uint16_t busMv, cycles;
+    uint32_t committedCount;
+} f06_rotor_trace_sample_t;
+typedef struct {
+    uint16_t ms, raw[3];
+    int16_t currentMa[3], idMa, iqMa;
+    uint16_t duty[3], flags;
+} f06_noise_sample_t;
+volatile union {
+    f06_rotor_trace_sample_t rotor[APP_F06_ROTOR_TRACE_MS];
+    f06_noise_sample_t noise[200];
+} g_f06RotorTraceSamples;
+static uint8_t g_f06NoiseMode;
+static uint32_t g_f06NoiseAdcCount;
+volatile uint32_t g_f06RotorTraceCount;
 static volatile uint32_t g_f06StartMs;
 static volatile uint32_t g_f06TimeoutMs;
 static volatile uint32_t g_f06SampleMs;
@@ -130,7 +158,7 @@ static void app_stop_pwm(bool latch)
                                  DWT->CYCCNT, GPIOB->IDR, TIM1->BDTR,
                                  g_driverFaultLatched, g_pwmStopLatched, g_busFault);
     }
-    if (g_f06Fixed || g_calActive) {
+    if (g_f06Fixed || g_calActive || g_f06RotorPulse) {
         if (g_f06Fixed && g_fixedPulse.sweepSequence &&
             g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR && g_f06StopReason != 14U) {
             g_f06TurnBlocked = true;
@@ -147,6 +175,9 @@ static void app_stop_pwm(bool latch)
     }
 #endif
     g_f06Running = false;
+    g_f06RotorPulse = false;
+    g_f06RotorTrace = false;
+    g_f06NoiseMode = 0U;
     g_f06Align = false;
     g_f06Spin = false;
     g_f06VoltageSpin = false;
@@ -498,7 +529,19 @@ static int32_t app_execute_uart_command(service_command_t command)
         }
         return 0;
     }
-    if (command.opcode == APP_UART_F06_PULSE || command.opcode == APP_UART_F06_ALIGN ||
+    if (command.opcode == APP_UART_F06_RAM_ZERO) {
+        if (command.value < 0 || command.value > 6283185) return -3;
+        if (g_controlTest || g_calibrationRunning || g_pwmStopLatched || g_driverFaultLatched ||
+            !platform_pwm_is_stopped() || platform_pwm_is_driver_enabled()) return -2;
+        const service_encoder_sample_t encoder = service_encoder_get_sample();
+        if (!encoder.valid || !service_calibration_set_direction(1)) return -2;
+        service_calibration_set_electrical_reference(encoder.electricalRad,
+            encoder.electricalRad - (float)command.value * 0.000001f);
+        g_commandReadback = command.value;
+        return 0;
+    }
+    if (command.opcode == APP_UART_F06_PULSE || command.opcode == APP_UART_F06_ROTOR_PULSE ||
+        command.opcode == APP_UART_F06_ALIGN ||
         command.opcode == APP_UART_F06_SPIN || command.opcode == APP_UART_F06_VOLTAGE_SPIN ||
         command.opcode == APP_UART_F06_FIXED_PULSE || command.opcode == APP_UART_F06_CAL) {
         const bool scan = command.opcode == APP_UART_F06_CAL;
@@ -509,10 +552,16 @@ static int32_t app_execute_uart_command(service_command_t command)
         const bool spin = command.opcode == APP_UART_F06_SPIN || voltageSpin;
         const bool vector = align || spin || fixed || scan;
         const int32_t limit = voltageSpin ? APP_F06_VOLTAGE_SPIN_MAX_MV : CONTROL_F06_IQ_LIMIT_MA;
-        if (scan) {
+        const bool rotor = command.opcode == APP_UART_F06_ROTOR_PULSE;
+        const bool noise = rotor && command.value >= 2 && command.value <= 4;
+        const bool adcOnly = noise && command.value == 2;
+        if (rotor && !noise) {
+            if (command.value != 0 && command.value != -500 && command.value != 500 &&
+                command.value != -250 && command.value != 250 && command.value != APP_F06_D_STEP_SELECTOR) return -3;
+        } else if (scan) {
             if (command.value != 100 && command.value != 200 && command.value != 300) return -3;
-        } else if (fixed ? !f06_fixed_decode((uint32_t)command.value, &pulse) :
-                    (command.value < (vector ? 1 : 0) || command.value > limit)) {
+        } else if (!noise && (fixed ? !f06_fixed_decode((uint32_t)command.value, &pulse) :
+                    (command.value < (vector ? 1 : 0) || command.value > limit))) {
             return -3;
         }
         const float fixedAngle = (float)pulse.angleDeg * 0.01745329252f;
@@ -525,7 +574,7 @@ static int32_t app_execute_uart_command(service_command_t command)
         const uint32_t primask = __get_PRIMASK();
         __disable_irq();
         uint32_t blocked = 0U;
-        if (g_controlTest || g_calibrationRunning) blocked |= 1U;
+        if (g_controlTest || g_calibrationRunning || g_f06Running) blocked |= 1U;
         if (g_pwmStopLatched) blocked |= 2U;
         if (g_driverFaultLatched) blocked |= 4U;
         if (g_busFault || bus.state != SERVICE_BUS_VOLTAGE_NORMAL) blocked |= 8U;
@@ -541,7 +590,7 @@ static int32_t app_execute_uart_command(service_command_t command)
         }
         const float startSpeedLimit = fixed && pulse.currentMa >= 500U ?
                                       F06_FIXED_EXTENDED_START_SPEED_RAD_S : 0.05f;
-        if ((fixed || scan) && fabsf(encoder.speedRadS) > startSpeedLimit) blocked |= 8192U;
+        if ((fixed || scan || rotor) && fabsf(encoder.speedRadS) > startSpeedLimit) blocked |= 8192U;
         const uint32_t sinceStop = HAL_GetTick() - g_f06FixedStoppedMs;
         const uint32_t remaining = g_f06FixedHasStopped && sinceStop < F06_FIXED_COOLDOWN_MS ?
                                    F06_FIXED_COOLDOWN_MS - sinceStop : 0U;
@@ -549,10 +598,27 @@ static int32_t app_execute_uart_command(service_command_t command)
         const bool turn = fixed && pulse.sweepSequence && pulse.holdMs == F06_FIXED_TURN_SELECTOR;
         if ((turn && (g_f06TurnBlocked || g_f06TurnStarted >= F06_FIXED_TURN_SEGMENTS)) ||
             (!turn && g_f06TurnStarted > 0U && g_f06TurnStarted < F06_FIXED_TURN_SEGMENTS)) blocked |= 32768U;
-        if (!blocked && platform_pwm_start_f06()) {
+        if (!blocked && (adcOnly ? platform_pwm_start_adc_only() : platform_pwm_start_f06())) {
             service_motor_set_bus(bus.voltageV, true);
             service_motor_set_powered(true);
-            service_motor_set_command(1U, vector ? 0 : command.value);
+            service_motor_set_command(1U, vector || rotor ? 0 : command.value);
+            g_f06RotorPulse = rotor;
+            if (rotor) {
+                g_f06RotorIqMa = command.value;
+                g_f06NoiseMode = noise ? (uint8_t)command.value : 0U;
+                if (noise) {
+                    uint16_t raw[3];
+                    g_f06NoiseAdcCount = platform_adc_injected_snapshot(raw);
+                    g_f06RotorTraceCount = 0U;
+                }
+                g_f06RotorTrace = command.value == -250 || command.value == 250 ||
+                                  command.value == APP_F06_D_STEP_SELECTOR;
+                if (g_f06RotorTrace) g_f06RotorTraceCount = 0U;
+                g_f06RotorLastRaw = encoder.raw;
+                g_f06FixedOrigin = encoder.raw;
+                service_motor_begin_rotor_pulse();
+                g_commandReadback = command.value;
+            }
             if (align) {
                 f06_alignment_start(&g_alignment, now, cal.direction);
             }
@@ -605,7 +671,10 @@ static int32_t app_execute_uart_command(service_command_t command)
                 g_t05Active = true;
             }
 #endif
-            g_f06TimeoutMs = turn ? F06_FIXED_TURN_SEGMENT_MS :
+            g_f06TimeoutMs = noise ? 200U : rotor ? (command.value == APP_F06_D_STEP_SELECTOR ? 200U : g_f06RotorTrace || command.value == 0 ?
+                                         APP_F06_ROTOR_TRACE_MS : 175U) :
+                             turn ? F06_FIXED_TURN_SEGMENT_MS :
+                             pulse.sweepSequence && pulse.holdMs == F06_FIXED_ZERO_SELECTOR ? F06_FIXED_ZERO_TOTAL_MS :
                              pulse.sweepSequence && (pulse.holdMs == F06_FIXED_MAP_240_SELECTOR ||
                              pulse.holdMs == F06_FIXED_MAP_360_SELECTOR) ? F06_FIXED_MAP_240_TOTAL_MS :
                              pulse.sweepSequence && (pulse.holdMs == 301U || pulse.holdMs == 302U || pulse.holdMs == 303U) ? 3000U :
@@ -617,7 +686,7 @@ static int32_t app_execute_uart_command(service_command_t command)
             g_f06SampleMs = now;
             g_f06BusPollMs = now;
             g_f06StopReason = 0U;
-            g_controlTest = true;
+            g_controlTest = !adcOnly;
             g_f06Running = true;
             __set_PRIMASK(primask);
             return 0;
@@ -938,7 +1007,8 @@ void app_poll(void)
         } else if (g_f06Fixed && g_fixedPulse.sweepSequence) {
             const uint32_t elapsed = encoderNow - g_f06StartMs;
             if ((g_fixedPulse.holdMs == F06_FIXED_MAP_360_SELECTOR ||
-                 g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR) && sample.valid && sample.speedValid &&
+                 g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR ||
+                 g_fixedPulse.holdMs == F06_FIXED_ZERO_SELECTOR) && sample.valid && sample.speedValid &&
                 !f06_scan_guard_update(&g_scanGuard, g_f06FixedOrigin, sample.raw, elapsed)) {
                 g_f06StopReason = 15U;
                 app_stop_pwm(false);
@@ -947,6 +1017,7 @@ void app_poll(void)
             const float degrees = (g_fixedPulse.holdMs == F06_FIXED_MAP_360_SELECTOR ||
                                   g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR) ? f06_map_360_angle(elapsed) :
                                   g_fixedPulse.holdMs == F06_FIXED_MAP_240_SELECTOR ? f06_map_240_angle(elapsed) :
+                                  g_fixedPulse.holdMs == F06_FIXED_ZERO_SELECTOR ? f06_fixed_zero_angle(elapsed) :
                                   g_fixedPulse.holdMs == 303U ? f06_closed_bidirectional_angle(elapsed) :
                                   g_fixedPulse.holdMs == 302U ? f06_bidirectional_angle(elapsed) :
                                   g_fixedPulse.holdMs == 301U ? (elapsed < 600U ? 90.0f : 150.0f) :
@@ -956,8 +1027,38 @@ void app_poll(void)
             targetSine = sinf(sweepAngle);
             targetCosine = cosf(sweepAngle);
         }
+        service_motor_rotor_sample_t trace;
         const uint32_t primask = __get_PRIMASK();
         __disable_irq();
+        const uint32_t traceMs = encoderNow - g_f06StartMs;
+        const bool captureTrace = g_f06RotorTrace && traceMs < APP_F06_ROTOR_TRACE_MS &&
+                                  g_f06RotorTraceCount < APP_F06_ROTOR_TRACE_MS &&
+                                  service_motor_read_rotor_sample(&trace);
+        const uint16_t traceRaw = g_f06RotorLastRaw;
+        const uint8_t noiseMode = g_f06NoiseMode;
+        f06_noise_sample_t noiseRow = {0};
+        const bool noiseWindow = noiseMode && traceMs < 200U && g_f06RotorTraceCount < 200U;
+        bool captureNoise = false;
+        float noiseSine = angleSine, noiseCosine = angleCosine;
+        if (noiseWindow) {
+            const uint32_t count = platform_adc_injected_snapshot(noiseRow.raw);
+            captureNoise = count != g_f06NoiseAdcCount &&
+                (noiseMode == 2U || service_motor_read_rotor_sample(&trace));
+            g_f06NoiseAdcCount = count;
+            if (captureNoise && noiseMode == 2U) g_f06SampleMs = encoderNow;
+            if (captureNoise && noiseMode != 2U) {
+                noiseSine = trace.sine;
+                noiseCosine = trace.cosine;
+            }
+            noiseRow.flags = (platform_pwm_is_driver_enabled() ? 1U : 0U);
+#ifndef F06_START_HOST_TEST
+            noiseRow.flags |= (TIM1->BDTR & TIM_BDTR_MOE) ? 2U : 0U;
+            noiseRow.flags |= (TIM1->CR1 & TIM_CR1_CEN) ? 4U : 0U;
+            noiseRow.flags |= (TIM2->CR1 & TIM_CR1_CEN) ? 8U : 0U;
+#endif
+        }
+        const bool traceDStep = g_f06RotorIqMa == APP_F06_D_STEP_SELECTOR;
+        if (g_f06RotorTrace) g_f06RotorLastRaw = sample.raw;
         service_motor_set_angle(angleSine, angleCosine, outputAngle, outputSpeed, sample.valid,
                                 sample.speedValid, sample.sampleCycles);
 #ifndef F06_START_HOST_TEST
@@ -980,12 +1081,32 @@ void app_poll(void)
                 }
             }
         }
-        if ((g_f06Align || g_f06Spin || g_f06Fixed || g_calActive) && (!sample.valid || !sample.speedValid)) {
+        if ((g_f06Align || g_f06Spin || g_f06Fixed || g_calActive || g_f06RotorPulse) && (!sample.valid || !sample.speedValid)) {
             if (!sample.valid && g_encoderFirstFault.reason == PLATFORM_ENCODER_OK) {
                 g_encoderFirstFault = platform_encoder_last_read_diag();
             }
             g_f06StopReason = 7U;
             app_stop_f06_fault(sample.valid ? MOTOR_FAULT_SPEED_INVALID : MOTOR_FAULT_ENCODER_INVALID);
+        } else if (g_f06RotorPulse) {
+            const int32_t travel = f06_turn_delta(g_f06FixedOrigin, sample.raw);
+            const int32_t travelLimit = traceDStep ? 2048 : APP_F06_ROTOR_TRAVEL_COUNTS;
+            if (travel <= -travelLimit || travel >= travelLimit) {
+                g_f06StopReason = 15U;
+                app_stop_pwm(false);
+            } else if (noiseMode) {
+                const float id = noiseMode == 4U ? f06_fixed_current(250U, traceMs) : 0.0f;
+                service_motor_set_rotor_pulse_current(id, 0.0f);
+            } else if (traceDStep) {
+                const uint32_t elapsed = encoderNow - g_f06StartMs;
+                const float id = elapsed < 50U ? 0.002f * elapsed : elapsed < 100U ? 0.1f : 0.5f;
+                service_motor_set_rotor_pulse_current(id, 0.0f);
+            } else {
+                const uint16_t currentMa = g_f06RotorIqMa == 0 ? 500U :
+                    (uint16_t)(g_f06RotorIqMa < 0 ? -g_f06RotorIqMa : g_f06RotorIqMa);
+                const float amps = f06_fixed_current(currentMa, encoderNow - g_f06StartMs);
+                service_motor_set_rotor_pulse_current(g_f06RotorIqMa == 0 ? amps : 0.0f,
+                    g_f06RotorIqMa < 0 ? -amps : g_f06RotorIqMa > 0 ? amps : 0.0f);
+            }
         } else if (g_calActive) {
             if (g_cal.result == CAL_COMPLETE) {
                 g_calVerified = true;
@@ -1008,7 +1129,8 @@ void app_poll(void)
                 if (g_sweepNextMs <= elapsed) g_sweepNextMs = elapsed + 5U;
             }
             if (!(g_fixedPulse.sweepSequence && (g_fixedPulse.holdMs == F06_FIXED_MAP_360_SELECTOR ||
-                  g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR)) &&
+                  g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR ||
+                  g_fixedPulse.holdMs == F06_FIXED_ZERO_SELECTOR)) &&
                 f06_fixed_displaced(g_f06FixedOrigin, sample.raw,
                                     ENCODER_COUNTS_PER_TURN, g_fixedPulse.currentMa)) {
                 g_f06StopReason = 15U;
@@ -1021,6 +1143,7 @@ void app_poll(void)
                     const float degrees = (g_fixedPulse.holdMs == F06_FIXED_MAP_360_SELECTOR ||
                                           g_fixedPulse.holdMs == F06_FIXED_TURN_SELECTOR) ? f06_map_360_angle(elapsed) :
                                           g_fixedPulse.holdMs == F06_FIXED_MAP_240_SELECTOR ? f06_map_240_angle(elapsed) :
+                                          g_fixedPulse.holdMs == F06_FIXED_ZERO_SELECTOR ? f06_fixed_zero_angle(elapsed) :
                                           g_fixedPulse.holdMs == 303U ? f06_closed_bidirectional_angle(elapsed) :
                                           g_fixedPulse.holdMs == 302U ? f06_bidirectional_angle(elapsed) :
                                           g_fixedPulse.holdMs == 301U ? (elapsed < 600U ? 90.0f : 150.0f) :
@@ -1075,6 +1198,39 @@ void app_poll(void)
             }
         }
         __set_PRIMASK(primask);
+        if (captureTrace) {
+            const float currentAlpha = (2.0f * trace.phaseA - trace.phaseB - trace.phaseC) / 3.0f;
+            const float currentBeta = (trace.phaseB - trace.phaseC) * 0.57735026919f;
+            const float voltageAlpha = (2.0f * trace.dutyA - trace.dutyB - trace.dutyC) * trace.busV / 3.0f;
+            const float voltageBeta = (trace.dutyB - trace.dutyC) * trace.busV * 0.57735026919f;
+            const f06_rotor_trace_sample_t record = {
+                (uint16_t)traceMs, traceRaw, (int16_t)(trace.speedRadS * MOTOR_GEAR_RATIO * 1000.0f),
+                (int16_t)lroundf((traceDStep ? trace.idTargetA : trace.iqTargetA) * 1000.0f),
+                (int16_t)((currentAlpha * trace.cosine + currentBeta * trace.sine) * 1000.0f),
+                (int16_t)((currentBeta * trace.cosine - currentAlpha * trace.sine) * 1000.0f),
+                (int16_t)((voltageAlpha * trace.cosine + voltageBeta * trace.sine) * 1000.0f),
+                (int16_t)((voltageBeta * trace.cosine - voltageAlpha * trace.sine) * 1000.0f),
+                (uint16_t)(trace.busV * 1000.0f), (uint16_t)trace.executionCycles, trace.committedCount
+            };
+            g_f06RotorTraceSamples.rotor[g_f06RotorTraceCount] = record;
+            ++g_f06RotorTraceCount;
+        }
+        if (captureNoise) {
+            float amps[3];
+            service_motor_convert_current(noiseRow.raw, amps);
+            const float alpha = (2.0f * amps[0] - amps[1] - amps[2]) / 3.0f;
+            const float beta = (amps[1] - amps[2]) * 0.57735026919f;
+            noiseRow.ms = (uint16_t)traceMs;
+            for (unsigned i = 0; i < 3; ++i) noiseRow.currentMa[i] = (int16_t)lroundf(amps[i] * 1000.0f);
+            noiseRow.idMa = (int16_t)lroundf((alpha * noiseCosine + beta * noiseSine) * 1000.0f);
+            noiseRow.iqMa = (int16_t)lroundf((beta * noiseCosine - alpha * noiseSine) * 1000.0f);
+            if (noiseMode != 2U) {
+                noiseRow.duty[0] = (uint16_t)lroundf(trace.dutyA * 10000.0f);
+                noiseRow.duty[1] = (uint16_t)lroundf(trace.dutyB * 10000.0f);
+                noiseRow.duty[2] = (uint16_t)lroundf(trace.dutyC * 10000.0f);
+            }
+            g_f06RotorTraceSamples.noise[g_f06RotorTraceCount++] = noiseRow;
+        }
     }
     service_telemetry_poll(g_commandSequence, g_commandResult,
                            g_busFault != 0U ? g_busFault : g_f06StopReason,
